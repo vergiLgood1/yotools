@@ -1,0 +1,74 @@
+import { extractFacebookMedia } from "@/lib/extractors/facebook";
+import {
+  extractDirectMedia,
+  extractGenericOpenGraph,
+  extractTikTokMedia,
+  extractWithYtDlp,
+  extractXMedia,
+} from "@/lib/extractors/social";
+import { ExtractedMedia, MediaPlatform } from "@/lib/extractors/types";
+import { assertSafeExternalUrl } from "@/lib/security";
+
+export function detectPlatform(url: URL): MediaPlatform {
+  const host = url.hostname.toLowerCase();
+  if (
+    host === "fb.watch" ||
+    host === "fb.com" ||
+    host.endsWith(".fb.com") ||
+    host === "facebook.com" ||
+    host.endsWith(".facebook.com")
+  ) {
+    return "facebook";
+  }
+  if (host === "instagram.com" || host.endsWith(".instagram.com")) {
+    return "instagram";
+  }
+  if (host === "tiktok.com" || host.endsWith(".tiktok.com")) {
+    return "tiktok";
+  }
+  if (
+    host === "x.com" ||
+    host.endsWith(".x.com") ||
+    host === "twitter.com" ||
+    host.endsWith(".twitter.com")
+  ) {
+    return "x";
+  }
+  if (
+    host === "youtube.com" ||
+    host.endsWith(".youtube.com") ||
+    host === "youtu.be"
+  ) {
+    return "youtube";
+  }
+  return "web";
+}
+
+export async function extractMediaFromUrl(rawUrl: string): Promise<ExtractedMedia> {
+  const parsed = assertSafeExternalUrl(rawUrl);
+  const normalizedUrl = parsed.toString();
+  const platform = detectPlatform(parsed);
+
+  const direct = await extractDirectMedia(normalizedUrl);
+  if (direct) return direct;
+
+  if (platform === "facebook") {
+    return extractFacebookMedia(normalizedUrl);
+  }
+
+  if (platform === "x") {
+    const xResult = await extractXMedia(normalizedUrl);
+    if (xResult) return xResult;
+  }
+
+  if (platform === "tiktok") {
+    const ttResult = await extractTikTokMedia(normalizedUrl);
+    if (ttResult) return ttResult;
+  }
+
+  // Try yt-dlp if available on the host (broadest support for YouTube, IG, etc.)
+  const ytDlpResult = await extractWithYtDlp(normalizedUrl, platform);
+  if (ytDlpResult) return ytDlpResult;
+
+  return extractGenericOpenGraph(normalizedUrl, platform);
+}
