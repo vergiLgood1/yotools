@@ -419,8 +419,8 @@ export default function LandingPage() {
           <footer className="relative flex min-h-[540px] w-full max-w-full overflow-hidden rounded-[28px] border border-border/60 bg-[#fff4d6] dark:bg-[#1c1916] sm:rounded-[36px] lg:min-h-[calc(100svh-5.25rem)]">
             {/* Mountain landscape backdrop anchored at bottom */}
             <Image
-              src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1600&q=85"
-              alt="Mountain landscape backdrop"
+              src="/images/footer-fantasy.jpg"
+              alt="Fantasy mountain landscape backdrop"
               fill
               className="object-cover object-bottom"
               sizes="100vw"
