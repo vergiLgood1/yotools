@@ -73,91 +73,96 @@ export default function LandingPage() {
     <div className="flex min-h-screen flex-col bg-background text-foreground">
       <SiteNavbar activePath="/" />
 
-      <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-20 px-4 py-6 sm:gap-28 sm:px-6 sm:py-10">
-        {/* 1. HERO — full-bleed photo, teks tumpuk kiri-bawah, floating card kanan-bawah */}
-        <section className="relative min-h-[540px] overflow-hidden rounded-[28px] sm:min-h-[620px] sm:rounded-[40px] lg:min-h-[680px]">
-          {/* Background photo */}
-          <Image
-            src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1600&q=85"
-            alt="YoTools hero background"
-            fill
-            priority
-            className="object-cover object-center"
-            sizes="(max-width: 1280px) 100vw, 1280px"
-          />
+      <main className="flex w-full flex-1 flex-col gap-20 sm:gap-28">
+        {/* 1. HERO — max-w-full & min-h-screen */}
+        <div className="w-full max-w-full px-3 pt-3 sm:px-6 sm:pt-4">
+          <section className="relative flex min-h-screen w-full max-w-full overflow-hidden rounded-[28px] sm:rounded-[40px]">
+            {/* Background photo */}
+            <Image
+              src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1600&q=85"
+              alt="YoTools hero background"
+              fill
+              priority
+              className="object-cover object-center"
+              sizes="100vw"
+            />
 
-          {/* Dark gradient overlay — lebih gelap di bawah agar teks terbaca */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/30 to-black/10" />
+            {/* Dark gradient overlay — lebih gelap di bawah agar teks terbaca */}
+            <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/30 to-black/10" />
 
-          {/* Konten hero */}
-          <div className="relative flex h-full min-h-[540px] flex-col justify-between p-6 sm:min-h-[620px] sm:p-10 lg:min-h-[680px] lg:p-14">
-            {/* Badge atas-kiri */}
-            <div>
-              <span className="inline-flex items-center gap-2 rounded-lg bg-brand-yellow/90 px-3 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-widest text-[#431505] backdrop-blur-xs">
-                <span className="size-1.5 rounded-full bg-[#431505]" />
-                Platform Utilitas Web · Gratis &amp; Tanpa Login
-              </span>
-            </div>
-
-            {/* Teks headline + floating card — grid kiri-kanan di bawah */}
-            <div className="grid grid-cols-1 items-end gap-6 lg:grid-cols-12">
-              {/* Headline kiri-bawah */}
-              <div className="flex flex-col gap-4 lg:col-span-7">
-                <h1 className="text-4xl font-medium leading-[1.08] tracking-[-0.04em] text-white sm:text-6xl lg:text-[64px]">
-                  Utilitas digital harian, cepat, rapi, dan{" "}
-                  <span className="font-serif italic text-brand-yellow">
-                    praktis.
-                  </span>
-                </h1>
-                <p className="max-w-sm text-sm leading-relaxed text-white/70 sm:text-base">
-                  Mulai dari pengunduh media sosial hingga berbagai perkakas web
-                  modern — semua langsung di browser tanpa akun.
-                </p>
+            {/* Konten hero (max-w-full) */}
+            <div className="relative flex min-h-screen w-full max-w-full flex-col justify-between p-6 sm:p-10 lg:p-14">
+              {/* Badge atas-kiri */}
+              <div>
+                <span className="inline-flex items-center gap-2 rounded-lg bg-brand-yellow/90 px-3 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-widest text-[#431505] backdrop-blur-xs">
+                  <span className="size-1.5 rounded-full bg-[#431505]" />
+                  Platform Utilitas Web · Gratis &amp; Tanpa Login
+                </span>
               </div>
 
-              {/* Floating card kanan-bawah — persis seperti Pulma */}
-              <div className="lg:col-span-5">
-                <Link
-                  href="/downloader"
-                  className="group flex flex-col gap-4 rounded-[20px] border border-white/20 bg-white/95 p-5 shadow-2xl shadow-black/30 backdrop-blur-sm transition-transform hover:-translate-y-0.5 dark:bg-card/95"
-                >
-                  <p className="text-xs font-medium text-muted-foreground">
-                    Tool Aktif Pertama ↗
+              {/* Teks headline + floating card — grid kiri-kanan di bawah */}
+              <div className="grid w-full max-w-full grid-cols-1 items-end gap-6 lg:grid-cols-12">
+                {/* Headline kiri-bawah */}
+                <div className="flex flex-col gap-4 lg:col-span-7">
+                  <h1 className="text-4xl font-medium leading-[1.08] tracking-[-0.04em] text-white sm:text-6xl lg:text-[64px]">
+                    Utilitas digital harian, cepat, rapi, dan{" "}
+                    <span className="font-serif italic text-brand-yellow">
+                      praktis.
+                    </span>
+                  </h1>
+                  <p className="max-w-sm text-sm leading-relaxed text-white/70 sm:text-base">
+                    Mulai dari pengunduh media sosial hingga berbagai perkakas web
+                    modern — semua langsung di browser tanpa akun.
                   </p>
-                  <div className="flex items-center gap-3">
-                    <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-brand-yellow text-[#202020]">
-                      <DownloadIcon className="size-4" />
+                </div>
+
+                {/* Floating card kanan-bawah — persis seperti Pulma */}
+                <div className="lg:col-span-5 lg:justify-self-end lg:w-full lg:max-w-md">
+                  <Link
+                    href="/downloader"
+                    className="group flex flex-col gap-4 rounded-[20px] border border-white/20 bg-white/95 p-5 shadow-2xl shadow-black/30 backdrop-blur-sm transition-transform hover:-translate-y-0.5 dark:bg-card/95"
+                  >
+                    <p className="text-xs font-medium text-muted-foreground">
+                      Tool Aktif Pertama ↗
+                    </p>
+                    <div className="flex items-center gap-3">
+                      <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-brand-yellow text-[#202020]">
+                        <DownloadIcon className="size-4" />
+                      </div>
+                      <div>
+                        <p className="text-sm font-semibold text-foreground">
+                          Social Media Downloader
+                        </p>
+                        <p className="text-xs text-muted-foreground">
+                          Facebook · Instagram · TikTok · X
+                        </p>
+                      </div>
                     </div>
-                    <div>
-                      <p className="text-sm font-semibold text-foreground">
-                        Social Media Downloader
-                      </p>
-                      <p className="text-xs text-muted-foreground">
-                        Facebook · Instagram · TikTok · X
-                      </p>
+                    <div className="flex flex-wrap gap-1.5">
+                      {["MP4 HD", "MP3 Audio", "Foto Original", "No-Watermark"].map(
+                        (tag) => (
+                          <span
+                            key={tag}
+                            className="rounded-md bg-secondary px-2 py-1 text-[11px] font-medium text-secondary-foreground"
+                          >
+                            {tag}
+                          </span>
+                        )
+                      )}
                     </div>
-                  </div>
-                  <div className="flex flex-wrap gap-1.5">
-                    {["MP4 HD", "MP3 Audio", "Foto Original", "No-Watermark"].map(
-                      (tag) => (
-                        <span
-                          key={tag}
-                          className="rounded-md bg-secondary px-2 py-1 text-[11px] font-medium text-secondary-foreground"
-                        >
-                          {tag}
-                        </span>
-                      )
-                    )}
-                  </div>
-                  <div className="flex items-center justify-between border-t border-border/70 pt-3 text-xs font-medium text-foreground">
-                    <span>Tempel link &amp; unduh sekarang</span>
-                    <ArrowRightIcon className="size-3.5 transition-transform group-hover:translate-x-1" />
-                  </div>
-                </Link>
+                    <div className="flex items-center justify-between border-t border-border/70 pt-3 text-xs font-medium text-foreground">
+                      <span>Tempel link &amp; unduh sekarang</span>
+                      <ArrowRightIcon className="size-3.5 transition-transform group-hover:translate-x-1" />
+                    </div>
+                  </Link>
+                </div>
               </div>
             </div>
-          </div>
-        </section>
+          </section>
+        </div>
+
+        {/* Konten lainnya tetap max-w-6xl */}
+        <div className="mx-auto flex w-full max-w-6xl flex-col gap-20 px-4 sm:gap-28 sm:px-6">
 
         {/* 2. About Us, Stats & Platform Logos */}
         <section className="flex flex-col gap-12">
@@ -406,22 +411,24 @@ export default function LandingPage() {
 
         {/* 6. FAQ Accordion + Banner */}
         <FaqSection />
+        </div>
 
-        {/* 7. Final CTA & Footer (Pulma landscape backdrop adaptation) */}
-        <footer className="relative overflow-hidden rounded-[28px] border border-border/60 bg-[#fff4d6] dark:bg-[#1c1916] sm:rounded-[40px]">
-          {/* Mountain landscape backdrop anchored at bottom */}
-          <Image
-            src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1600&q=85"
-            alt="Mountain landscape backdrop"
-            fill
-            className="object-cover object-bottom"
-            sizes="(max-width: 1280px) 100vw, 1280px"
-          />
+        {/* 7. Final CTA & Footer — max-w-full & min-h-screen */}
+        <div className="w-full max-w-full px-3 pb-3 sm:px-6 sm:pb-6">
+          <footer className="relative flex min-h-screen w-full max-w-full overflow-hidden rounded-[28px] border border-border/60 bg-[#fff4d6] dark:bg-[#1c1916] sm:rounded-[40px]">
+            {/* Mountain landscape backdrop anchored at bottom */}
+            <Image
+              src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1600&q=85"
+              alt="Mountain landscape backdrop"
+              fill
+              className="object-cover object-bottom"
+              sizes="100vw"
+            />
 
-          {/* Top cream sky fade into landscape */}
-          <div className="absolute inset-0 bg-gradient-to-b from-[#fff4d6] via-[#fff4d6]/85 via-55% to-black/45 dark:from-[#1c1916] dark:via-[#1c1916]/85 dark:to-black/65" />
+            {/* Top cream sky fade into landscape */}
+            <div className="absolute inset-0 bg-gradient-to-b from-[#fff4d6] via-[#fff4d6]/85 via-55% to-black/45 dark:from-[#1c1916] dark:via-[#1c1916]/85 dark:to-black/65" />
 
-          <div className="relative flex flex-col justify-between px-6 pt-12 pb-6 sm:px-10 sm:pt-16 sm:pb-8 lg:px-14 lg:pt-20">
+            <div className="relative flex min-h-screen w-full max-w-full flex-col justify-between px-6 pt-12 pb-6 sm:px-10 sm:pt-16 sm:pb-8 lg:px-14 lg:pt-20">
             {/* Centered brand, headline, and dual CTAs */}
             <div className="flex flex-col items-center gap-5 text-center">
               <div className="flex items-center gap-2">
@@ -527,7 +534,8 @@ export default function LandingPage() {
               <span className="font-mono">Next.js · Bun · shadcn/ui</span>
             </div>
           </div>
-        </footer>
+          </footer>
+        </div>
       </main>
     </div>
   );
