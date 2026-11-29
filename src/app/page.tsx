@@ -77,10 +77,10 @@ export default function LandingPage() {
         {/* 1. HERO — pas 1 layar bersama SiteNavbar sehingga keempat sudut card terlihat */}
         <div className="w-full max-w-full px-3 pb-3 sm:px-5 sm:pb-5">
           <section className="relative flex min-h-[540px] w-full max-w-full overflow-hidden rounded-[28px] sm:rounded-[36px] lg:h-[calc(100svh-5.25rem)]">
-            {/* Background photo */}
+            {/* Background artwork */}
             <Image
-              src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1600&q=85"
-              alt="YoTools hero background"
+              src="/images/hero-fantasy.jpg"
+              alt="YoTools fantasy botanical hero artwork"
               fill
               priority
               className="object-cover object-center"
