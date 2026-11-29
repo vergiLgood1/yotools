@@ -469,10 +469,10 @@ export function DownloaderWorkbench() {
                   <FieldError>{validationError}</FieldError>
                 ) : (
                   <FieldDescription>
-                    Mendukung link share Facebook (termasuk{" "}
-                    <span className="font-mono text-xs">/share/v/</span> &{" "}
-                    <span className="font-mono text-xs">/reel/</span>), foto,
-                    dan audio.
+                    Mendukung link video, foto, &amp; audio dari Facebook (
+                    <span className="font-mono text-xs">/share/v/</span>,{" "}
+                    <span className="font-mono text-xs">/reel/</span>), Instagram,
+                    TikTok, X, atau tautan media langsung.
                   </FieldDescription>
                 )}
               </Field>
