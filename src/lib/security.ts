@@ -75,3 +75,16 @@ export function sanitizeFilename(name: string, fallback = "yotools-media"): stri
     .slice(0, 80);
   return cleaned || fallback;
 }
+
+export function buildContentDisposition(name: string, ext: string, fallback = "yotools-media"): string {
+  const safeBase = sanitizeFilename(name, fallback);
+  const safeExt = ext.replace(/[^a-z0-9]/gi, "").toLowerCase() || "bin";
+  const utf8Filename = `${safeBase}.${safeExt}`;
+  const asciiBase =
+    safeBase
+      .replace(/[^\x20-\x7E]/g, "")
+      .replace(/\s+/g, " ")
+      .trim() || fallback;
+  const encodedName = encodeURIComponent(utf8Filename);
+  return `attachment; filename="${asciiBase}.${safeExt}"; filename*=UTF-8''${encodedName}`;
+}

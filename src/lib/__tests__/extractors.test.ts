@@ -13,7 +13,11 @@ import {
   getCdnRequestHeaders,
   unescapeJsonString,
 } from "@/lib/extractors/utils";
-import { assertSafeExternalUrl, sanitizeFilename } from "@/lib/security";
+import {
+  assertSafeExternalUrl,
+  buildContentDisposition,
+  sanitizeFilename,
+} from "@/lib/security";
 
 describe("security helpers", () => {
   it("allows valid public http/https URLs", () => {
@@ -48,6 +52,13 @@ describe("security helpers", () => {
     expect(sanitizeFilename("Video: Test / Reel? *2026*")).toBe("Video Test Reel 2026");
     expect(sanitizeFilename("   ///   ", "fallback")).toBe("fallback");
     expect(sanitizeFilename("a".repeat(120)).length).toBe(80);
+  });
+
+  it("builds valid ASCII-safe Content-Disposition headers when title has emojis", () => {
+    const header = buildContentDisposition("SATU PENYELAMATAN KRUSIAL! 🔥\n\nMaarten Paes", "mp4");
+    expect(() => new Headers({ "Content-Disposition": header })).not.toThrow();
+    expect(header).toContain('filename="SATU PENYELAMATAN KRUSIAL! Maarten Paes.mp4"');
+    expect(header).toContain("filename*=UTF-8''");
   });
 });
 

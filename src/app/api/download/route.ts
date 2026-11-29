@@ -6,7 +6,7 @@ import { promisify } from "node:util";
 import { NextRequest, NextResponse } from "next/server";
 import { ExtractorError } from "@/lib/extractors/types";
 import { getCdnRequestHeaders, isFfmpegAvailable } from "@/lib/extractors/utils";
-import { assertSafeExternalUrl, sanitizeFilename } from "@/lib/security";
+import { assertSafeExternalUrl, buildContentDisposition, sanitizeFilename } from "@/lib/security";
 
 const execFileAsync = promisify(execFile);
 const MAX_TRANSCODE_BYTES = 150 * 1024 * 1024; // 150 MB guard for server MP3 transcoding
@@ -67,14 +67,13 @@ export async function GET(request: NextRequest) {
       );
 
       const mp3Buffer = await readFile(outputPath);
-      const encodedName = encodeURIComponent(`${baseName}.mp3`);
 
       return new NextResponse(mp3Buffer, {
         status: 200,
         headers: {
           "Content-Type": "audio/mpeg",
           "Content-Length": String(mp3Buffer.byteLength),
-          "Content-Disposition": `attachment; filename="${baseName}.mp3"; filename*=UTF-8''${encodedName}`,
+          "Content-Disposition": buildContentDisposition(baseName, "mp3"),
           "Cache-Control": "no-store",
         },
       });
@@ -82,12 +81,10 @@ export async function GET(request: NextRequest) {
 
     const contentType = upstream.headers.get("content-type") || "application/octet-stream";
     const contentLength = upstream.headers.get("content-length");
-    const finalFileName = `${baseName}.${rawExt}`;
-    const encodedName = encodeURIComponent(finalFileName);
 
     const headers: Record<string, string> = {
       "Content-Type": contentType,
-      "Content-Disposition": `attachment; filename="${finalFileName}"; filename*=UTF-8''${encodedName}`,
+      "Content-Disposition": buildContentDisposition(baseName, rawExt),
       "Cache-Control": "no-store",
     };
 
