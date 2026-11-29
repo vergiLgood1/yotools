@@ -271,7 +271,7 @@ export function DownloaderWorkbench() {
     if (!result || downloadingId) return;
 
     setDownloadingId(format.id);
-    setDownloadProgress(format.convertToMp3 ? null : 0);
+    setDownloadProgress(0);
 
     const params = new URLSearchParams({
       url: format.url,
@@ -296,17 +296,17 @@ export function DownloaderWorkbench() {
       }
 
       const contentLength = Number(res.headers.get("content-length") || "0");
-      const reader = res.body?.getReader();
 
       let blob: Blob;
-      if (reader && contentLength > 0) {
-        const chunks: Uint8Array<ArrayBuffer>[] = [];
+      if (contentLength > 0 && res.body) {
+        const reader = res.body.getReader();
+        const chunks: BlobPart[] = [];
         let received = 0;
-        while (true) {
+        for (;;) {
           const { done, value } = await reader.read();
           if (done) break;
           if (value) {
-            chunks.push(new Uint8Array(value));
+            chunks.push(value);
             received += value.byteLength;
             setDownloadProgress(
               Math.min(100, Math.round((received / contentLength) * 100))
@@ -320,6 +320,7 @@ export function DownloaderWorkbench() {
             "application/octet-stream",
         });
       } else {
+        // No content-length → can't track progress; consume in one shot
         blob = await res.blob();
         setDownloadProgress(100);
       }
@@ -754,10 +755,10 @@ export function DownloaderWorkbench() {
                               {isThisDownloading ? (
                                 <>
                                   <Spinner data-icon="inline-start" />
-                                  {format.convertToMp3
-                                    ? "Mengonversi..."
-                                    : downloadProgress !== null
-                                      ? `${downloadProgress}%`
+                                  {downloadProgress !== null && downloadProgress > 0
+                                    ? `${downloadProgress}%`
+                                    : format.convertToMp3
+                                      ? "Mengonversi..."
                                       : "Mengunduh..."}
                                 </>
                               ) : (
