@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRightIcon,
@@ -73,86 +74,81 @@ export default function LandingPage() {
       <SiteNavbar activePath="/" />
 
       <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-20 px-4 py-6 sm:gap-28 sm:px-6 sm:py-10">
-        {/* 1. Hero Banner (Pulma-inspired full-width rounded container) */}
-        <section className="relative overflow-hidden rounded-[28px] border border-border/60 bg-gradient-to-br from-[#dce9ef] via-[#fff4d6] to-[#ffdb73]/75 p-6 dark:from-[#272219] dark:via-[#1c1916] dark:to-[#2e2618] sm:rounded-[40px] sm:p-10 lg:p-14">
-          <div className="flex flex-col gap-10 lg:gap-14">
-            <div className="flex flex-col gap-5">
-              <span className="inline-flex w-fit items-center gap-2 rounded-lg bg-card/85 px-3 py-1.5 font-mono text-[11px] font-medium uppercase tracking-wider text-brand-espresso backdrop-blur-xs">
-                <span className="size-1.5 rounded-full bg-brand-espresso" />
-                YoTools · Platform Utilitas Web
-              </span>
+        {/* 1. HERO — full-bleed photo, teks tumpuk kiri-bawah, floating card kanan-bawah */}
+        <section className="relative min-h-[540px] overflow-hidden rounded-[28px] sm:min-h-[620px] sm:rounded-[40px] lg:min-h-[680px]">
+          {/* Background photo */}
+          <Image
+            src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1600&q=85"
+            alt="YoTools hero background"
+            fill
+            priority
+            className="object-cover object-center"
+            sizes="(max-width: 1280px) 100vw, 1280px"
+          />
 
-              <h1 className="max-w-4xl text-4xl font-medium leading-[1.08] tracking-[-0.04em] text-foreground sm:text-6xl lg:text-[68px]">
-                Utilitas digital harian yang{" "}
-                <span className="font-serif italic font-medium text-brand-espresso">
-                  cepat, rapi, dan praktis.
-                </span>
-              </h1>
+          {/* Dark gradient overlay — lebih gelap di bawah agar teks terbaca */}
+          <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/30 to-black/10" />
+
+          {/* Konten hero */}
+          <div className="relative flex h-full min-h-[540px] flex-col justify-between p-6 sm:min-h-[620px] sm:p-10 lg:min-h-[680px] lg:p-14">
+            {/* Badge atas-kiri */}
+            <div>
+              <span className="inline-flex items-center gap-2 rounded-lg bg-brand-yellow/90 px-3 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-widest text-[#431505] backdrop-blur-xs">
+                <span className="size-1.5 rounded-full bg-[#431505]" />
+                Platform Utilitas Web · Gratis &amp; Tanpa Login
+              </span>
             </div>
 
-            <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
-              <div className="flex flex-col gap-5 lg:col-span-7">
-                <p className="max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-                  Mulai dari pengunduh video, audio, dan foto media sosial hingga
-                  berbagai perkakas web modern — semuanya dirancang ringan tanpa
-                  login dan siap dipakai kapan saja.
+            {/* Teks headline + floating card — grid kiri-kanan di bawah */}
+            <div className="grid grid-cols-1 items-end gap-6 lg:grid-cols-12">
+              {/* Headline kiri-bawah */}
+              <div className="flex flex-col gap-4 lg:col-span-7">
+                <h1 className="text-4xl font-medium leading-[1.08] tracking-[-0.04em] text-white sm:text-6xl lg:text-[64px]">
+                  Utilitas digital harian, cepat, rapi, dan{" "}
+                  <span className="font-serif italic text-brand-yellow">
+                    praktis.
+                  </span>
+                </h1>
+                <p className="max-w-sm text-sm leading-relaxed text-white/70 sm:text-base">
+                  Mulai dari pengunduh media sosial hingga berbagai perkakas web
+                  modern — semua langsung di browser tanpa akun.
                 </p>
-                <div className="flex flex-wrap items-center gap-3">
-                  <Button
-                    size="lg"
-                    className="rounded-xl px-6"
-                    render={<Link href="/downloader" />}
-                    nativeButton={false}
-                  >
-                    Buka Media Downloader
-                    <ArrowRightIcon data-icon="inline-end" />
-                  </Button>
-                  <Button
-                    variant="outline"
-                    size="lg"
-                    className="rounded-xl border-border/80 bg-card px-6 hover:bg-card/90"
-                    render={<Link href="/#tools" />}
-                    nativeButton={false}
-                  >
-                    Lihat Katalog Tools
-                  </Button>
-                </div>
               </div>
 
-              {/* Floating Preview Card (mirrors Pulma's bottom-right hero card) */}
+              {/* Floating card kanan-bawah — persis seperti Pulma */}
               <div className="lg:col-span-5">
                 <Link
                   href="/downloader"
-                  className="group flex flex-col gap-4 rounded-[20px] border border-border/70 bg-card p-5 shadow-xl shadow-black/8 transition-transform hover:-translate-y-0.5"
+                  className="group flex flex-col gap-4 rounded-[20px] border border-white/20 bg-white/95 p-5 shadow-2xl shadow-black/30 backdrop-blur-sm transition-transform hover:-translate-y-0.5 dark:bg-card/95"
                 >
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2.5">
-                      <div className="flex size-9 items-center justify-center rounded-xl bg-brand-yellow text-[#202020]">
-                        <DownloadIcon className="size-4" />
-                      </div>
-                      <div>
-                        <p className="text-sm font-medium text-foreground">
-                          Social Media Downloader
-                        </p>
-                        <p className="text-xs text-muted-foreground">
-                          Tool Aktif Pertama
-                        </p>
-                      </div>
+                  <p className="text-xs font-medium text-muted-foreground">
+                    Tool Aktif Pertama ↗
+                  </p>
+                  <div className="flex items-center gap-3">
+                    <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-brand-yellow text-[#202020]">
+                      <DownloadIcon className="size-4" />
                     </div>
-                    <Badge className="rounded-lg">Live</Badge>
+                    <div>
+                      <p className="text-sm font-semibold text-foreground">
+                        Social Media Downloader
+                      </p>
+                      <p className="text-xs text-muted-foreground">
+                        Facebook · Instagram · TikTok · X
+                      </p>
+                    </div>
                   </div>
-
                   <div className="flex flex-wrap gap-1.5">
-                    {["MP4 HD", "MP3 Audio", "Foto Original"].map((tag) => (
-                      <span
-                        key={tag}
-                        className="rounded-md bg-secondary px-2.5 py-1 text-xs font-medium text-secondary-foreground"
-                      >
-                        {tag}
-                      </span>
-                    ))}
+                    {["MP4 HD", "MP3 Audio", "Foto Original", "No-Watermark"].map(
+                      (tag) => (
+                        <span
+                          key={tag}
+                          className="rounded-md bg-secondary px-2 py-1 text-[11px] font-medium text-secondary-foreground"
+                        >
+                          {tag}
+                        </span>
+                      )
+                    )}
                   </div>
-
                   <div className="flex items-center justify-between border-t border-border/70 pt-3 text-xs font-medium text-foreground">
                     <span>Tempel link &amp; unduh sekarang</span>
                     <ArrowRightIcon className="size-3.5 transition-transform group-hover:translate-x-1" />
@@ -411,96 +407,125 @@ export default function LandingPage() {
         {/* 6. FAQ Accordion + Banner */}
         <FaqSection />
 
-        {/* 7. Final CTA & Footer (Pulma Footer adaptation) */}
-        <footer className="rounded-[28px] border border-border/60 bg-gradient-to-b from-secondary via-secondary to-[#ffdb73]/40 p-6 dark:to-[#272219] sm:rounded-[40px] sm:p-10 lg:p-14">
-          <div className="flex flex-col items-center gap-6 border-b border-border/70 pb-12 text-center">
-            <div className="flex size-11 items-center justify-center rounded-2xl bg-primary text-primary-foreground">
-              <RadioIcon className="size-5" />
-            </div>
+        {/* 7. Final CTA & Footer (Pulma landscape backdrop adaptation) */}
+        <footer className="relative overflow-hidden rounded-[28px] border border-border/60 bg-[#fff4d6] dark:bg-[#1c1916] sm:rounded-[40px]">
+          {/* Mountain landscape backdrop anchored at bottom */}
+          <Image
+            src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1600&q=85"
+            alt="Mountain landscape backdrop"
+            fill
+            className="object-cover object-bottom"
+            sizes="(max-width: 1280px) 100vw, 1280px"
+          />
 
-            <h2 className="max-w-2xl text-3xl font-medium tracking-[-0.04em] text-foreground sm:text-5xl">
-              Mulai selesaikan tugas harian dengan{" "}
-              <span className="font-serif italic text-brand-espresso">
-                lebih cepat.
-              </span>
-            </h2>
+          {/* Top cream sky fade into landscape */}
+          <div className="absolute inset-0 bg-gradient-to-b from-[#fff4d6] via-[#fff4d6]/85 via-55% to-black/45 dark:from-[#1c1916] dark:via-[#1c1916]/85 dark:to-black/65" />
 
-            <p className="max-w-lg text-sm leading-relaxed text-muted-foreground sm:text-base">
-              Gunakan Media Downloader sekarang dan nantikan modul perkakas baru
-              yang akan terus ditambahkan ke YoTools.
-            </p>
-
-            <div className="flex flex-wrap items-center justify-center gap-3">
-              <Button
-                size="lg"
-                className="rounded-xl px-6"
-                render={<Link href="/downloader" />}
-                nativeButton={false}
-              >
-                Buka Downloader
-                <ArrowRightIcon data-icon="inline-end" />
-              </Button>
-              <Button
-                variant="outline"
-                size="lg"
-                className="rounded-xl border-border bg-card px-6 hover:bg-card/90"
-                render={<Link href="/#tools" />}
-                nativeButton={false}
-              >
-                Lihat Katalog
-              </Button>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 gap-8 pt-10 text-sm sm:grid-cols-3">
-            <div className="flex flex-col gap-3">
-              <span className="font-medium text-foreground">Navigasi</span>
-              <div className="flex flex-col gap-2 text-muted-foreground">
-                <Link href="/" className="hover:text-foreground">
-                  Beranda
-                </Link>
-                <Link href="/#tools" className="hover:text-foreground">
-                  Katalog Tools
-                </Link>
-                <Link href="/#kategori" className="hover:text-foreground">
-                  Kapabilitas
-                </Link>
-                <Link href="/#faq" className="hover:text-foreground">
-                  FAQ
-                </Link>
-              </div>
-            </div>
-
-            <div className="flex flex-col gap-3">
-              <span className="font-medium text-foreground">Tools Aktif</span>
-              <div className="flex flex-col gap-2 text-muted-foreground">
-                <Link href="/downloader" className="hover:text-foreground">
-                  Social Media Downloader
-                </Link>
-                <Link href="/downloader" className="hover:text-foreground">
-                  Audio &amp; MP3 Extractor
-                </Link>
-                <span className="text-muted-foreground/70">
-                  Image Optimizer (Segera)
-                </span>
-                <span className="text-muted-foreground/70">
-                  PDF Toolkit (Segera)
+          <div className="relative flex flex-col justify-between px-6 pt-12 pb-6 sm:px-10 sm:pt-16 sm:pb-8 lg:px-14 lg:pt-20">
+            {/* Centered brand, headline, and dual CTAs */}
+            <div className="flex flex-col items-center gap-5 text-center">
+              <div className="flex items-center gap-2">
+                <div className="flex size-7 items-center justify-center rounded-lg bg-primary text-primary-foreground">
+                  <RadioIcon className="size-3.5" />
+                </div>
+                <span className="text-base font-medium tracking-tight text-foreground">
+                  YoTools
                 </span>
               </div>
-            </div>
 
-            <div className="flex flex-col gap-3">
-              <span className="font-medium text-foreground">Ketentuan</span>
-              <p className="text-xs leading-relaxed text-muted-foreground">
-                Gunakan YoTools hanya untuk konten publik dan keperluan pribadi
-                yang sah sesuai hak cipta masing-masing platform.
+              <h2 className="max-w-2xl text-4xl font-medium leading-[1.08] tracking-[-0.04em] text-foreground sm:text-5xl lg:text-[60px]">
+                Mulai kerja lebih cepat
+                <br />
+                dengan{" "}
+                <span className="font-serif italic font-medium text-brand-espresso">
+                  kemudahan.
+                </span>
+              </h2>
+
+              <p className="max-w-md text-sm leading-relaxed text-muted-foreground sm:text-base">
+                Gunakan Media Downloader sekarang dan nantikan modul perkakas
+                baru yang akan terus ditambahkan ke YoTools.
               </p>
-            </div>
-          </div>
 
-          <div className="mt-10 flex flex-col items-start justify-between gap-2 border-t border-border/70 pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center">
-            <span>© 2026 YoTools. All rights reserved.</span>
-            <span className="font-mono">Next.js · Bun · shadcn/ui</span>
+              <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+                <Button
+                  size="lg"
+                  className="rounded-xl px-6"
+                  render={<Link href="/downloader" />}
+                  nativeButton={false}
+                >
+                  Buka Downloader
+                </Button>
+                <Button
+                  variant="outline"
+                  size="lg"
+                  className="rounded-xl border-border/80 bg-card px-6 hover:bg-card/90"
+                  render={<Link href="/#tools" />}
+                  nativeButton={false}
+                >
+                  Lihat Katalog
+                </Button>
+              </div>
+            </div>
+
+            {/* Centered 3-column link directory */}
+            <div className="mx-auto mt-14 grid w-full max-w-xl grid-cols-3 gap-6 text-xs sm:mt-16 sm:gap-10 sm:text-sm">
+              <div className="flex flex-col gap-2.5">
+                <span className="text-xs font-medium text-muted-foreground">
+                  Navigasi
+                </span>
+                <div className="flex flex-col gap-2 font-medium text-foreground">
+                  <Link href="/" className="hover:underline">
+                    Beranda
+                  </Link>
+                  <Link href="/#tools" className="hover:underline">
+                    Katalog Tools
+                  </Link>
+                  <Link href="/#kategori" className="hover:underline">
+                    Kapabilitas
+                  </Link>
+                  <Link href="/#faq" className="hover:underline">
+                    FAQ
+                  </Link>
+                </div>
+              </div>
+
+              <div className="flex flex-col gap-2.5">
+                <span className="text-xs font-medium text-muted-foreground">
+                  Tools Aktif
+                </span>
+                <div className="flex flex-col gap-2 font-medium text-foreground">
+                  <Link href="/downloader" className="hover:underline">
+                    Media Downloader
+                  </Link>
+                  <Link href="/downloader" className="hover:underline">
+                    Audio Extractor
+                  </Link>
+                  <span className="text-foreground/60">Image Optimizer</span>
+                  <span className="text-foreground/60">PDF Toolkit</span>
+                </div>
+              </div>
+
+              <div className="flex flex-col gap-2.5">
+                <span className="text-xs font-medium text-muted-foreground">
+                  Legal
+                </span>
+                <div className="flex flex-col gap-2 font-medium text-foreground">
+                  <Link href="/#faq" className="hover:underline">
+                    Ketentuan Pakai
+                  </Link>
+                  <Link href="/#faq" className="hover:underline">
+                    Privasi Data
+                  </Link>
+                </div>
+              </div>
+            </div>
+
+            {/* Bottom copyright bar over landscape */}
+            <div className="mt-20 flex flex-col items-start justify-between gap-2 text-xs text-white/90 drop-shadow-xs sm:mt-28 sm:flex-row sm:items-center">
+              <span>© 2026 YoTools. All rights reserved.</span>
+              <span className="font-mono">Next.js · Bun · shadcn/ui</span>
+            </div>
           </div>
         </footer>
       </main>
