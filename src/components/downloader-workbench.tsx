@@ -71,7 +71,6 @@ import type {
 } from "@/lib/extractors/types";
 import { cn } from "@/lib/utils";
 
-const SAMPLE_FACEBOOK_URL = "https://www.facebook.com/share/v/1AC6eT5A6u/";
 const HISTORY_STORAGE_KEY = "yotools:recent-extractions:v1";
 
 interface HistoryItem {
@@ -113,7 +112,7 @@ function FormatTypeIcon({ type }: { type: MediaType }) {
 }
 
 export function DownloaderWorkbench() {
-  const [urlInput, setUrlInput] = React.useState(SAMPLE_FACEBOOK_URL);
+  const [urlInput, setUrlInput] = React.useState("");
   const [validationError, setValidationError] = React.useState<string | null>(
     null
   );
@@ -247,12 +246,6 @@ export function DownloaderWorkbench() {
     } catch {
       toast.error("Izin clipboard ditolak browser. Tempel manual dengan Ctrl+V.");
     }
-  };
-
-  const handleLoadSample = () => {
-    setUrlInput(SAMPLE_FACEBOOK_URL);
-    setValidationError(null);
-    void runExtraction(SAMPLE_FACEBOOK_URL);
   };
 
   const handleCopyResolvedUrl = async () => {
@@ -426,7 +419,7 @@ export function DownloaderWorkbench() {
                     inputMode="url"
                     autoComplete="off"
                     spellCheck={false}
-                    placeholder="https://www.facebook.com/share/v/1AC6eT5A6u/"
+                    placeholder="https://..."
                     value={urlInput}
                     aria-invalid={Boolean(validationError)}
                     onChange={(e) => {
@@ -503,17 +496,6 @@ export function DownloaderWorkbench() {
                     Ekstrak Media
                   </>
                 )}
-              </Button>
-
-              <Button
-                type="button"
-                variant="outline"
-                size="lg"
-                disabled={isExtracting}
-                onClick={handleLoadSample}
-              >
-                <PlayIcon data-icon="inline-start" />
-                Uji Sampel Facebook
               </Button>
             </div>
           </form>
@@ -796,14 +778,17 @@ export function DownloaderWorkbench() {
                 <EmptyTitle>Siap Mengekstrak Media Sosial</EmptyTitle>
                 <EmptyDescription>
                   Tempel tautan video, musik, atau foto dari Facebook,
-                  Instagram, TikTok, atau X — atau uji langsung dengan sampel
-                  video Facebook di bawah ini.
+                  Instagram, TikTok, atau X untuk mulai mengekstrak media.
                 </EmptyDescription>
               </EmptyHeader>
               <EmptyContent>
-                <Button type="button" onClick={handleLoadSample}>
-                  <PlayIcon data-icon="inline-start" />
-                  Coba Sampel: facebook.com/share/v/1AC6eT5A6u/
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={handlePasteClipboard}
+                >
+                  <ClipboardPasteIcon data-icon="inline-start" />
+                  Tempel dari Clipboard
                 </Button>
               </EmptyContent>
             </Empty>
