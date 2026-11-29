@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { ExtractorError } from "@/lib/extractors/types";
-import { BROWSER_HEADERS } from "@/lib/extractors/utils";
+import { getCdnRequestHeaders } from "@/lib/extractors/utils";
 import { assertSafeExternalUrl } from "@/lib/security";
 
 export async function GET(request: NextRequest) {
@@ -13,10 +13,10 @@ export async function GET(request: NextRequest) {
     const safeUrl = assertSafeExternalUrl(rawUrl);
     const upstream = await fetch(safeUrl.toString(), {
       method: "GET",
-      headers: {
-        "User-Agent": BROWSER_HEADERS["User-Agent"],
-        Accept: "image/avif,image/webp,image/apng,image/*,*/*;q=0.8",
-      },
+      headers: getCdnRequestHeaders(
+        safeUrl,
+        "image/avif,image/webp,image/apng,image/*,*/*;q=0.8"
+      ),
       redirect: "follow",
       signal: AbortSignal.timeout(12000),
     });

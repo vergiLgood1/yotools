@@ -13,7 +13,6 @@ import {
   extractTitleTag,
   isFfmpegAvailable,
   isYtDlpAvailable,
-  unescapeJsonString,
 } from "@/lib/extractors/utils";
 
 const execFileAsync = promisify(execFile);
@@ -174,120 +173,6 @@ export async function extractXMedia(originalUrl: string): Promise<ExtractedMedia
     durationSeconds,
     thumbnailUrl,
     mediaKind: hasVideo ? "video" : "photo",
-    formats,
-    extractedAt: new Date().toISOString(),
-  };
-}
-
-export async function extractTikTokMedia(originalUrl: string): Promise<ExtractedMedia | null> {
-  const res = await fetch(originalUrl, {
-    headers: BROWSER_HEADERS,
-    redirect: "follow",
-    signal: AbortSignal.timeout(15000),
-  });
-  if (!res.ok) return null;
-
-  const html = await res.text();
-  const resolvedUrl = res.url || originalUrl;
-  const meta = extractMetaTags(html);
-
-  const rehydrationMatch = html.match(
-    /<script[^>]*id="__UNIVERSAL_DATA_FOR_REHYDRATION__"[^>]*>([\s\S]*?)<\/script>/
-  );
-  const formats: MediaFormat[] = [];
-  let title = meta["og:title"] || extractTitleTag(html) || "TikTok Media";
-  let author: string | undefined;
-  let thumbnailUrl = meta["og:image"];
-  let durationSeconds: number | undefined;
-
-  if (rehydrationMatch?.[1]) {
-    try {
-      const json = JSON.parse(rehydrationMatch[1]) as Record<string, unknown>;
-      const defaultScope = (json["__DEFAULT_SCOPE__"] as Record<string, unknown>) || {};
-      const videoDetail = (defaultScope["webapp.video-detail"] as Record<string, unknown>) || {};
-      const itemInfo = (videoDetail["itemInfo"] as Record<string, unknown>) || {};
-      const itemStruct = (itemInfo["itemStruct"] as Record<string, unknown>) || {};
-
-      if (typeof itemStruct["desc"] === "string" && itemStruct["desc"]) {
-        title = itemStruct["desc"];
-      }
-      const authorObj = itemStruct["author"] as { nickname?: string; uniqueId?: string } | undefined;
-      if (authorObj?.nickname) {
-        author = authorObj.uniqueId
-          ? `${authorObj.nickname} (@${authorObj.uniqueId})`
-          : authorObj.nickname;
-      }
-
-      const videoObj = itemStruct["video"] as {
-        playAddr?: string;
-        downloadAddr?: string;
-        cover?: string;
-        duration?: number;
-      } | undefined;
-
-      if (videoObj?.cover) thumbnailUrl = videoObj.cover;
-      if (videoObj?.duration) durationSeconds = videoObj.duration;
-
-      const playUrl = videoObj?.playAddr || videoObj?.downloadAddr;
-      if (playUrl) {
-        formats.push({
-          id: "tt-video-hd",
-          label: "Video TikTok (MP4)",
-          quality: "HD MP4",
-          type: "video",
-          ext: "mp4",
-          url: unescapeJsonString(playUrl),
-          mimeType: "video/mp4",
-          hasAudio: true,
-          hasVideo: true,
-        });
-      }
-
-      const musicObj = itemStruct["music"] as { playUrl?: string; title?: string } | undefined;
-      if (musicObj?.playUrl) {
-        formats.push({
-          id: "tt-audio-mp3",
-          label: musicObj.title ? `Musik: ${musicObj.title}` : "Audio / Musik Asli",
-          quality: "MP3 Audio",
-          type: "audio",
-          ext: "mp3",
-          url: unescapeJsonString(musicObj.playUrl),
-          mimeType: "audio/mpeg",
-          hasAudio: true,
-          hasVideo: false,
-        });
-      }
-    } catch {
-      // Fallback to meta tags below
-    }
-  }
-
-  if (formats.length === 0 && (meta["og:video"] || meta["og:video:secure_url"])) {
-    const videoUrl = meta["og:video:secure_url"] || meta["og:video"];
-    formats.push({
-      id: "tt-og-video",
-      label: "Video TikTok (MP4)",
-      quality: "Standard MP4",
-      type: "video",
-      ext: "mp4",
-      url: videoUrl,
-      mimeType: "video/mp4",
-      hasAudio: true,
-      hasVideo: true,
-    });
-  }
-
-  if (formats.length === 0) return null;
-
-  return {
-    platform: "tiktok",
-    originalUrl,
-    resolvedUrl,
-    title,
-    author,
-    durationSeconds,
-    thumbnailUrl,
-    mediaKind: formats.some((f) => f.type === "video") ? "video" : "audio",
     formats,
     extractedAt: new Date().toISOString(),
   };

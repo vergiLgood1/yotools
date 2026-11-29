@@ -5,7 +5,7 @@ import path from "node:path";
 import { promisify } from "node:util";
 import { NextRequest, NextResponse } from "next/server";
 import { ExtractorError } from "@/lib/extractors/types";
-import { BROWSER_HEADERS, isFfmpegAvailable } from "@/lib/extractors/utils";
+import { getCdnRequestHeaders, isFfmpegAvailable } from "@/lib/extractors/utils";
 import { assertSafeExternalUrl, sanitizeFilename } from "@/lib/security";
 
 const execFileAsync = promisify(execFile);
@@ -26,10 +26,7 @@ export async function GET(request: NextRequest) {
 
     const upstream = await fetch(safeUrl.toString(), {
       method: "GET",
-      headers: {
-        "User-Agent": BROWSER_HEADERS["User-Agent"],
-        Accept: "*/*",
-      },
+      headers: getCdnRequestHeaders(safeUrl, "*/*"),
       redirect: "follow",
       signal: AbortSignal.timeout(60000),
     });

@@ -1,11 +1,12 @@
 import { extractFacebookMedia } from "@/lib/extractors/facebook";
+import { extractInstagramMedia } from "@/lib/extractors/instagram";
 import {
   extractDirectMedia,
   extractGenericOpenGraph,
-  extractTikTokMedia,
   extractWithYtDlp,
   extractXMedia,
 } from "@/lib/extractors/social";
+import { extractTikTokMedia } from "@/lib/extractors/tiktok";
 import { ExtractedMedia, MediaPlatform } from "@/lib/extractors/types";
 import { assertSafeExternalUrl } from "@/lib/security";
 
@@ -20,7 +21,11 @@ export function detectPlatform(url: URL): MediaPlatform {
   ) {
     return "facebook";
   }
-  if (host === "instagram.com" || host.endsWith(".instagram.com")) {
+  if (
+    host === "instagram.com" ||
+    host.endsWith(".instagram.com") ||
+    host === "instagr.am"
+  ) {
     return "instagram";
   }
   if (host === "tiktok.com" || host.endsWith(".tiktok.com")) {
@@ -56,17 +61,20 @@ export async function extractMediaFromUrl(rawUrl: string): Promise<ExtractedMedi
     return extractFacebookMedia(normalizedUrl);
   }
 
+  if (platform === "instagram") {
+    return extractInstagramMedia(normalizedUrl);
+  }
+
+  if (platform === "tiktok") {
+    return extractTikTokMedia(normalizedUrl);
+  }
+
   if (platform === "x") {
     const xResult = await extractXMedia(normalizedUrl);
     if (xResult) return xResult;
   }
 
-  if (platform === "tiktok") {
-    const ttResult = await extractTikTokMedia(normalizedUrl);
-    if (ttResult) return ttResult;
-  }
-
-  // Try yt-dlp if available on the host (broadest support for YouTube, IG, etc.)
+  // Try yt-dlp if available on the host (broadest support for YouTube, etc.)
   const ytDlpResult = await extractWithYtDlp(normalizedUrl, platform);
   if (ytDlpResult) return ytDlpResult;
 

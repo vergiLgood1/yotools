@@ -101,3 +101,19 @@ export async function isYtDlpAvailable(): Promise<boolean> {
   }
   return cachedYtDlpAvailable;
 }
+
+export function getCdnRequestHeaders(targetUrl: URL, accept = "*/*"): Record<string, string> {
+  const host = targetUrl.hostname.toLowerCase();
+  const headers: Record<string, string> = {
+    "User-Agent": BROWSER_HEADERS["User-Agent"],
+    Accept: accept,
+  };
+
+  if (host.includes("tiktok")) {
+    headers.Referer = "https://www.tiktok.com/";
+  } else if (host.includes("cdninstagram") || host.includes("instagram")) {
+    headers.Referer = "https://www.instagram.com/";
+  }
+
+  return headers;
+}
