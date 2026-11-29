@@ -74,9 +74,9 @@ export default function LandingPage() {
       <SiteNavbar activePath="/" />
 
       <main className="flex w-full flex-1 flex-col gap-20 sm:gap-28">
-        {/* 1. HERO — max-w-full & min-h-screen */}
-        <div className="w-full max-w-full px-3 pt-3 sm:px-6 sm:pt-4">
-          <section className="relative flex min-h-screen w-full max-w-full overflow-hidden rounded-[28px] sm:rounded-[40px]">
+        {/* 1. HERO — pas 1 layar bersama SiteNavbar sehingga keempat sudut card terlihat */}
+        <div className="w-full max-w-full px-3 pb-3 sm:px-5 sm:pb-5">
+          <section className="relative flex min-h-[540px] w-full max-w-full overflow-hidden rounded-[28px] sm:rounded-[36px] lg:h-[calc(100svh-5.25rem)]">
             {/* Background photo */}
             <Image
               src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1600&q=85"
@@ -88,39 +88,40 @@ export default function LandingPage() {
             />
 
             {/* Dark gradient overlay — lebih gelap di bawah agar teks terbaca */}
-            <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/30 to-black/10" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/30 to-black/15" />
 
-            {/* Konten hero (max-w-full) */}
-            <div className="relative flex min-h-screen w-full max-w-full flex-col justify-between p-6 sm:p-10 lg:p-14">
-              {/* Badge atas-kiri */}
-              <div>
-                <span className="inline-flex items-center gap-2 rounded-lg bg-brand-yellow/90 px-3 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-widest text-[#431505] backdrop-blur-xs">
+            {/* Konten hero (mengisi penuh card hero) */}
+            <div className="relative flex w-full max-w-full flex-1 flex-col justify-between p-6 sm:p-10 lg:p-12">
+              {/* Badge + Headline atas-kiri (seperti Pulma) */}
+              <div className="flex flex-col gap-4">
+                <span className="inline-flex w-fit items-center gap-2 rounded-lg bg-brand-yellow/90 px-3 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-widest text-[#431505] backdrop-blur-xs">
                   <span className="size-1.5 rounded-full bg-[#431505]" />
                   Platform Utilitas Web · Gratis &amp; Tanpa Login
                 </span>
+                <h1 className="max-w-3xl text-4xl font-medium leading-[1.08] tracking-[-0.04em] text-white sm:text-5xl lg:text-[62px]">
+                  Utilitas digital harian,
+                  <br />
+                  cepat, rapi, dan{" "}
+                  <span className="font-serif italic text-brand-yellow">
+                    praktis.
+                  </span>
+                </h1>
               </div>
 
-              {/* Teks headline + floating card — grid kiri-kanan di bawah */}
+              {/* Subcopy kiri-bawah + Floating card kanan-bawah */}
               <div className="grid w-full max-w-full grid-cols-1 items-end gap-6 lg:grid-cols-12">
-                {/* Headline kiri-bawah */}
-                <div className="flex flex-col gap-4 lg:col-span-7">
-                  <h1 className="text-4xl font-medium leading-[1.08] tracking-[-0.04em] text-white sm:text-6xl lg:text-[64px]">
-                    Utilitas digital harian, cepat, rapi, dan{" "}
-                    <span className="font-serif italic text-brand-yellow">
-                      praktis.
-                    </span>
-                  </h1>
-                  <p className="max-w-sm text-sm leading-relaxed text-white/70 sm:text-base">
+                <div className="lg:col-span-6">
+                  <p className="max-w-sm text-sm leading-relaxed text-white/80 sm:text-base">
                     Mulai dari pengunduh media sosial hingga berbagai perkakas web
                     modern — semua langsung di browser tanpa akun.
                   </p>
                 </div>
 
                 {/* Floating card kanan-bawah — persis seperti Pulma */}
-                <div className="lg:col-span-5 lg:justify-self-end lg:w-full lg:max-w-md">
+                <div className="lg:col-span-6 lg:justify-self-end lg:w-full lg:max-w-sm">
                   <Link
                     href="/downloader"
-                    className="group flex flex-col gap-4 rounded-[20px] border border-white/20 bg-white/95 p-5 shadow-2xl shadow-black/30 backdrop-blur-sm transition-transform hover:-translate-y-0.5 dark:bg-card/95"
+                    className="group flex flex-col gap-3 rounded-[20px] border border-white/20 bg-white/95 p-4 shadow-2xl shadow-black/30 backdrop-blur-sm transition-transform hover:-translate-y-0.5 dark:bg-card/95 sm:p-5"
                   >
                     <p className="text-xs font-medium text-muted-foreground">
                       Tool Aktif Pertama ↗
@@ -150,7 +151,7 @@ export default function LandingPage() {
                         )
                       )}
                     </div>
-                    <div className="flex items-center justify-between border-t border-border/70 pt-3 text-xs font-medium text-foreground">
+                    <div className="flex items-center justify-between border-t border-border/70 pt-2.5 text-xs font-medium text-foreground">
                       <span>Tempel link &amp; unduh sekarang</span>
                       <ArrowRightIcon className="size-3.5 transition-transform group-hover:translate-x-1" />
                     </div>
@@ -413,9 +414,9 @@ export default function LandingPage() {
         <FaqSection />
         </div>
 
-        {/* 7. Final CTA & Footer — max-w-full & min-h-screen */}
-        <div className="w-full max-w-full px-3 pb-3 sm:px-6 sm:pb-6">
-          <footer className="relative flex min-h-screen w-full max-w-full overflow-hidden rounded-[28px] border border-border/60 bg-[#fff4d6] dark:bg-[#1c1916] sm:rounded-[40px]">
+        {/* 7. Final CTA & Footer — pas 1 layar bersama SiteNavbar sehingga keempat sudut card terlihat */}
+        <div className="w-full max-w-full px-3 pb-3 sm:px-5 sm:pb-5">
+          <footer className="relative flex min-h-[540px] w-full max-w-full overflow-hidden rounded-[28px] border border-border/60 bg-[#fff4d6] dark:bg-[#1c1916] sm:rounded-[36px] lg:min-h-[calc(100svh-5.25rem)]">
             {/* Mountain landscape backdrop anchored at bottom */}
             <Image
               src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1600&q=85"
@@ -428,7 +429,7 @@ export default function LandingPage() {
             {/* Top cream sky fade into landscape */}
             <div className="absolute inset-0 bg-gradient-to-b from-[#fff4d6] via-[#fff4d6]/85 via-55% to-black/45 dark:from-[#1c1916] dark:via-[#1c1916]/85 dark:to-black/65" />
 
-            <div className="relative flex min-h-screen w-full max-w-full flex-col justify-between px-6 pt-12 pb-6 sm:px-10 sm:pt-16 sm:pb-8 lg:px-14 lg:pt-20">
+            <div className="relative flex w-full max-w-full flex-1 flex-col justify-between px-6 pt-10 pb-6 sm:px-10 sm:pt-12 sm:pb-7 lg:px-12 lg:pt-14">
             {/* Centered brand, headline, and dual CTAs */}
             <div className="flex flex-col items-center gap-5 text-center">
               <div className="flex items-center gap-2">
@@ -476,7 +477,7 @@ export default function LandingPage() {
             </div>
 
             {/* Centered 3-column link directory */}
-            <div className="mx-auto mt-14 grid w-full max-w-xl grid-cols-3 gap-6 text-xs sm:mt-16 sm:gap-10 sm:text-sm">
+            <div className="mx-auto mt-10 grid w-full max-w-xl grid-cols-3 gap-6 text-xs sm:mt-12 sm:gap-10 sm:text-sm">
               <div className="flex flex-col gap-2.5">
                 <span className="text-xs font-medium text-muted-foreground">
                   Navigasi
@@ -529,7 +530,7 @@ export default function LandingPage() {
             </div>
 
             {/* Bottom copyright bar over landscape */}
-            <div className="mt-20 flex flex-col items-start justify-between gap-2 text-xs text-white/90 drop-shadow-xs sm:mt-28 sm:flex-row sm:items-center">
+            <div className="mt-12 flex flex-col items-start justify-between gap-2 text-xs text-white/90 drop-shadow-xs sm:mt-16 sm:flex-row sm:items-center">
               <span>© 2026 YoTools. All rights reserved.</span>
               <span className="font-mono">Next.js · Bun · shadcn/ui</span>
             </div>

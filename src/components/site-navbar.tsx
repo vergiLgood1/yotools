@@ -9,7 +9,7 @@ interface SiteNavbarProps {
 
 export function SiteNavbar({ activePath = "/" }: SiteNavbarProps) {
   return (
-    <header className="sticky top-0 z-30 border-b border-border/70 bg-background/90 backdrop-blur-md">
+    <header className="sticky top-0 z-30 bg-background/90 backdrop-blur-md">
       <div className="mx-auto flex h-16 w-full max-w-full items-center justify-between px-4 sm:px-8">
         <Link href="/" className="flex items-center gap-2.5">
           <div className="flex size-8 items-center justify-center rounded-xl bg-primary text-primary-foreground">
