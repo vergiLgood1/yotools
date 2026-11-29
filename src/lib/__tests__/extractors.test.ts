@@ -1,6 +1,9 @@
 import { describe, expect, it } from "bun:test";
 import { detectPlatform } from "@/lib/extractors";
-import { extractInstagramShortcode } from "@/lib/extractors/instagram";
+import {
+  extractEmbedContextNode,
+  extractInstagramShortcode,
+} from "@/lib/extractors/instagram";
 import { extractDirectMedia } from "@/lib/extractors/social";
 import { ExtractorError } from "@/lib/extractors/types";
 import {
@@ -68,6 +71,25 @@ describe("platform detection", () => {
     expect(extractInstagramShortcode("https://www.instagram.com/tv/B12345/")).toBe("B12345");
     expect(extractInstagramShortcode("https://www.instagram.com/explore/")).toBeNull();
     expect(extractInstagramShortcode("not-a-valid-url")).toBeNull();
+  });
+
+  it("parses double-encoded contextJSON video nodes from Instagram embed HTML", () => {
+    const inner = JSON.stringify({
+      gql_data: {
+        shortcode_media: {
+          is_video: true,
+          video_url: "https://scontent.cdninstagram.com/v/reel.mp4?dl=1",
+          display_url: "https://scontent.cdninstagram.com/v/cover.jpg",
+          owner: { username: "creator", full_name: "Creator" },
+        },
+      },
+    });
+    const escapedInner = JSON.stringify(inner).slice(1, -1);
+    const html = `<script>s.handle({"contextJSON":"${escapedInner}"});</script>`;
+    const node = extractEmbedContextNode(html);
+    expect(node?.is_video).toBe(true);
+    expect(node?.video_url).toBe("https://scontent.cdninstagram.com/v/reel.mp4?dl=1");
+    expect(node?.display_url).toBe("https://scontent.cdninstagram.com/v/cover.jpg");
   });
 });
 
