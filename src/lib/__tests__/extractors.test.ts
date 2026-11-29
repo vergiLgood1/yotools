@@ -1,0 +1,101 @@
+import { describe, expect, it } from "bun:test";
+import { detectPlatform } from "@/lib/extractors";
+import { extractDirectMedia } from "@/lib/extractors/social";
+import { ExtractorError } from "@/lib/extractors/types";
+import {
+  decodeHtmlEntities,
+  estimateSizeLabel,
+  extractMetaTags,
+  unescapeJsonString,
+} from "@/lib/extractors/utils";
+import { assertSafeExternalUrl, sanitizeFilename } from "@/lib/security";
+
+describe("security helpers", () => {
+  it("allows valid public http/https URLs", () => {
+    const parsed = assertSafeExternalUrl("https://www.facebook.com/share/v/1AC6eT5A6u/");
+    expect(parsed.hostname).toBe("www.facebook.com");
+    expect(parsed.protocol).toBe("https:");
+  });
+
+  it("blocks non-http protocols and malformed URLs", () => {
+    expect(() => assertSafeExternalUrl("not-a-url")).toThrow(ExtractorError);
+    expect(() => assertSafeExternalUrl("file:///etc/passwd")).toThrow(ExtractorError);
+    expect(() => assertSafeExternalUrl("javascript:alert(1)")).toThrow(ExtractorError);
+  });
+
+  it("blocks localhost, loopback, private IPv4, and metadata IPs (SSRF)", () => {
+    const blocked = [
+      "http://localhost:3000",
+      "http://127.0.0.1:8080/api",
+      "http://10.0.0.1/admin",
+      "http://172.16.0.5/internal",
+      "http://192.168.1.1/",
+      "http://169.254.169.254/latest/meta-data/",
+      "http://[::1]:3000/",
+      "http://service.internal/health",
+    ];
+    for (const url of blocked) {
+      expect(() => assertSafeExternalUrl(url)).toThrow(ExtractorError);
+    }
+  });
+
+  it("sanitizes filenames safely", () => {
+    expect(sanitizeFilename("Video: Test / Reel? *2026*")).toBe("Video Test Reel 2026");
+    expect(sanitizeFilename("   ///   ", "fallback")).toBe("fallback");
+    expect(sanitizeFilename("a".repeat(120)).length).toBe(80);
+  });
+});
+
+describe("platform detection", () => {
+  it("detects supported social media platforms", () => {
+    expect(detectPlatform(new URL("https://www.facebook.com/share/v/1AC6eT5A6u/"))).toBe("facebook");
+    expect(detectPlatform(new URL("https://fb.watch/abc123/"))).toBe("facebook");
+    expect(detectPlatform(new URL("https://www.instagram.com/reel/xyz/"))).toBe("instagram");
+    expect(detectPlatform(new URL("https://www.tiktok.com/@user/video/123"))).toBe("tiktok");
+    expect(detectPlatform(new URL("https://x.com/user/status/12345"))).toBe("x");
+    expect(detectPlatform(new URL("https://youtu.be/dQw4w9WgXcQ"))).toBe("youtube");
+    expect(detectPlatform(new URL("https://example.com/post"))).toBe("web");
+  });
+});
+
+describe("extractor utilities", () => {
+  it("decodes HTML entities and JSON escapes", () => {
+    expect(decodeHtmlEntities("Rock &amp; Roll &#39;Live&#39; &quot;HD&quot;")).toBe(
+      "Rock & Roll 'Live' \"HD\""
+    );
+    expect(unescapeJsonString("https:\\/\\/cdn.example.com\\/v.mp4?a=1\\u0026b=2")).toBe(
+      "https://cdn.example.com/v.mp4?a=1&b=2"
+    );
+  });
+
+  it("extracts OpenGraph meta tags", () => {
+    const html = `
+      <html>
+        <head>
+          <meta property="og:title" content="Sample &amp; Title" />
+          <meta name="twitter:player:stream" content="https://cdn.example.com/video.mp4" />
+        </head>
+      </html>
+    `;
+    const tags = extractMetaTags(html);
+    expect(tags["og:title"]).toBe("Sample & Title");
+    expect(tags["twitter:player:stream"]).toBe("https://cdn.example.com/video.mp4");
+  });
+
+  it("estimates readable file sizes", () => {
+    expect(estimateSizeLabel(undefined, 100)).toBeUndefined();
+    expect(estimateSizeLabel(500_000, 160)).toBe("~9.5 MB");
+    expect(estimateSizeLabel(64_000, 30)).toBe("~234 KB");
+  });
+
+  it("extracts direct media URLs without network calls", async () => {
+    const mp4 = await extractDirectMedia("https://cdn.example.com/clip%20demo.mp4");
+    expect(mp4?.platform).toBe("direct");
+    expect(mp4?.mediaKind).toBe("video");
+    expect(mp4?.title).toBe("clip demo.mp4");
+    expect(mp4?.formats[0]?.ext).toBe("mp4");
+
+    const nonMedia = await extractDirectMedia("https://example.com/article");
+    expect(nonMedia).toBeNull();
+  });
+});
