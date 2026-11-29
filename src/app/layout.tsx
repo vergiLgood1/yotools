@@ -22,9 +22,40 @@ const loraSerif = Lora({
 });
 
 export const metadata: Metadata = {
-  title: "YoTools — Kumpulan Utilitas Web Cepat & Praktis",
+  title: {
+    default: "YoTools — Kumpulan Utilitas Web Cepat & Praktis",
+    template: "%s | YoTools",
+  },
   description:
     "Platform utilitas web modern untuk mengunduh media sosial, mengolah audio, gambar, dan berbagai kebutuhan digital dalam satu tempat.",
+  applicationName: "YoTools",
+  icons: {
+    icon: [{ url: "/images/yotools-logo.png", type: "image/png" }],
+    apple: [{ url: "/images/yotools-logo.png", type: "image/png" }],
+  },
+  openGraph: {
+    type: "website",
+    locale: "id_ID",
+    siteName: "YoTools",
+    title: "YoTools — Kumpulan Utilitas Web Cepat & Praktis",
+    description:
+      "Platform utilitas web modern untuk mengunduh media sosial, mengolah audio, gambar, dan berbagai kebutuhan digital dalam satu tempat.",
+    images: [
+      {
+        url: "/images/yotools-logo.png",
+        width: 512,
+        height: 512,
+        alt: "YoTools Logo",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary",
+    title: "YoTools — Kumpulan Utilitas Web Cepat & Praktis",
+    description:
+      "Platform utilitas web modern untuk mengunduh media sosial, mengolah audio, gambar, dan berbagai kebutuhan digital dalam satu tempat.",
+    images: ["/images/yotools-logo.png"],
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

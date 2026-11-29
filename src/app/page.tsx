@@ -8,7 +8,6 @@ import {
   LayersIcon,
   MusicIcon,
   QrCodeIcon,
-  RadioIcon,
   ShieldCheckIcon,
   SparklesIcon,
 } from "lucide-react";
@@ -433,9 +432,13 @@ export default function LandingPage() {
             {/* Centered brand, headline, and dual CTAs */}
             <div className="flex flex-col items-center gap-5 text-center">
               <div className="flex items-center gap-2">
-                <div className="flex size-7 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-                  <RadioIcon className="size-3.5" />
-                </div>
+                <Image
+                  src="/images/yotools-logo.png"
+                  alt="YoTools Logo"
+                  width={28}
+                  height={28}
+                  className="size-7 rounded-lg border border-border/60 object-cover"
+                />
                 <span className="text-base font-medium tracking-tight text-foreground">
                   YoTools
                 </span>
