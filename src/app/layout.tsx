@@ -30,8 +30,10 @@ export const metadata: Metadata = {
     "Platform utilitas web modern untuk mengunduh media sosial, mengolah audio, gambar, dan berbagai kebutuhan digital dalam satu tempat.",
   applicationName: "YoTools",
   icons: {
-    icon: [{ url: "/images/yotools-logo.png", type: "image/png" }],
-    apple: [{ url: "/images/yotools-logo.png", type: "image/png" }],
+    icon: [
+      { url: "/logo-black.svg", type: "image/svg+xml", media: "(prefers-color-scheme: light)" },
+      { url: "/logo.svg", type: "image/svg+xml", media: "(prefers-color-scheme: dark)" },
+    ],
   },
   openGraph: {
     type: "website",
@@ -42,9 +44,9 @@ export const metadata: Metadata = {
       "Platform utilitas web modern untuk mengunduh media sosial, mengolah audio, gambar, dan berbagai kebutuhan digital dalam satu tempat.",
     images: [
       {
-        url: "/images/yotools-logo.png",
-        width: 512,
-        height: 512,
+        url: "/logo-black.svg",
+        width: 48,
+        height: 48,
         alt: "YoTools Logo",
       },
     ],
@@ -54,7 +56,7 @@ export const metadata: Metadata = {
     title: "YoTools — Kumpulan Utilitas Web Cepat & Praktis",
     description:
       "Platform utilitas web modern untuk mengunduh media sosial, mengolah audio, gambar, dan berbagai kebutuhan digital dalam satu tempat.",
-    images: ["/images/yotools-logo.png"],
+    images: ["/logo-black.svg"],
   },
 };
 

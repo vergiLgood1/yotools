@@ -11,6 +11,7 @@ import {
   ShieldCheckIcon,
   SparklesIcon,
 } from "lucide-react";
+import { BrandLogo } from "@/components/brand-logo";
 import {
   CategoryShowcase,
   FaqSection,
@@ -432,13 +433,7 @@ export default function LandingPage() {
             {/* Centered brand, headline, and dual CTAs */}
             <div className="flex flex-col items-center gap-5 text-center">
               <div className="flex items-center gap-2">
-                <Image
-                  src="/images/yotools-logo.png"
-                  alt="YoTools Logo"
-                  width={28}
-                  height={28}
-                  className="size-7 rounded-lg border border-border/60 object-cover"
-                />
+                <BrandLogo size={24} />
                 <span className="text-base font-medium tracking-tight text-foreground">
                   YoTools
                 </span>

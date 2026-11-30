@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
+import { BrandLogo } from "@/components/brand-logo";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
 
@@ -12,13 +12,7 @@ export function SiteNavbar({ activePath = "/" }: SiteNavbarProps) {
     <header className="sticky top-0 z-30 bg-background/90 backdrop-blur-md">
       <div className="mx-auto flex h-16 w-full max-w-full items-center justify-between px-4 sm:px-8">
         <Link href="/" className="flex items-center gap-2.5">
-          <Image
-            src="/images/yotools-logo.png"
-            alt="YoTools Logo"
-            width={32}
-            height={32}
-            className="size-8 rounded-lg border border-border/60 object-cover"
-          />
+          <BrandLogo size={26} />
           <span className="text-lg font-medium tracking-tight text-foreground">
             YoTools
           </span>
