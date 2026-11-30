@@ -433,7 +433,7 @@ export default function LandingPage() {
             {/* Centered brand, headline, and dual CTAs */}
             <div className="flex flex-col items-center gap-5 text-center">
               <div className="flex items-center gap-2">
-                <BrandLogo size={24} />
+                <BrandLogo size={16} />
                 <span className="text-base font-medium tracking-tight text-foreground">
                   YoTools
                 </span>

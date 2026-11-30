@@ -6,23 +6,28 @@ interface BrandLogoProps {
   className?: string;
 }
 
-export function BrandLogo({ size = 28, className }: BrandLogoProps) {
+export function BrandLogo({ size = 18, className }: BrandLogoProps) {
   return (
-    <>
-      <Image
-        src="/logo-black.svg"
-        alt="YoTools"
-        width={size}
-        height={size}
-        className={cn("block shrink-0 dark:hidden", className)}
-      />
+    <span
+      className={cn(
+        "inline-flex shrink-0 items-center justify-center rounded-lg bg-primary p-1.5 shadow-2xs",
+        className
+      )}
+    >
       <Image
         src="/logo.svg"
         alt="YoTools"
         width={size}
         height={size}
-        className={cn("hidden shrink-0 dark:block", className)}
+        className="block shrink-0 dark:hidden"
       />
-    </>
+      <Image
+        src="/logo-black.svg"
+        alt="YoTools"
+        width={size}
+        height={size}
+        className="hidden shrink-0 dark:block"
+      />
+    </span>
   );
 }

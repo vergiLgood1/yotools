@@ -12,7 +12,7 @@ export function SiteNavbar({ activePath = "/" }: SiteNavbarProps) {
     <header className="sticky top-0 z-30 bg-background/90 backdrop-blur-md">
       <div className="mx-auto flex h-16 w-full max-w-full items-center justify-between px-4 sm:px-8">
         <Link href="/" className="flex items-center gap-2.5">
-          <BrandLogo size={26} />
+          <BrandLogo size={18} />
           <span className="text-lg font-medium tracking-tight text-foreground">
             YoTools
           </span>
