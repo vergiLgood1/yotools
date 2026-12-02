@@ -147,7 +147,7 @@ export function CategoryShowcase() {
               orientation="vertical"
               className="grid grid-cols-1 gap-6 lg:grid-cols-12"
             >
-              {/* Kolom kiri: CATEGORY_TABS + Image di bagian bawahnya */}
+              {/* Kolom kiri: CATEGORY_TABS */}
               <div className="flex flex-col justify-between gap-6 lg:col-span-5">
                 <TabsList className="flex h-auto w-full flex-col gap-2 bg-transparent p-0">
                   {CATEGORY_TABS.map((tab) => (
@@ -167,21 +167,16 @@ export function CategoryShowcase() {
                   ))}
                 </TabsList>
 
-                <Separator />
-
-                {/* Gambar editorial di bagian bawah CATEGORY_TABS */}
-                <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl border border-border/70 bg-background">
-                  <Image
-                    src="/images/category-showcase.svg"
-                    alt="Ilustrasi kategori utilitas YoTools"
-                    fill
-                    className="object-cover"
-                    sizes="(max-width: 1024px) 100vw, 420px"
-                  />
+                <div className="flex flex-col gap-3">
+                  <Separator />
+                  <p className="text-xs leading-relaxed text-muted-foreground">
+                    Pilih salah satu kategori untuk melihat kapabilitas, status
+                    ketersediaan, dan arsitektur pemrosesan masing-masing modul.
+                  </p>
                 </div>
               </div>
 
-              {/* Kolom kanan: Panel konten tab */}
+              {/* Kolom kanan: Panel konten tab + Foto flower.png */}
               <div className="lg:col-span-7">
                 {CATEGORY_TABS.map((tab) => (
                   <TabsContent key={tab.id} value={tab.id} className="h-full">
@@ -207,7 +202,7 @@ export function CategoryShowcase() {
                         </CardDescription>
                       </CardHeader>
 
-                      <CardContent>
+                      <CardContent className="flex flex-col gap-5">
                         <div className="flex flex-wrap gap-2">
                           {tab.capabilities.map((item) => (
                             <Badge
@@ -219,6 +214,16 @@ export function CategoryShowcase() {
                               {item}
                             </Badge>
                           ))}
+                        </div>
+
+                        <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-border/70">
+                          <Image
+                            src="/images/flower.png"
+                            alt={tab.title}
+                            fill
+                            className="object-cover object-center"
+                            sizes="(max-width: 1024px) 100vw, 640px"
+                          />
                         </div>
                       </CardContent>
 
