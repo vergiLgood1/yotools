@@ -1,13 +1,5 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import Link from "next/link";
-import {
-  ArrowRightIcon,
-  SearchIcon,
-  SlidersHorizontalIcon,
-  XIcon,
-} from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -41,6 +33,14 @@ import {
   type ToolCategoryId,
   type ToolStatus,
 } from "@/lib/tools-catalog";
+import {
+  ArrowRightIcon,
+  SearchIcon,
+  SlidersHorizontalIcon,
+  XIcon,
+} from "lucide-react";
+import Link from "next/link";
+import { useMemo, useState } from "react";
 
 type StatusFilter = "all" | ToolStatus;
 
@@ -168,7 +168,7 @@ export function ToolsDirectory() {
             </Tabs>
 
             <span className="shrink-0 font-mono text-xs text-muted-foreground">
-              Menampilkan {filteredTools.length} dari {TOOLS_CATALOG.length} tools
+              {filteredTools.length} / {TOOLS_CATALOG.length} tools
             </span>
           </div>
         </CardContent>

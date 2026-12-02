@@ -1,8 +1,8 @@
-import type { Metadata } from "next";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteNavbar } from "@/components/site-navbar";
 import { ToolsDirectory } from "@/components/tools-directory";
 import { Badge } from "@/components/ui/badge";
+import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Katalog Tools",
@@ -15,7 +15,7 @@ export default function ToolsPage() {
     <div className="flex min-h-screen flex-col studio-grid-bg">
       <SiteNavbar activePath="/tools" />
 
-      <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-8 px-4 py-8 sm:px-6 sm:py-12">
+      <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-8 px-4 py-16 sm:px-6 sm:py-20">
         <section className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-end">
           <div className="flex flex-col gap-3 lg:col-span-8">
             <Badge variant="secondary" className="w-fit text-brand-espresso">
