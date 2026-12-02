@@ -1,0 +1,117 @@
+import {
+  Code2Icon,
+  DownloadIcon,
+  FileTextIcon,
+  ImageIcon,
+  type LucideIcon,
+  PaletteIcon,
+  QrCodeIcon,
+} from "lucide-react";
+
+export type ToolCategoryId =
+  | "all"
+  | "media"
+  | "image"
+  | "document"
+  | "developer"
+  | "link";
+
+export type ToolStatus = "Aktif" | "Segera Hadir";
+
+export interface ToolItem {
+  id: string;
+  title: string;
+  categoryId: Exclude<ToolCategoryId, "all">;
+  category: string;
+  description: string;
+  status: ToolStatus;
+  runtime: "Edge & Browser" | "100% Browser";
+  href?: string;
+  tags: string[];
+  icon: LucideIcon;
+}
+
+export const TOOL_CATEGORIES: Array<{ id: ToolCategoryId; label: string }> = [
+  { id: "all", label: "Semua" },
+  { id: "media", label: "Media & Video" },
+  { id: "image", label: "Gambar & Desain" },
+  { id: "document", label: "Dokumen & PDF" },
+  { id: "developer", label: "Teks & Developer" },
+  { id: "link", label: "Tautan & QR" },
+];
+
+export const TOOLS_CATALOG: ToolItem[] = [
+  {
+    id: "media-downloader",
+    title: "Social Media Downloader",
+    categoryId: "media",
+    category: "Media & Video",
+    description:
+      "Ekstrak video MP4, audio MP3/M4A, dan foto dari tautan media sosial publik dalam satu tempat.",
+    status: "Aktif",
+    runtime: "Edge & Browser",
+    href: "/downloader",
+    tags: ["MP4", "MP3", "M4A", "Facebook", "Instagram", "TikTok", "X"],
+    icon: DownloadIcon,
+  },
+  {
+    id: "image-optimizer",
+    title: "Image Optimizer",
+    categoryId: "image",
+    category: "Gambar & Desain",
+    description:
+      "Kompres ukuran berkas gambar serta konversi antar format JPG, PNG, dan WebP secara lokal.",
+    status: "Segera Hadir",
+    runtime: "100% Browser",
+    tags: ["WebP", "PNG", "JPG", "Kompresi", "Resize"],
+    icon: ImageIcon,
+  },
+  {
+    id: "pdf-toolkit",
+    title: "PDF Toolkit",
+    categoryId: "document",
+    category: "Dokumen & PDF",
+    description:
+      "Gabungkan beberapa berkas PDF, pisahkan halaman tertentu, dan perkecil ukuran dokumen.",
+    status: "Segera Hadir",
+    runtime: "100% Browser",
+    tags: ["Merge PDF", "Split PDF", "Compress", "Dokumen"],
+    icon: FileTextIcon,
+  },
+  {
+    id: "qr-link-studio",
+    title: "QR & Link Studio",
+    categoryId: "link",
+    category: "Tautan & QR",
+    description:
+      "Buat QR code resolusi tinggi untuk tautan, Wi-Fi, atau kartu digital lengkap dengan parameter UTM.",
+    status: "Segera Hadir",
+    runtime: "100% Browser",
+    tags: ["QR Code", "SVG", "PNG", "UTM Builder", "Shortlink"],
+    icon: QrCodeIcon,
+  },
+  {
+    id: "text-json-formatter",
+    title: "Text & JSON Formatter",
+    categoryId: "developer",
+    category: "Teks & Developer",
+    description:
+      "Rapikan struktur JSON, encode/decode Base64, dan bersihkan format teks mentah secara instan.",
+    status: "Segera Hadir",
+    runtime: "100% Browser",
+    tags: ["JSON", "Base64", "URL Encode", "Formatter"],
+    icon: Code2Icon,
+  },
+  {
+    id: "color-unit-converter",
+    title: "Color & Unit Converter",
+    categoryId: "image",
+    category: "Gambar & Desain",
+    description:
+      "Konversi palet warna (HEX, RGB, OKLCH) serta satuan ukuran desain web dengan presisi.",
+    status: "Segera Hadir",
+    runtime: "100% Browser",
+    tags: ["HEX", "RGB", "OKLCH", "REM", "PX"],
+    icon: PaletteIcon,
+  },
+];

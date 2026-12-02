@@ -9,15 +9,10 @@ import {
 import { SiteNavbar } from "@/components/site-navbar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { TOOLS_CATALOG } from "@/lib/tools-catalog";
 import {
   ArrowRightIcon,
-  Code2Icon,
-  DownloadIcon,
-  FileTextIcon,
-  ImageIcon,
   LayersIcon,
-  PaletteIcon,
-  QrCodeIcon,
   ShieldCheckIcon,
 } from "lucide-react";
 import Image from "next/image";
@@ -28,58 +23,6 @@ const PLATFORM_STATS = [
   { value: "0", label: "Login atau akun diperlukan" },
   { value: "100%", label: "Berjalan langsung di browser" },
   { value: "Gratis", label: "Akses tanpa batasan harian" },
-];
-
-const TOOLS_CATALOG = [
-  {
-    title: "Social Media Downloader",
-    category: "Media & Video",
-    description:
-      "Ekstrak video MP4, audio MP3/M4A, dan foto dari tautan media sosial publik dalam satu tempat.",
-    status: "Aktif" as const,
-    href: "/downloader",
-    icon: DownloadIcon,
-  },
-  {
-    title: "Image Optimizer",
-    category: "Gambar & Desain",
-    description:
-      "Kompres ukuran berkas gambar serta konversi antar format JPG, PNG, dan WebP secara lokal.",
-    status: "Segera Hadir" as const,
-    icon: ImageIcon,
-  },
-  {
-    title: "PDF Toolkit",
-    category: "Dokumen & PDF",
-    description:
-      "Gabungkan beberapa berkas PDF, pisahkan halaman tertentu, dan perkecil ukuran dokumen.",
-    status: "Segera Hadir" as const,
-    icon: FileTextIcon,
-  },
-  {
-    title: "QR & Link Studio",
-    category: "Tautan & QR",
-    description:
-      "Buat QR code resolusi tinggi untuk tautan, Wi-Fi, atau kartu digital lengkap dengan parameter UTM.",
-    status: "Segera Hadir" as const,
-    icon: QrCodeIcon,
-  },
-  {
-    title: "Text & JSON Formatter",
-    category: "Teks & Developer",
-    description:
-      "Rapikan struktur JSON, encode/decode Base64, dan bersihkan format teks mentah secara instan.",
-    status: "Segera Hadir" as const,
-    icon: Code2Icon,
-  },
-  {
-    title: "Color & Unit Converter",
-    category: "Gambar & Desain",
-    description:
-      "Konversi palet warna (HEX, RGB, OKLCH) serta satuan ukuran desain web dengan presisi.",
-    status: "Segera Hadir" as const,
-    icon: PaletteIcon,
-  },
 ];
 
 export default function LandingPage() {
@@ -130,7 +73,7 @@ export default function LandingPage() {
 
                 <div className="lg:col-span-6 lg:w-full lg:max-w-sm lg:justify-self-end">
                   <Link
-                    href="/#tools"
+                    href="/tools"
                     className="group flex flex-col gap-3 rounded-[20px] border border-white/20 bg-white/95 p-4 shadow-2xl shadow-black/30 backdrop-blur-sm transition-transform hover:-translate-y-0.5 dark:bg-card/95 sm:p-5"
                   >
                     <p className="text-xs font-medium text-muted-foreground">
@@ -323,6 +266,18 @@ export default function LandingPage() {
                   )}
                 </div>
               ))}
+            </div>
+            <div className="flex justify-center pt-2">
+              <Button
+                variant="outline"
+                size="lg"
+                className="rounded-xl px-6"
+                render={<Link href="/tools" />}
+                nativeButton={false}
+              >
+                Buka Direktori Lengkap (/tools)
+                <ArrowRightIcon data-icon="inline-end" />
+              </Button>
             </div>
           </section>
         </div>

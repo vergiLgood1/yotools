@@ -4,7 +4,7 @@ import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
 
 interface SiteNavbarProps {
-  activePath?: "/" | "/downloader";
+  activePath?: "/" | "/tools" | "/downloader";
 }
 
 export function SiteNavbar({ activePath = "/" }: SiteNavbarProps) {
@@ -22,7 +22,14 @@ export function SiteNavbar({ activePath = "/" }: SiteNavbarProps) {
           <Link href="/#tentang" className="transition-colors hover:text-foreground">
             Tentang
           </Link>
-          <Link href="/#tools" className="transition-colors hover:text-foreground">
+          <Link
+            href="/tools"
+            className={
+              activePath === "/tools"
+                ? "text-foreground"
+                : "transition-colors hover:text-foreground"
+            }
+          >
             Katalog
           </Link>
           <Link href="/#kategori" className="transition-colors hover:text-foreground">
@@ -38,21 +45,21 @@ export function SiteNavbar({ activePath = "/" }: SiteNavbarProps) {
 
         <div className="flex items-center gap-2">
           <ThemeToggle />
-          {activePath === "/downloader" ? (
+          {activePath === "/tools" ? (
             <Button
               variant="outline"
               size="sm"
               className="rounded-xl px-4"
-              render={<Link href="/#tools" />}
+              render={<Link href="/" />}
               nativeButton={false}
             >
-              Katalog Tools
+              Beranda
             </Button>
           ) : (
             <Button
               size="sm"
               className="rounded-xl px-4"
-              render={<Link href="/#tools" />}
+              render={<Link href="/tools" />}
               nativeButton={false}
             >
               Jelajahi Tools
