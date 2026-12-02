@@ -3,6 +3,8 @@
 import { BrandLogo } from "@/components/brand-logo";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
+import { SITE_NAV_LINKS } from "@/lib/site-navigation";
+import { cn } from "@/lib/utils";
 import { StarIcon } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -68,28 +70,18 @@ export function SiteNavbar({
         </Link>
 
         <nav className="hidden items-center gap-7 text-sm font-medium text-muted-foreground md:flex">
-          <Link href="/#tentang" className="transition-colors hover:text-foreground">
-            Tentang
-          </Link>
-          <Link
-            href="/tools"
-            className={
-              activePath === "/tools"
-                ? "text-foreground"
-                : "transition-colors hover:text-foreground"
-            }
-          >
-            Katalog
-          </Link>
-          <Link href="/#kategori" className="transition-colors hover:text-foreground">
-            Kategori
-          </Link>
-          <Link href="/#cara-kerja" className="transition-colors hover:text-foreground">
-            Cara Kerja
-          </Link>
-          <Link href="/#faq" className="transition-colors hover:text-foreground">
-            FAQ
-          </Link>
+          {SITE_NAV_LINKS.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className={cn(
+                "transition-colors hover:text-foreground",
+                activePath === item.href && "text-foreground"
+              )}
+            >
+              {item.label}
+            </Link>
+          ))}
         </nav>
 
         <div className="flex items-center gap-2">

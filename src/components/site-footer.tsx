@@ -1,5 +1,6 @@
 import { BrandLogo } from "@/components/brand-logo";
 import { Button } from "@/components/ui/button";
+import { SITE_NAV_LINKS } from "@/lib/site-navigation";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -67,18 +68,17 @@ export function SiteFooter() {
                 Navigasi
               </span>
               <div className="flex flex-col gap-2 font-medium text-foreground">
-                <Link href="/#tentang" className="hover:underline">
-                  Tentang
-                </Link>
-                <Link href="/tools" className="hover:underline">
-                  Katalog Tools
-                </Link>
-                <Link href="/#kategori" className="hover:underline">
-                  Kategori
-                </Link>
-                <Link href="/#faq" className="hover:underline">
-                  FAQ
-                </Link>
+                {SITE_NAV_LINKS.filter((item) => item.href !== "/#cara-kerja").map(
+                  (item) => (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      className="hover:underline"
+                    >
+                      {item.footerLabel ?? item.label}
+                    </Link>
+                  )
+                )}
               </div>
             </div>
 

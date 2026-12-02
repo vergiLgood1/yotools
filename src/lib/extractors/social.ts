@@ -7,11 +7,11 @@ import {
   MediaPlatform,
 } from "@/lib/extractors/types";
 import {
+  appendMp3ConversionFormat,
   BROWSER_HEADERS,
   decodeHtmlEntities,
   extractMetaTags,
   extractTitleTag,
-  isFfmpegAvailable,
   isYtDlpAvailable,
 } from "@/lib/extractors/utils";
 
@@ -149,19 +149,8 @@ export async function extractXMedia(originalUrl: string): Promise<ExtractedMedia
   if (formats.length === 0) return null;
 
   const hasVideo = formats.some((f) => f.type === "video");
-  if (hasVideo && (await isFfmpegAvailable())) {
-    formats.push({
-      id: "x-audio-mp3",
-      label: "Audio Ekstrak (MP3)",
-      quality: "192 kbps MP3",
-      type: "audio",
-      ext: "mp3",
-      url: formats[0].url,
-      mimeType: "audio/mpeg",
-      convertToMp3: true,
-      hasAudio: true,
-      hasVideo: false,
-    });
+  if (hasVideo) {
+    await appendMp3ConversionFormat(formats, formats[0].url, "x-audio-mp3");
   }
 
   return {

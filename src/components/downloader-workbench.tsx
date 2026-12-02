@@ -7,20 +7,17 @@ import {
   ClipboardPasteIcon,
   ClockIcon,
   CopyIcon,
-  DownloadIcon,
   ExternalLinkIcon,
   FilmIcon,
-  HistoryIcon,
-  ImageIcon,
   Link2Icon,
-  MusicIcon,
   PlayIcon,
   SparklesIcon,
-  Trash2Icon,
   UserIcon,
   XIcon,
 } from "lucide-react";
 import { toast } from "sonner";
+import { DownloaderFormatList } from "@/components/downloader-format-list";
+import { DownloaderHistory } from "@/components/downloader-history";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -53,63 +50,32 @@ import {
   InputGroupButton,
   InputGroupInput,
 } from "@/components/ui/input-group";
-import { Progress } from "@/components/ui/progress";
-import { Separator } from "@/components/ui/separator";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Spinner } from "@/components/ui/spinner";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import type {
-  ExtractedMedia,
-  MediaFormat,
-  MediaPlatform,
-  MediaType,
-} from "@/lib/extractors/types";
-import { cn } from "@/lib/utils";
+import {
+  clearExtractionHistory,
+  downloadMediaToDevice,
+  formatDuration,
+  type HistoryItem,
+  loadExtractionHistory,
+  MEDIA_KIND_LABELS,
+  PLATFORM_LABELS,
+  saveExtractionHistory,
+} from "@/lib/downloader-client";
+import type { ExtractedMedia, MediaFormat } from "@/lib/extractors/types";
 
-const HISTORY_STORAGE_KEY = "yotools:recent-extractions:v1";
-
-interface HistoryItem {
-  url: string;
-  title: string;
-  platform: MediaPlatform;
-  mediaKind: ExtractedMedia["mediaKind"];
-  extractedAt: string;
-}
-
-const PLATFORM_LABELS: Record<MediaPlatform, string> = {
-  facebook: "Facebook",
-  instagram: "Instagram",
-  tiktok: "TikTok",
-  x: "X / Twitter",
-  youtube: "YouTube",
-  direct: "Direct Media",
-  web: "Web Media",
-};
-
-const MEDIA_KIND_LABELS: Record<ExtractedMedia["mediaKind"], string> = {
-  video: "Video",
-  audio: "Musik / Audio",
-  photo: "Foto",
-  mixed: "Video & Audio",
-};
-
-function formatDuration(seconds?: number): string | null {
-  if (!seconds || seconds <= 0) return null;
-  const mins = Math.floor(seconds / 60);
-  const secs = seconds % 60;
-  return `${mins}:${secs.toString().padStart(2, "0")}`;
-}
-
-function FormatTypeIcon({ type }: { type: MediaType }) {
-  if (type === "video") return <FilmIcon />;
-  if (type === "audio") return <MusicIcon />;
-  return <ImageIcon />;
-}
+const SUPPORTED_BADGES = [
+  "Facebook",
+  "Instagram",
+  "TikTok",
+  "X / Twitter",
+  "Direct Media",
+];
 
 export function DownloaderWorkbench() {
   const [urlInput, setUrlInput] = React.useState("");
@@ -131,102 +97,67 @@ export function DownloaderWorkbench() {
   React.useEffect(() => {
     let active = true;
     queueMicrotask(() => {
-      if (!active) return;
-      try {
-        const saved = window.localStorage.getItem(HISTORY_STORAGE_KEY);
-        if (saved) {
-          const parsed = JSON.parse(saved) as HistoryItem[];
-          if (Array.isArray(parsed)) {
-            setHistory(parsed.slice(0, 6));
-          }
-        }
-      } catch {
-        // Ignore invalid localStorage state
-      }
+      if (active) setHistory(loadExtractionHistory());
     });
     return () => {
       active = false;
     };
   }, []);
 
-  const persistHistory = React.useCallback((item: ExtractedMedia) => {
-    setHistory((prev) => {
-      const next: HistoryItem[] = [
-        {
-          url: item.originalUrl,
-          title: item.title,
-          platform: item.platform,
-          mediaKind: item.mediaKind,
-          extractedAt: item.extractedAt,
-        },
-        ...prev.filter((entry) => entry.url !== item.originalUrl),
-      ].slice(0, 6);
-      try {
-        window.localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(next));
-      } catch {
-        // Ignore quota errors
-      }
-      return next;
-    });
-  }, []);
+  const runExtraction = React.useCallback(async (targetUrl: string) => {
+    const trimmed = targetUrl.trim();
+    if (!trimmed) {
+      setValidationError("Tempel tautan media sosial terlebih dahulu.");
+      return;
+    }
 
-  const runExtraction = React.useCallback(
-    async (targetUrl: string) => {
-      const trimmed = targetUrl.trim();
-      if (!trimmed) {
-        setValidationError("Tempel tautan media sosial terlebih dahulu.");
-        return;
-      }
+    try {
+      new URL(trimmed);
+    } catch {
+      setValidationError(
+        "URL tidak valid. Pastikan diawali https:// atau http://"
+      );
+      return;
+    }
 
-      try {
-        new URL(trimmed);
-      } catch {
-        setValidationError(
-          "URL tidak valid. Pastikan diawali https:// atau http://"
+    setValidationError(null);
+    setApiError(null);
+    setIsExtracting(true);
+    setShowVideoPreview(false);
+    setActiveTab("all");
+
+    try {
+      const res = await fetch("/api/extract", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ url: trimmed }),
+      });
+
+      const data = (await res.json()) as ExtractedMedia & { error?: string };
+
+      if (!res.ok) {
+        throw new Error(
+          data.error || "Gagal mengekstrak media dari tautan tersebut."
         );
-        return;
       }
 
-      setValidationError(null);
-      setApiError(null);
-      setIsExtracting(true);
-      setShowVideoPreview(false);
-      setActiveTab("all");
-
-      try {
-        const res = await fetch("/api/extract", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ url: trimmed }),
-        });
-
-        const data = (await res.json()) as ExtractedMedia & { error?: string };
-
-        if (!res.ok) {
-          throw new Error(
-            data.error || "Gagal mengekstrak media dari tautan tersebut."
-          );
-        }
-
-        setResult(data);
-        persistHistory(data);
-        toast.success("Media berhasil diekstrak", {
-          description: `${data.formats.length} opsi unduhan tersedia dari ${PLATFORM_LABELS[data.platform]}.`,
-        });
-      } catch (err) {
-        const msg =
-          err instanceof Error
-            ? err.message
-            : "Terjadi kesalahan saat memproses URL.";
-        setApiError(msg);
-        setResult(null);
-        toast.error("Ekstraksi gagal", { description: msg });
-      } finally {
-        setIsExtracting(false);
-      }
-    },
-    [persistHistory]
-  );
+      setResult(data);
+      setHistory((prev) => saveExtractionHistory(prev, data));
+      toast.success("Media berhasil diekstrak", {
+        description: `${data.formats.length} opsi unduhan tersedia dari ${PLATFORM_LABELS[data.platform]}.`,
+      });
+    } catch (err) {
+      const msg =
+        err instanceof Error
+          ? err.message
+          : "Terjadi kesalahan saat memproses URL.";
+      setApiError(msg);
+      setResult(null);
+      toast.error("Ekstraksi gagal", { description: msg });
+    } finally {
+      setIsExtracting(false);
+    }
+  }, []);
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -266,71 +197,8 @@ export function DownloaderWorkbench() {
     setDownloadingId(format.id);
     setDownloadProgress(0);
 
-    const params = new URLSearchParams({
-      url: format.url,
-      filename: result.title || "yotools-media",
-      ext: format.ext,
-    });
-    if (format.convertToMp3) {
-      params.set("convert", "mp3");
-    }
-
-    const downloadEndpoint = `/api/download?${params.toString()}`;
-
     try {
-      const res = await fetch(downloadEndpoint);
-      if (!res.ok) {
-        const errBody = (await res.json().catch(() => null)) as {
-          error?: string;
-        } | null;
-        throw new Error(
-          errBody?.error || `Unduhan gagal (HTTP ${res.status}).`
-        );
-      }
-
-      const contentLength = Number(res.headers.get("content-length") || "0");
-
-      let blob: Blob;
-      if (contentLength > 0 && res.body) {
-        const reader = res.body.getReader();
-        const chunks: BlobPart[] = [];
-        let received = 0;
-        for (;;) {
-          const { done, value } = await reader.read();
-          if (done) break;
-          if (value) {
-            chunks.push(value);
-            received += value.byteLength;
-            setDownloadProgress(
-              Math.min(100, Math.round((received / contentLength) * 100))
-            );
-          }
-        }
-        blob = new Blob(chunks, {
-          type:
-            res.headers.get("content-type") ||
-            format.mimeType ||
-            "application/octet-stream",
-        });
-      } else {
-        // No content-length → can't track progress; consume in one shot
-        blob = await res.blob();
-        setDownloadProgress(100);
-      }
-
-      const objectUrl = URL.createObjectURL(blob);
-      const anchor = document.createElement("a");
-      anchor.href = objectUrl;
-      const safeName = (result.title || "yotools-media")
-        .replace(/[<>:"/\\|?*]+/g, "")
-        .trim()
-        .slice(0, 64);
-      anchor.download = `${safeName || "yotools-media"}.${format.ext}`;
-      document.body.appendChild(anchor);
-      anchor.click();
-      anchor.remove();
-      setTimeout(() => URL.revokeObjectURL(objectUrl), 1500);
-
+      await downloadMediaToDevice(format, result.title, setDownloadProgress);
       toast.success(`Mengunduh ${format.label}`, {
         description: `Format ${format.ext.toUpperCase()} (${format.quality})`,
       });
@@ -346,35 +214,10 @@ export function DownloaderWorkbench() {
 
   const handleClearHistory = () => {
     setHistory([]);
-    try {
-      window.localStorage.removeItem(HISTORY_STORAGE_KEY);
-    } catch {
-      // Ignore storage error
-    }
+    clearExtractionHistory();
   };
 
-  const videoFormats = React.useMemo(
-    () => result?.formats.filter((f) => f.type === "video") ?? [],
-    [result]
-  );
-  const audioFormats = React.useMemo(
-    () => result?.formats.filter((f) => f.type === "audio") ?? [],
-    [result]
-  );
-  const imageFormats = React.useMemo(
-    () => result?.formats.filter((f) => f.type === "image") ?? [],
-    [result]
-  );
-
-  const visibleFormats = React.useMemo(() => {
-    if (!result) return [];
-    if (activeTab === "video") return videoFormats;
-    if (activeTab === "audio") return audioFormats;
-    if (activeTab === "image") return imageFormats;
-    return result.formats;
-  }, [activeTab, audioFormats, imageFormats, result, videoFormats]);
-
-  const primaryVideoFormat = videoFormats[0];
+  const primaryVideoFormat = result?.formats.find((f) => f.type === "video");
   const durationLabel = formatDuration(result?.durationSeconds);
 
   return (
@@ -385,11 +228,11 @@ export function DownloaderWorkbench() {
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-2">
               <Badge>Universal Extractor</Badge>
-              <Badge variant="outline">Facebook</Badge>
-              <Badge variant="outline">Instagram</Badge>
-              <Badge variant="outline">TikTok</Badge>
-              <Badge variant="outline">X / Twitter</Badge>
-              <Badge variant="outline">Direct Media</Badge>
+              {SUPPORTED_BADGES.map((label) => (
+                <Badge key={label} variant="outline">
+                  {label}
+                </Badge>
+              ))}
             </div>
             <span className="font-mono text-xs text-muted-foreground">
               VIDEO · AUDIO · FOTO
@@ -541,8 +384,7 @@ export function DownloaderWorkbench() {
       {/* Result Stage */}
       {!isExtracting && result && (
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-          {/* Left: Preview & Metadata */}
-          <Card className="lg:col-span-5 flex flex-col justify-between">
+          <Card className="flex flex-col justify-between lg:col-span-5">
             <CardHeader className="gap-2">
               <div className="flex flex-wrap items-center gap-2">
                 <Badge>{PLATFORM_LABELS[result.platform]}</Badge>
@@ -568,13 +410,13 @@ export function DownloaderWorkbench() {
             </CardHeader>
 
             <CardContent className="flex flex-col gap-3">
-              <div className="relative overflow-hidden rounded-lg border bg-muted aspect-video flex items-center justify-center">
+              <div className="relative flex aspect-video items-center justify-center overflow-hidden rounded-lg border bg-muted">
                 {showVideoPreview && primaryVideoFormat ? (
                   <video
                     controls
                     autoPlay
                     playsInline
-                    className="size-full object-contain bg-background"
+                    className="size-full bg-background object-contain"
                     src={`/api/download?url=${encodeURIComponent(primaryVideoFormat.url)}&filename=preview&ext=${primaryVideoFormat.ext}`}
                   />
                 ) : result.thumbnailUrl ? (
@@ -590,7 +432,7 @@ export function DownloaderWorkbench() {
                         type="button"
                         size="sm"
                         onClick={() => setShowVideoPreview(true)}
-                        className="absolute bottom-3 right-3 shadow-md"
+                        className="absolute right-3 bottom-3 shadow-md"
                       >
                         <PlayIcon data-icon="inline-start" />
                         Putar Preview
@@ -598,7 +440,7 @@ export function DownloaderWorkbench() {
                     )}
                   </>
                 ) : (
-                  <div className="flex flex-col items-center gap-2 text-muted-foreground p-6 text-center">
+                  <div className="flex flex-col items-center gap-2 p-6 text-center text-muted-foreground">
                     <FilmIcon className="size-8" />
                     <span className="text-xs">
                       Preview visual tidak tersedia untuk media ini
@@ -646,121 +488,31 @@ export function DownloaderWorkbench() {
             </CardFooter>
           </Card>
 
-          {/* Right: Download Format Matrix */}
-          <Card className="lg:col-span-7 flex flex-col">
+          <Card className="flex flex-col lg:col-span-7">
             <CardHeader>
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <CardTitle className="text-lg">Format Tersedia</CardTitle>
                   <CardDescription>
-                    Pilih kualitas video, ekstrak musik MP3/M4A, atau simpan
-                    foto.
+                    Pilih kualitas video, trek audio, atau foto yang ingin
+                    diunduh ke perangkat Anda.
                   </CardDescription>
                 </div>
                 <Badge variant="outline" className="font-mono">
-                  {result.formats.length} Berkas
+                  {result.formats.length} opsi
                 </Badge>
               </div>
             </CardHeader>
 
-            <CardContent className="flex-1 flex flex-col gap-4">
-              <Tabs value={activeTab} onValueChange={setActiveTab}>
-                <TabsList className="w-full justify-start overflow-x-auto">
-                  <TabsTrigger value="all">
-                    Semua ({result.formats.length})
-                  </TabsTrigger>
-                  <TabsTrigger value="video" disabled={videoFormats.length === 0}>
-                    Video ({videoFormats.length})
-                  </TabsTrigger>
-                  <TabsTrigger value="audio" disabled={audioFormats.length === 0}>
-                    Musik / Audio ({audioFormats.length})
-                  </TabsTrigger>
-                  <TabsTrigger value="image" disabled={imageFormats.length === 0}>
-                    Foto ({imageFormats.length})
-                  </TabsTrigger>
-                </TabsList>
-
-                <TabsContent value={activeTab} className="mt-3">
-                  <div className="flex flex-col gap-2.5">
-                    {visibleFormats.map((format, idx) => {
-                      const isThisDownloading = downloadingId === format.id;
-                      const isDisabled = downloadingId !== null;
-                      return (
-                        <div
-                          key={format.id}
-                          className={cn(
-                            "flex flex-col gap-2.5 rounded-lg border p-3.5 transition-colors",
-                            idx === 0 && activeTab === "all"
-                              ? "border-primary/40 bg-accent/40"
-                              : "bg-card hover:bg-muted/40"
-                          )}
-                        >
-                          <div className="flex flex-wrap items-center justify-between gap-3">
-                            <div className="flex items-center gap-3 min-w-0">
-                              <div className="flex size-9 shrink-0 items-center justify-center rounded-md border bg-background text-foreground">
-                                <FormatTypeIcon type={format.type} />
-                              </div>
-                              <div className="flex flex-col gap-1 min-w-0">
-                                <div className="flex flex-wrap items-center gap-2">
-                                  <span className="font-medium text-sm truncate">
-                                    {format.label}
-                                  </span>
-                                  {idx === 0 && activeTab === "all" && (
-                                    <Badge variant="default">Rekomendasi</Badge>
-                                  )}
-                                </div>
-                                <div className="flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground font-mono">
-                                  <span>{format.ext.toUpperCase()}</span>
-                                  <span>·</span>
-                                  <span>{format.quality}</span>
-                                  {format.estimatedSizeLabel && (
-                                    <>
-                                      <span>·</span>
-                                      <span>{format.estimatedSizeLabel}</span>
-                                    </>
-                                  )}
-                                </div>
-                              </div>
-                            </div>
-
-                            <Button
-                              type="button"
-                              size="sm"
-                              variant={
-                                idx === 0 && activeTab === "all"
-                                  ? "default"
-                                  : "outline"
-                              }
-                              disabled={isDisabled}
-                              onClick={() => handleDownloadFormat(format)}
-                            >
-                              {isThisDownloading ? (
-                                <>
-                                  <Spinner data-icon="inline-start" />
-                                  {downloadProgress !== null && downloadProgress > 0
-                                    ? `${downloadProgress}%`
-                                    : format.convertToMp3
-                                      ? "Mengonversi..."
-                                      : "Mengunduh..."}
-                                </>
-                              ) : (
-                                <>
-                                  <DownloadIcon data-icon="inline-start" />
-                                  Unduh
-                                </>
-                              )}
-                            </Button>
-                          </div>
-
-                          {isThisDownloading && downloadProgress !== null && (
-                            <Progress value={downloadProgress} className="h-1.5" />
-                          )}
-                        </div>
-                      );
-                    })}
-                  </div>
-                </TabsContent>
-              </Tabs>
+            <CardContent>
+              <DownloaderFormatList
+                formats={result.formats}
+                activeTab={activeTab}
+                onTabChange={setActiveTab}
+                downloadingId={downloadingId}
+                downloadProgress={downloadProgress}
+                onDownload={handleDownloadFormat}
+              />
             </CardContent>
           </Card>
         </div>
@@ -797,55 +549,14 @@ export function DownloaderWorkbench() {
       )}
 
       {/* Recent Extractions History */}
-      {history.length > 0 && (
-        <div className="flex flex-col gap-3">
-          <Separator />
-          <div className="flex items-center justify-between gap-2 pt-2">
-            <div className="flex items-center gap-2 text-sm font-medium">
-              <HistoryIcon className="size-4 text-muted-foreground" />
-              <span>Riwayat Ekstraksi Terbaru</span>
-            </div>
-            <Button
-              type="button"
-              variant="ghost"
-              size="xs"
-              onClick={handleClearHistory}
-            >
-              <Trash2Icon data-icon="inline-start" />
-              Hapus Riwayat
-            </Button>
-          </div>
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {history.map((item) => (
-              <Card
-                key={item.url}
-                className="cursor-pointer transition-colors hover:bg-muted/50"
-                onClick={() => {
-                  setUrlInput(item.url);
-                  void runExtraction(item.url);
-                }}
-              >
-                <CardHeader className="gap-1.5 py-3">
-                  <div className="flex items-center justify-between gap-2">
-                    <Badge variant="outline">
-                      {PLATFORM_LABELS[item.platform]}
-                    </Badge>
-                    <Badge variant="secondary">
-                      {MEDIA_KIND_LABELS[item.mediaKind]}
-                    </Badge>
-                  </div>
-                  <CardTitle className="truncate text-sm">
-                    {item.title}
-                  </CardTitle>
-                  <CardDescription className="truncate font-mono text-xs">
-                    {item.url}
-                  </CardDescription>
-                </CardHeader>
-              </Card>
-            ))}
-          </div>
-        </div>
-      )}
+      <DownloaderHistory
+        history={history}
+        onSelectUrl={(url) => {
+          setUrlInput(url);
+          void runExtraction(url);
+        }}
+        onClearHistory={handleClearHistory}
+      />
     </div>
   );
 }

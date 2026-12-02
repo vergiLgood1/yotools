@@ -4,12 +4,12 @@ import {
   MediaFormat,
 } from "@/lib/extractors/types";
 import {
+  appendMp3ConversionFormat,
   BROWSER_HEADERS,
   decodeHtmlEntities,
   estimateSizeLabel,
   extractMetaTags,
   extractTitleTag,
-  isFfmpegAvailable,
   unescapeJsonString,
 } from "@/lib/extractors/utils";
 
@@ -235,8 +235,6 @@ export async function extractFacebookMedia(originalUrl: string): Promise<Extract
     (a, b) => (b.bitrate ?? 0) - (a.bitrate ?? 0)
   )[0];
 
-  const ffmpegReady = await isFfmpegAvailable();
-
   if (bestAudio) {
     const kbps = bestAudio.bitrate
       ? `${Math.round(bestAudio.bitrate / 1000)} kbps AAC`
@@ -255,38 +253,20 @@ export async function extractFacebookMedia(originalUrl: string): Promise<Extract
       estimatedSizeLabel: estimateSizeLabel(bestAudio.bitrate, durationSeconds),
     });
 
-    if (ffmpegReady) {
-      pushFormat({
-        id: "fb-audio-mp3",
-        label: "Audio Ekstrak (MP3)",
-        quality: "192 kbps MP3",
-        type: "audio",
-        ext: "mp3",
-        url: bestAudio.url,
-        mimeType: "audio/mpeg",
-        bitrate: 192000,
-        hasAudio: true,
-        hasVideo: false,
-        convertToMp3: true,
-        estimatedSizeLabel: estimateSizeLabel(192000, durationSeconds),
-      });
-    }
-  } else if ((hdUrl || sdUrl) && ffmpegReady) {
+    await appendMp3ConversionFormat(
+      formats,
+      bestAudio.url,
+      "fb-audio-mp3",
+      durationSeconds
+    );
+  } else if (hdUrl || sdUrl) {
     const sourceVideo = decodeHtmlEntities((hdUrl || sdUrl)!);
-    pushFormat({
-      id: "fb-audio-mp3-fallback",
-      label: "Audio Ekstrak (MP3)",
-      quality: "192 kbps MP3",
-      type: "audio",
-      ext: "mp3",
-      url: sourceVideo,
-      mimeType: "audio/mpeg",
-      bitrate: 192000,
-      hasAudio: true,
-      hasVideo: false,
-      convertToMp3: true,
-      estimatedSizeLabel: estimateSizeLabel(192000, durationSeconds),
-    });
+    await appendMp3ConversionFormat(
+      formats,
+      sourceVideo,
+      "fb-audio-mp3-fallback",
+      durationSeconds
+    );
   }
 
   // Extract photo candidates for image posts or video cover thumbnail

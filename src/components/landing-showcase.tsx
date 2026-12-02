@@ -1,5 +1,14 @@
 "use client";
 
+import { useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import {
+  ArrowRightIcon,
+  CheckCircle2Icon,
+  SparklesIcon,
+  StarIcon,
+} from "lucide-react";
 import {
   Accordion,
   AccordionContent,
@@ -19,137 +28,16 @@ import {
 import { Marquee, MarqueeContent, MarqueeItem } from "@/components/ui/marquee";
 import { Separator } from "@/components/ui/separator";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import {
+  CATEGORY_TABS,
+  FAQ_ITEMS,
+  PROCESS_STEPS,
+  TECH_STACK_ITEMS,
+  TESTIMONIALS,
+} from "@/lib/landing-data";
 import { cn } from "@/lib/utils";
-import {
-  ArrowRightIcon,
-  CheckCircle2Icon,
-  Code2Icon,
-  DownloadIcon,
-  FileTextIcon,
-  ImageIcon,
-  LayersIcon,
-  SparklesIcon,
-  StarIcon,
-  UploadIcon,
-  VideoIcon,
-  ZapIcon,
-  type LucideIcon,
-} from "lucide-react";
-import Image from "next/image";
-import Link from "next/link";
-import { useState } from "react";
-import {
-  siBun,
-  siNextdotjs,
-  siReact,
-  siShadcnui,
-  siTailwindcss,
-  siTypescript,
-  siVercel,
-  type SimpleIcon,
-} from "simple-icons";
-
-interface CategoryTab {
-  id: string;
-  label: string;
-  shortLabel: string;
-  title: string;
-  description: string;
-  status: "Tersedia" | "Segera Hadir";
-  href: string;
-  ctaLabel: string;
-  capabilities: string[];
-  runtimeNote: string;
-  image: string;
-  icon: LucideIcon;
-}
-
-const CATEGORY_TABS: CategoryTab[] = [
-  {
-    id: "media",
-    label: "Media & Video",
-    shortLabel: "Media",
-    title: "Ekstraksi & Konversi Media Web",
-    description:
-      "Kategori untuk mengambil dan mengonversi aset media publik — mulai dari video berbagai resolusi, trek audio MP3/M4A, hingga foto carousel.",
-    status: "Tersedia",
-    href: "/downloader",
-    ctaLabel: "Buka Media Downloader",
-    capabilities: [
-      "Video MP4 HD / SD",
-      "Ekstrak Audio MP3 / M4A",
-      "Foto & Carousel",
-      "Streaming Proxy Aman",
-    ],
-    runtimeNote: "1 tool aktif · Edge Streaming",
-    image: "/images/flower.webp",
-    icon: VideoIcon,
-  },
-  {
-    id: "image",
-    label: "Gambar & Desain",
-    shortLabel: "Gambar",
-    title: "Optimasi & Konversi Aset Visual",
-    description:
-      "Kategori perkakas untuk memperkecil ukuran gambar, mengubah dimensi, dan mengonversi format modern seperti WebP, PNG, serta JPG.",
-    status: "Segera Hadir",
-    href: "/#tools",
-    ctaLabel: "Lihat di Katalog",
-    capabilities: [
-      "Kompresi Lossless / Lossy",
-      "Konversi WebP, PNG, JPG",
-      "Ubah Ukuran Massal",
-      "Tanpa Upload ke Server",
-    ],
-    runtimeNote: "Pemrosesan lokal di browser",
-    image: "/images/bloomhaze.webp",
-    icon: ImageIcon,
-  },
-  {
-    id: "document",
-    label: "Dokumen & PDF",
-    shortLabel: "Dokumen",
-    title: "Pengolah Dokumen Ringan & Privat",
-    description:
-      "Kelola berkas PDF dan dokumen kerja sehari-hari dengan cepat — gabungkan halaman, pisahkan dokumen, atau perkecil ukuran file untuk dikirim.",
-    status: "Segera Hadir",
-    href: "/#tools",
-    ctaLabel: "Lihat di Katalog",
-    capabilities: [
-      "Gabung & Pisah PDF",
-      "Kompres Ukuran Dokumen",
-      "Ekstrak Halaman Tertentu",
-      "Privasi Terjaga",
-    ],
-    runtimeNote: "Pemrosesan lokal di browser",
-    image: "/images/bloomhaze2.webp",
-    icon: FileTextIcon,
-  },
-  {
-    id: "developer",
-    label: "Teks & Developer",
-    shortLabel: "Teks",
-    title: "Utilitas Teks, Kode, & Tautan",
-    description:
-      "Kumpulan utilitas cepat untuk kebutuhan teknis maupun produktivitas: validasi JSON, generator QR code, konverter warna, dan pembersih teks.",
-    status: "Segera Hadir",
-    href: "/#tools",
-    ctaLabel: "Lihat di Katalog",
-    capabilities: [
-      "JSON & Code Formatter",
-      "QR Code Generator",
-      "Base64 & URL Encoder",
-      "Konverter Warna & Unit",
-    ],
-    runtimeNote: "Instan · Zero-latency",
-    image: "/images/bloomhaze3.webp",
-    icon: Code2Icon,
-  },
-];
 
 export function CategoryShowcase() {
-  const [activeTab, setActiveTab] = useState<string>(CATEGORY_TABS[0].id);
-
   return (
     <section
       id="kategori"
@@ -158,10 +46,7 @@ export function CategoryShowcase() {
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-8">
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div className="flex flex-col gap-3">
-            <Badge
-              variant="outline"
-              className="w-fit bg-card text-brand-espresso"
-            >
+            <Badge variant="outline" className="w-fit bg-card text-brand-espresso">
               Kategori Utilitas
             </Badge>
             <h2 className="text-3xl font-medium tracking-[-0.04em] text-foreground sm:text-5xl">
@@ -180,29 +65,22 @@ export function CategoryShowcase() {
         <Card className="rounded-2xl border-0 shadow-xs">
           <CardContent className="p-5 sm:p-8">
             <Tabs
-              value={activeTab}
-              onValueChange={setActiveTab}
+              defaultValue={CATEGORY_TABS[0].id}
               orientation="vertical"
               className="grid grid-cols-1 gap-6 lg:grid-cols-12"
             >
-              {/* Kolom kiri: CATEGORY_TABS */}
               <div className="flex flex-col justify-between gap-6 lg:col-span-3">
                 <TabsList className="flex h-auto w-full flex-col gap-2 bg-transparent p-0">
                   {CATEGORY_TABS.map((tab) => (
                     <TabsTrigger
                       key={tab.id}
                       value={tab.id}
-                      className="group flex w-full items-center justify-between rounded-xl border border-border/70 bg-muted/60 px-4 py-3 text-left text-sm font-medium text-foreground/85 transition-all duration-200 hover:bg-muted hover:text-foreground dark:border-border/80 dark:bg-muted/35 dark:hover:bg-muted/60 data-active:border-primary data-active:bg-primary data-active:text-primary-foreground data-active:hover:bg-primary data-active:hover:text-primary-foreground"
+                      className="flex w-full items-center justify-between rounded-xl border border-border/60 bg-muted/50 px-4 py-3 text-left text-sm font-medium data-active:border-primary data-active:bg-primary data-active:text-primary-foreground"
                     >
-                      <span className="truncate">{tab.label}</span>
+                      <span>{tab.label}</span>
                       <Badge
                         variant={tab.status === "Tersedia" ? "secondary" : "outline"}
-                        className={cn(
-                          "pointer-events-none shrink-0 transition-colors duration-200",
-                          tab.status === "Tersedia"
-                            ? "border-transparent bg-background/80 text-foreground dark:bg-background/20 dark:text-foreground group-data-active:bg-primary-foreground/15 group-data-active:text-primary-foreground"
-                            : "border-border bg-transparent text-muted-foreground group-data-active:border-primary-foreground/35 group-data-active:bg-primary-foreground/10 group-data-active:text-primary-foreground"
-                        )}
+                        className="pointer-events-none"
                       >
                         {tab.status}
                       </Badge>
@@ -216,20 +94,13 @@ export function CategoryShowcase() {
                     {CATEGORY_TABS.map((item) => (
                       <Card
                         key={item.id}
-                        className={cn(
-                          "rounded-xl bg-background shadow-none transition-all duration-200",
-                          activeTab === item.id && "border-primary/35 bg-muted/40"
-                        )}
+                        className="rounded-xl bg-background shadow-none"
                       >
-                        <CardContent className="flex flex-col items-center gap-1 p-3 text-center">
-                          <item.icon
-                            className={cn(
-                              "size-4 transition-colors duration-200",
-                              activeTab === item.id
-                                ? "text-foreground"
-                                : "text-muted-foreground"
-                            )}
-                          />
+                        <CardContent className="flex flex-col items-center gap-1 p-2.5 text-center">
+                          <item.icon className="size-4 text-foreground" />
+                          <span className="text-[10px] font-medium text-muted-foreground">
+                            {item.shortLabel}
+                          </span>
                         </CardContent>
                       </Card>
                     ))}
@@ -237,7 +108,6 @@ export function CategoryShowcase() {
                 </div>
               </div>
 
-              {/* Kolom kanan: Panel konten tab + Foto per tab */}
               <div className="lg:col-span-9">
                 {CATEGORY_TABS.map((tab) => (
                   <TabsContent key={tab.id} value={tab.id} className="h-full">
@@ -282,7 +152,7 @@ export function CategoryShowcase() {
                             src={tab.image}
                             alt={tab.title}
                             fill
-                            className="object-cover object-center transition-transform duration-500 ease-out"
+                            className="object-cover object-center"
                             sizes="(max-width: 1024px) 100vw, 720px"
                           />
                         </div>
@@ -314,37 +184,6 @@ export function CategoryShowcase() {
   );
 }
 
-const PROCESS_STEPS = [
-  {
-    step: "1",
-    title: "Pilih Utilitas.",
-    description:
-      "Buka direktori YoTools dan pilih perkakas yang sesuai dengan tugas Anda — media, gambar, dokumen, atau teks.",
-    icon: LayersIcon,
-  },
-  {
-    step: "2",
-    title: "Masukkan Input.",
-    description:
-      "Unggah berkas dari perangkat, tempel teks/kode, atau masukkan tautan yang ingin diproses.",
-    icon: UploadIcon,
-  },
-  {
-    step: "3",
-    title: "Proses Instan.",
-    description:
-      "Utilitas memproses data secara langsung di browser atau edge server dengan validasi keamanan ketat.",
-    icon: ZapIcon,
-  },
-  {
-    step: "4",
-    title: "Ambil Hasilnya.",
-    description:
-      "Unduh berkas hasil atau salin keluaran yang sudah rapi tanpa watermark dan tanpa perlu akun.",
-    icon: DownloadIcon,
-  },
-];
-
 export function HowItWorksSection() {
   const [activeStep, setActiveStep] = useState(0);
   const current = PROCESS_STEPS[activeStep] ?? PROCESS_STEPS[0];
@@ -374,7 +213,7 @@ export function HowItWorksSection() {
                 variant="outline"
                 onClick={() => setActiveStep(idx)}
                 className={cn(
-                  "flex h-auto w-full flex-col items-start gap-1.5 rounded-2xl p-5 text-left whitespace-normal transition-all duration-200",
+                  "flex h-auto w-full flex-col items-start gap-1.5 rounded-2xl p-5 text-left whitespace-normal",
                   isActive
                     ? "border-foreground/25 bg-card shadow-sm"
                     : "border-border/70 bg-card/50 hover:bg-card"
@@ -398,11 +237,8 @@ export function HowItWorksSection() {
 
         <div className="lg:sticky lg:top-24 lg:col-span-6">
           <Card className="rounded-[28px] border-0 bg-secondary shadow-none">
-            <CardHeader className="flex-row items-center justify-between space-y-0">
-              <Badge
-                variant="outline"
-                className="bg-card font-mono text-brand-espresso"
-              >
+            <CardHeader className="flex-row items-center justify-between">
+              <Badge variant="outline" className="bg-card font-mono text-brand-espresso">
                 Langkah 0{current.step} / 04
               </Badge>
               <span className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
@@ -412,10 +248,7 @@ export function HowItWorksSection() {
             </CardHeader>
 
             <CardContent className="flex flex-col gap-6">
-              <Card
-                key={current.step}
-                className="rounded-2xl shadow-xs animate-in fade-in-0 slide-in-from-bottom-1.5 duration-250 ease-out"
-              >
+              <Card className="rounded-2xl shadow-xs">
                 <CardContent className="flex flex-col items-center gap-4 p-8 text-center">
                   <div className="flex size-14 items-center justify-center rounded-2xl bg-brand-yellow text-[#202020]">
                     <current.icon className="size-7" />
@@ -439,7 +272,7 @@ export function HowItWorksSection() {
                       variant={isActive ? "secondary" : "ghost"}
                       onClick={() => setActiveStep(idx)}
                       className={cn(
-                        "flex h-auto flex-col gap-1.5 rounded-xl py-3 transition-all duration-200",
+                        "flex h-auto flex-col gap-1.5 rounded-xl py-3",
                         isActive
                           ? "-translate-y-1 bg-card text-foreground shadow-sm"
                           : "bg-card/50 text-muted-foreground hover:bg-card/80"
@@ -460,24 +293,6 @@ export function HowItWorksSection() {
     </section>
   );
 }
-
-const TECH_STACK_ITEMS: Array<{
-  name: string;
-  wordmarkClassName?: string;
-  icon: SimpleIcon;
-}> = [
-    { name: "Next.js", icon: siNextdotjs },
-    { name: "React", icon: siReact },
-    { name: "TypeScript", icon: siTypescript },
-    { name: "Bun", icon: siBun },
-    {
-      name: "Tailwind CSS",
-      wordmarkClassName: "italic tracking-tight",
-      icon: siTailwindcss,
-    },
-    { name: "shadcn/ui", icon: siShadcnui },
-    { name: "Vercel", icon: siVercel },
-];
 
 export function TechStackMarquee() {
   return (
@@ -515,44 +330,6 @@ export function TechStackMarquee() {
     </div>
   );
 }
-
-const TESTIMONIALS = [
-  {
-    name: "Raka Pratama",
-    role: "Content Creator",
-    initials: "RP",
-    quote:
-      "Antarmukanya bersih banget tanpa pop-up iklan. Tinggal tempel link, pilih format, langsung beres dalam beberapa detik.",
-  },
-  {
-    name: "Nadia Kusuma",
-    role: "UI/UX Designer",
-    initials: "NK",
-    quote:
-      "Suka dengan konsep satu ruang kerja untuk banyak utilitas. Desainnya hangat, rapi, dan nyaman dipakai setiap hari.",
-  },
-  {
-    name: "Dimas Wijaya",
-    role: "Frontend Developer",
-    initials: "DW",
-    quote:
-      "Cepat dan tidak perlu login sama sekali. Sangat membantu saat butuh mengolah aset media atau utilitas web dengan cepat.",
-  },
-  {
-    name: "Sinta Maharani",
-    role: "Social Media Specialist",
-    initials: "SM",
-    quote:
-      "Ekstraksi video dan audio langsung dari browser tanpa watermark bikin alur kerja tim konten kami jauh lebih efisien.",
-  },
-  {
-    name: "Bagas Aditya",
-    role: "Mahasiswa & Freelancer",
-    initials: "BA",
-    quote:
-      "Ringan di HP maupun laptop. Tidak sabar menunggu modul Image Optimizer dan PDF Toolkit rilis di direktori YoTools.",
-  },
-];
 
 export function TestimonialsMarqueeSection() {
   return (
@@ -612,29 +389,6 @@ export function TestimonialsMarqueeSection() {
   );
 }
 
-const FAQ_ITEMS = [
-  {
-    id: "faq-1",
-    q: "Apa itu YoTools?",
-    a: "YoTools adalah kumpulan utilitas web serbaguna (all-in-one web utilities) yang dirancang ringan, bebas iklan mengganggu, dan langsung berjalan di browser tanpa perlu instalasi aplikasi.",
-  },
-  {
-    id: "faq-2",
-    q: "Apakah perlu membuat akun untuk menggunakan tools di YoTools?",
-    a: "Tidak. Seluruh utilitas yang tersedia dapat langsung dipakai secara gratis tanpa registrasi, login, maupun batasan kuota harian.",
-  },
-  {
-    id: "faq-3",
-    q: "Bagaimana privasi berkas dan data saya dijaga?",
-    a: "Sebagian besar tool dirancang berjalan langsung di browser Anda, sementara utilitas berbasis server memproses permintaan secara streaming tanpa menyimpan file pengguna secara permanen.",
-  },
-  {
-    id: "faq-4",
-    q: "Tool apa yang sudah aktif dan apa yang sedang disiapkan?",
-    a: "Saat ini Social Media Downloader sudah aktif untuk mengekstrak video, audio, dan foto publik. Berikutnya kami sedang menyiapkan Image Optimizer, PDF Toolkit, QR & Link Studio, serta Text & JSON Formatter.",
-  },
-];
-
 export function FaqSection() {
   return (
     <section id="faq" className="mx-auto flex w-full max-w-3xl flex-col gap-8">
@@ -644,9 +398,7 @@ export function FaqSection() {
         </Badge>
         <h2 className="text-3xl font-medium tracking-[-0.04em] text-foreground sm:text-5xl">
           Pertanyaan yang sering{" "}
-          <span className="font-serif italic text-brand-espresso">
-            ditanyakan.
-          </span>
+          <span className="font-serif italic text-brand-espresso">ditanyakan.</span>
         </h2>
       </div>
 
@@ -655,7 +407,7 @@ export function FaqSection() {
           <AccordionItem
             key={item.id}
             value={item.id}
-            className="rounded-2xl border border-border/80 bg-card px-5 transition-colors duration-200 not-last:border-b hover:border-border"
+            className="rounded-2xl border border-border bg-card px-5 not-last:border-b"
           >
             <AccordionTrigger className="py-4 text-base font-medium tracking-[-0.01em] hover:no-underline">
               {item.q}

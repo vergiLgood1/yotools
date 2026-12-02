@@ -1,5 +1,6 @@
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
+import type { MediaFormat } from "@/lib/extractors/types";
 
 const execFileAsync = promisify(execFile);
 
@@ -116,4 +117,27 @@ export function getCdnRequestHeaders(targetUrl: URL, accept = "*/*"): Record<str
   }
 
   return headers;
+}
+
+export async function appendMp3ConversionFormat(
+  formats: MediaFormat[],
+  sourceUrl: string,
+  id: string,
+  durationSeconds?: number
+): Promise<void> {
+  if (!(await isFfmpegAvailable())) return;
+  formats.push({
+    id,
+    label: "Audio Ekstrak (MP3)",
+    quality: "192 kbps MP3",
+    type: "audio",
+    ext: "mp3",
+    url: sourceUrl,
+    mimeType: "audio/mpeg",
+    bitrate: durationSeconds ? 192000 : undefined,
+    convertToMp3: true,
+    hasAudio: true,
+    hasVideo: false,
+    estimatedSizeLabel: estimateSizeLabel(192000, durationSeconds),
+  });
 }

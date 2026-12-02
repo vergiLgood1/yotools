@@ -4,11 +4,11 @@ import {
   MediaFormat,
 } from "@/lib/extractors/types";
 import {
+  appendMp3ConversionFormat,
   BROWSER_HEADERS,
   decodeHtmlEntities,
   extractMetaTags,
   extractTitleTag,
-  isFfmpegAvailable,
   unescapeJsonString,
 } from "@/lib/extractors/utils";
 
@@ -127,19 +127,8 @@ function collectFormatsFromNode(
 
 async function appendMp3IfAvailable(formats: MediaFormat[], idPrefix: string): Promise<void> {
   const firstVideo = formats.find((f) => f.type === "video");
-  if (firstVideo && (await isFfmpegAvailable())) {
-    formats.push({
-      id: `${idPrefix}-audio-mp3`,
-      label: "Audio Ekstrak (MP3)",
-      quality: "192 kbps MP3",
-      type: "audio",
-      ext: "mp3",
-      url: firstVideo.url,
-      mimeType: "audio/mpeg",
-      convertToMp3: true,
-      hasAudio: true,
-      hasVideo: false,
-    });
+  if (firstVideo) {
+    await appendMp3ConversionFormat(formats, firstVideo.url, `${idPrefix}-audio-mp3`);
   }
 }
 
