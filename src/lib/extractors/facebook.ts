@@ -12,6 +12,7 @@ import {
   extractTitleTag,
   unescapeJsonString,
 } from "@/lib/extractors/utils";
+import { readTextWithLimit, safeFetch } from "@/lib/security";
 
 function extractFirstMatch(html: string, patterns: RegExp[]): string | undefined {
   for (const pattern of patterns) {
@@ -112,10 +113,9 @@ function extractFacebookPhotoUrls(html: string): string[] {
 }
 
 export async function extractFacebookMedia(originalUrl: string): Promise<ExtractedMedia> {
-  const response = await fetch(originalUrl, {
+  const response = await safeFetch(originalUrl, {
     method: "GET",
     headers: BROWSER_HEADERS,
-    redirect: "follow",
     signal: AbortSignal.timeout(15000),
   });
 
@@ -126,7 +126,7 @@ export async function extractFacebookMedia(originalUrl: string): Promise<Extract
     );
   }
 
-  const html = await response.text();
+  const html = await readTextWithLimit(response);
   const resolvedUrl = response.url || originalUrl;
   const meta = extractMetaTags(html);
 

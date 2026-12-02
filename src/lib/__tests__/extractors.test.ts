@@ -15,7 +15,10 @@ import {
 } from "@/lib/extractors/utils";
 import {
   assertSafeExternalUrl,
+  assertSafeResolvedHost,
   buildContentDisposition,
+  readBufferWithLimit,
+  readTextWithLimit,
   sanitizeFilename,
 } from "@/lib/security";
 
@@ -64,6 +67,25 @@ describe("security helpers", () => {
     expect(() => new Headers({ "Content-Disposition": header })).not.toThrow();
     expect(header).toContain('filename="SATU PENYELAMATAN KRUSIAL! Maarten Paes.mp4"');
     expect(header).toContain("filename*=UTF-8''");
+  });
+
+  it("rejects resolved private/loopback hosts and oversized streamed responses", async () => {
+    await expect(
+      assertSafeResolvedHost(new URL("http://127.0.0.1:3000/"))
+    ).rejects.toThrow(ExtractorError);
+
+    const largeStream = new ReadableStream({
+      start(controller) {
+        controller.enqueue(new Uint8Array(600));
+        controller.enqueue(new Uint8Array(600));
+        controller.close();
+      },
+    });
+    const res = new Response(largeStream);
+    await expect(readBufferWithLimit(res, 1000)).rejects.toThrow(ExtractorError);
+
+    const smallRes = new Response("hello world");
+    expect(await readTextWithLimit(smallRes, 100)).toBe("hello world");
   });
 });
 

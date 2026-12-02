@@ -1,3 +1,4 @@
+import { lookup } from "node:dns/promises";
 import { ExtractorError } from "@/lib/extractors/types";
 
 const BLOCKED_HOSTNAMES = new Set([
@@ -96,6 +97,68 @@ export function buildContentDisposition(name: string, ext: string, fallback = "y
   return `attachment; filename="${asciiBase}.${safeExt}"; filename*=UTF-8''${encodedName}`;
 }
 
+export async function assertSafeResolvedHost(url: URL): Promise<void> {
+  const host = url.hostname.replace(/^\[|\]$/g, "").toLowerCase();
+  if (isPrivateIpv4(host) || isPrivateIpv6(host)) {
+    throw new ExtractorError("Alamat IP privat atau lokal tidak diizinkan.", 403);
+  }
+
+  // Skip DNS lookup for literal IPv4 addresses
+  if (host.split(".").every((part) => /^\d+$/.test(part))) return;
+
+  try {
+    const records = await lookup(host, { all: true });
+    for (const record of records) {
+      if (isPrivateIpv4(record.address) || isPrivateIpv6(record.address)) {
+        throw new ExtractorError("Alamat IP tujuan tidak diizinkan.", 403);
+      }
+    }
+  } catch (err) {
+    if (err instanceof ExtractorError) throw err;
+    // Allow fetch to surface network/DNS errors if lookup fails on transient environments
+  }
+}
+
+export async function readBufferWithLimit(
+  res: Response,
+  maxBytes: number
+): Promise<Buffer> {
+  if (!res.body) {
+    const buf = Buffer.from(await res.arrayBuffer());
+    if (buf.byteLength > maxBytes) {
+      throw new ExtractorError("Ukuran respons melebihi batas yang diizinkan.", 413);
+    }
+    return buf;
+  }
+
+  const reader = res.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    if (value) {
+      total += value.byteLength;
+      if (total > maxBytes) {
+        await reader.cancel().catch(() => undefined);
+        throw new ExtractorError("Ukuran respons melebihi batas yang diizinkan.", 413);
+      }
+      chunks.push(value);
+    }
+  }
+
+  return Buffer.concat(chunks, total);
+}
+
+export async function readTextWithLimit(
+  res: Response,
+  maxBytes = 5 * 1024 * 1024
+): Promise<string> {
+  const buffer = await readBufferWithLimit(res, maxBytes);
+  return buffer.toString("utf-8");
+}
+
 export async function safeFetch(
   rawUrl: string,
   init: RequestInit = {},
@@ -104,6 +167,7 @@ export async function safeFetch(
   let currentUrl = assertSafeExternalUrl(rawUrl);
 
   for (let hop = 0; hop <= maxRedirects; hop++) {
+    await assertSafeResolvedHost(currentUrl);
     const res = await fetch(currentUrl.toString(), {
       ...init,
       redirect: "manual",

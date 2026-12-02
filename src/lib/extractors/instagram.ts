@@ -11,6 +11,7 @@ import {
   extractTitleTag,
   unescapeJsonString,
 } from "@/lib/extractors/utils";
+import { readTextWithLimit, safeFetch } from "@/lib/security";
 
 const IG_APP_ID = "936619743392459";
 const IG_GRAPHQL_DOC_IDS = ["8845758582119845", "10015901848480474"];
@@ -215,17 +216,16 @@ async function tryEmbedStrategy(
   originalUrl: string
 ): Promise<EmbedResultWithConfidence | null> {
   const embedUrl = `https://www.instagram.com/p/${shortcode}/embed/captioned/`;
-  const res = await fetch(embedUrl, {
+  const res = await safeFetch(embedUrl, {
     headers: {
       ...BROWSER_HEADERS,
       Referer: "https://www.instagram.com/",
     },
-    redirect: "follow",
     signal: AbortSignal.timeout(12000),
   });
 
   if (!res.ok) return null;
-  const html = await res.text();
+  const html = await readTextWithLimit(res);
   const formats: MediaFormat[] = [];
   const seen = new Set<string>();
 
@@ -387,17 +387,16 @@ async function tryPageHtmlStrategy(
   targetUrl: string,
   originalUrl: string
 ): Promise<ExtractedMedia | null> {
-  const res = await fetch(targetUrl, {
+  const res = await safeFetch(targetUrl, {
     headers: {
       ...BROWSER_HEADERS,
       Referer: "https://www.instagram.com/",
     },
-    redirect: "follow",
     signal: AbortSignal.timeout(12000),
   });
 
   if (!res.ok) return null;
-  const html = await res.text();
+  const html = await readTextWithLimit(res);
   const formats: MediaFormat[] = [];
   const seen = new Set<string>();
 
@@ -499,17 +498,16 @@ export async function extractInstagramMedia(
 
   // Resolve /share/reel/... or /share/p/... redirects to get canonical shortcode
   if (!shortcode) {
-    const redirectRes = await fetch(originalUrl, {
+    const redirectRes = await safeFetch(originalUrl, {
       method: "GET",
       headers: BROWSER_HEADERS,
-      redirect: "follow",
       signal: AbortSignal.timeout(12000),
     });
     targetUrl = redirectRes.url || originalUrl;
     shortcode = extractInstagramShortcode(targetUrl);
 
     if (!shortcode && redirectRes.ok) {
-      const html = await redirectRes.text();
+      const html = await readTextWithLimit(redirectRes);
       const meta = extractMetaTags(html);
       const videoUrl = meta["og:video:secure_url"] || meta["og:video"];
       const imageUrl = meta["og:image:secure_url"] || meta["og:image"];

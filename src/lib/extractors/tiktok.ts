@@ -10,6 +10,7 @@ import {
   extractTitleTag,
   unescapeJsonString,
 } from "@/lib/extractors/utils";
+import { readTextWithLimit, safeFetch } from "@/lib/security";
 
 interface TikTokItemStruct {
   id?: string;
@@ -177,17 +178,16 @@ function parseItemStruct(
 }
 
 async function tryHtmlStrategy(originalUrl: string): Promise<ExtractedMedia | null> {
-  const res = await fetch(originalUrl, {
+  const res = await safeFetch(originalUrl, {
     headers: {
       ...BROWSER_HEADERS,
       Referer: "https://www.tiktok.com/",
     },
-    redirect: "follow",
     signal: AbortSignal.timeout(12000),
   });
 
   if (!res.ok) return null;
-  const html = await res.text();
+  const html = await readTextWithLimit(res);
   const resolvedUrl = res.url || originalUrl;
 
   const rehydrationMatch = html.match(

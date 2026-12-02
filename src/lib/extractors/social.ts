@@ -14,6 +14,7 @@ import {
   extractTitleTag,
   isYtDlpAvailable,
 } from "@/lib/extractors/utils";
+import { readTextWithLimit, safeFetch } from "@/lib/security";
 
 const execFileAsync = promisify(execFile);
 
@@ -73,7 +74,7 @@ export async function extractXMedia(originalUrl: string): Promise<ExtractedMedia
   const tweetId = match[1];
 
   const syndicationUrl = `https://cdn.syndication.twimg.com/tweet-result?id=${tweetId}&token=4`;
-  const res = await fetch(syndicationUrl, {
+  const res = await safeFetch(syndicationUrl, {
     headers: {
       "User-Agent": BROWSER_HEADERS["User-Agent"],
       Accept: "application/json",
@@ -277,10 +278,9 @@ export async function extractGenericOpenGraph(
   originalUrl: string,
   platform: MediaPlatform
 ): Promise<ExtractedMedia> {
-  const response = await fetch(originalUrl, {
+  const response = await safeFetch(originalUrl, {
     method: "GET",
     headers: BROWSER_HEADERS,
-    redirect: "follow",
     signal: AbortSignal.timeout(15000),
   });
 
@@ -325,7 +325,7 @@ export async function extractGenericOpenGraph(
     };
   }
 
-  const html = await response.text();
+  const html = await readTextWithLimit(response);
   const meta = extractMetaTags(html);
   const resolvedUrl = response.url || originalUrl;
   const formats: MediaFormat[] = [];

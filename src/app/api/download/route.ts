@@ -9,6 +9,7 @@ import { getCdnRequestHeaders, isFfmpegAvailable } from "@/lib/extractors/utils"
 import {
   assertSafeExternalUrl,
   buildContentDisposition,
+  readBufferWithLimit,
   safeFetch,
   sanitizeFilename,
 } from "@/lib/security";
@@ -51,19 +52,13 @@ export async function GET(request: NextRequest) {
         );
       }
 
-      const arrayBuffer = await upstream.arrayBuffer();
-      if (arrayBuffer.byteLength > MAX_TRANSCODE_BYTES) {
-        return NextResponse.json(
-          { error: "Ukuran file terlalu besar untuk konversi MP3 langsung." },
-          { status: 413 }
-        );
-      }
+      const inputBuffer = await readBufferWithLimit(upstream, MAX_TRANSCODE_BYTES);
 
       tempDir = await mkdtemp(path.join(os.tmpdir(), "yotools-"));
       const inputPath = path.join(tempDir, "input.media");
       const outputPath = path.join(tempDir, "output.mp3");
 
-      await writeFile(inputPath, Buffer.from(arrayBuffer));
+      await writeFile(inputPath, inputBuffer);
       await execFileAsync(
         "ffmpeg",
         ["-y", "-i", inputPath, "-vn", "-c:a", "libmp3lame", "-b:a", "192k", outputPath],
