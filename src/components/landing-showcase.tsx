@@ -33,7 +33,7 @@ import {
   StarIcon,
   UploadIcon,
   VideoIcon,
-  ZapIcon,
+  ZapIcon
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -438,10 +438,7 @@ const TECH_STACK_ITEMS = [
   { name: "Bun", role: "Runtime & Test" },
   { name: "Tailwind CSS v4", role: "Styling" },
   { name: "shadcn/ui", role: "Components" },
-  { name: "Base UI", role: "Primitives" },
-  { name: "Ark UI", role: "Marquee" },
   { name: "Vercel", role: "Serverless" },
-  { name: "GitHub Actions", role: "CI/CD" },
 ];
 
 export function TechStackMarquee() {
@@ -510,7 +507,7 @@ const TESTIMONIALS = [
 
 export function TestimonialsMarqueeSection() {
   return (
-    <section id="testimoni" className="flex flex-col gap-10">
+    <section id="testimoni" className="flex flex-col gap-10 ">
       <div className="flex flex-col items-center gap-3 text-center">
         <Badge variant="secondary" className="text-brand-espresso">
           Testimoni
@@ -523,46 +520,43 @@ export function TestimonialsMarqueeSection() {
         </h2>
       </div>
 
-      <Marquee autoFill speed={35} spacing="16px">
-        <MarqueeContent>
+      <Marquee autoFill speed={35} spacing="16px" className="py-4">
+        <MarqueeContent className="items-stretch py-2">
           {TESTIMONIALS.map((item) => (
             <MarqueeItem
               key={item.name}
-              className="w-80 shrink-0 whitespace-normal sm:w-96"
-            >
-              <Card className="flex h-full flex-col justify-between gap-3 rounded-3xl border-0 bg-secondary p-3 shadow-none">
-                <div className="flex items-center gap-1 px-2 pt-1 text-brand-espresso">
-                  {Array.from({ length: 5 }).map((_, idx) => (
-                    <StarIcon
-                      key={idx}
-                      className="size-3.5 fill-current"
-                    />
-                  ))}
-                </div>
+        className="flex h-auto w-80 shrink-0 whitespace-normal sm:w-96"
+      >
+        <div className="flex w-full flex-col justify-between gap-3 rounded-3xl bg-secondary p-3 pb-6">
+          <div className="flex items-center gap-1 px-2 pt-1 text-brand-espresso">
+            {Array.from({ length: 5 }).map((_, idx) => (
+              <StarIcon key={idx} className="size-3.5 fill-current" />
+            ))}
+          </div>
 
-                <Card className="flex flex-1 flex-col justify-between rounded-2xl shadow-xs">
-                  <CardContent className="p-5">
-                    <p className="text-sm leading-relaxed text-foreground">
-                      &ldquo;{item.quote}&rdquo;
-                    </p>
-                  </CardContent>
-                  <CardFooter className="gap-3 border-t border-border/60 px-5 py-3.5">
-                    <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-secondary text-xs font-semibold text-brand-espresso">
-                      {item.initials}
-                    </div>
-                    <div className="flex flex-col">
-                      <span className="text-sm font-medium text-foreground">
-                        {item.name}
-                      </span>
-                      <span className="text-xs text-muted-foreground">
-                        {item.role}
-                      </span>
-                    </div>
-                  </CardFooter>
-                </Card>
-              </Card>
-            </MarqueeItem>
-          ))}
+          <Card className="flex flex-1 flex-col justify-between rounded-2xl border-0 shadow-xs">
+            <CardContent className="p-5">
+              <p className="text-sm leading-relaxed text-foreground">
+                &ldquo;{item.quote}&rdquo;
+              </p>
+            </CardContent>
+            <CardFooter className="gap-3 border-t border-border/60 px-5 py-3.5">
+              <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-secondary text-xs font-semibold text-brand-espresso">
+                {item.initials}
+              </div>
+              <div className="flex flex-col">
+                <span className="text-sm font-medium text-foreground">
+                  {item.name}
+                </span>
+                <span className="text-xs text-muted-foreground">
+                  {item.role}
+                </span>
+              </div>
+            </CardFooter>
+          </Card>
+        </div>
+      </MarqueeItem>
+    ))}
         </MarqueeContent>
       </Marquee>
     </section>
