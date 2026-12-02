@@ -38,6 +38,16 @@ import {
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+import {
+  siBun,
+  siNextdotjs,
+  siReact,
+  siShadcnui,
+  siTailwindcss,
+  siTypescript,
+  siVercel,
+  type SimpleIcon,
+} from "simple-icons";
 
 interface CategoryTab {
   id: string;
@@ -72,7 +82,7 @@ const CATEGORY_TABS: CategoryTab[] = [
       "Streaming Proxy Aman",
     ],
     runtimeNote: "1 tool aktif · Edge Streaming",
-    image: "/images/flower.png",
+    image: "/images/flower.webp",
     icon: VideoIcon,
   },
   {
@@ -92,7 +102,7 @@ const CATEGORY_TABS: CategoryTab[] = [
       "Tanpa Upload ke Server",
     ],
     runtimeNote: "Pemrosesan lokal di browser",
-    image: "/images/bloomhaze.png",
+    image: "/images/bloomhaze.webp",
     icon: ImageIcon,
   },
   {
@@ -112,7 +122,7 @@ const CATEGORY_TABS: CategoryTab[] = [
       "Privasi Terjaga",
     ],
     runtimeNote: "Pemrosesan lokal di browser",
-    image: "/images/bloomhaze2.png",
+    image: "/images/bloomhaze2.webp",
     icon: FileTextIcon,
   },
   {
@@ -132,7 +142,7 @@ const CATEGORY_TABS: CategoryTab[] = [
       "Konverter Warna & Unit",
     ],
     runtimeNote: "Instan · Zero-latency",
-    image: "/images/bloomhaze3.png",
+    image: "/images/bloomhaze3.webp",
     icon: Code2Icon,
   },
 ];
@@ -217,7 +227,7 @@ export function CategoryShowcase() {
               <div className="lg:col-span-9">
                 {CATEGORY_TABS.map((tab) => (
                   <TabsContent key={tab.id} value={tab.id} className="h-full">
-                    <Card className="flex h-full flex-col justify-between rounded-2xl bg-background shadow-none">
+                    <Card className="flex h-full flex-col justify-between rounded-2xl bg-background shadow-none animate-in fade-in-0 slide-in-from-bottom-2 duration-300 ease-out">
                       <CardHeader className="gap-3">
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <Badge
@@ -431,14 +441,18 @@ export function HowItWorksSection() {
   );
 }
 
-const TECH_STACK_ITEMS = [
-  { name: "Next.js 16", role: "App Router" },
-  { name: "React 19", role: "UI Runtime" },
-  { name: "TypeScript", role: "Type Safety" },
-  { name: "Bun", role: "Runtime & Test" },
-  { name: "Tailwind CSS v4", role: "Styling" },
-  { name: "shadcn/ui", role: "Components" },
-  { name: "Vercel", role: "Serverless" },
+const TECH_STACK_ITEMS: Array<{
+  name: string;
+  role: string;
+  icon: SimpleIcon;
+}> = [
+  { name: "Next.js 16", role: "App Router", icon: siNextdotjs },
+  { name: "React 19", role: "UI Runtime", icon: siReact },
+  { name: "TypeScript", role: "Type Safety", icon: siTypescript },
+  { name: "Bun", role: "Runtime & Test", icon: siBun },
+  { name: "Tailwind CSS v4", role: "Styling", icon: siTailwindcss },
+  { name: "shadcn/ui", role: "Components", icon: siShadcnui },
+  { name: "Vercel", role: "Serverless", icon: siVercel },
 ];
 
 export function TechStackMarquee() {
@@ -453,6 +467,14 @@ export function TechStackMarquee() {
             <MarqueeItem key={tech.name} className="w-auto">
               <Card className="rounded-2xl shadow-none">
                 <CardContent className="flex items-center gap-2.5 px-4 py-3">
+                  <svg
+                    role="img"
+                    viewBox="0 0 24 24"
+                    className="size-4 shrink-0 fill-current text-foreground"
+                    aria-hidden="true"
+                  >
+                    <path d={tech.icon.path} />
+                  </svg>
                   <span className="text-sm font-medium text-foreground">
                     {tech.name}
                   </span>
