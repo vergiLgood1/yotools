@@ -1,5 +1,12 @@
-import Image from "next/image";
-import Link from "next/link";
+import { BrandLogo } from "@/components/brand-logo";
+import {
+  CategoryShowcase,
+  FaqSection,
+  HowItWorksSection,
+} from "@/components/landing-showcase";
+import { SiteNavbar } from "@/components/site-navbar";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import {
   ArrowRightIcon,
   Code2Icon,
@@ -11,15 +18,8 @@ import {
   QrCodeIcon,
   ShieldCheckIcon,
 } from "lucide-react";
-import { BrandLogo } from "@/components/brand-logo";
-import {
-  CategoryShowcase,
-  FaqSection,
-  HowItWorksSection,
-} from "@/components/landing-showcase";
-import { SiteNavbar } from "@/components/site-navbar";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import Image from "next/image";
+import Link from "next/link";
 
 const PLATFORM_STATS = [
   { value: "4", label: "Kategori utilitas utama" },
@@ -345,10 +345,15 @@ export default function LandingPage() {
               ))}
             </div>
           </section>
+        </div>
 
-          {/* 4. Eksplorasi Kategori Utilitas */}
+        {/* 4. Eksplorasi Kategori Utilitas — card full-width, konten max-w-6xl */}
+        <div className="w-full max-w-full px-3 sm:px-5">
           <CategoryShowcase />
+        </div>
 
+        {/* Konten bawah tetap max-w-6xl */}
+        <div className="mx-auto flex w-full max-w-6xl flex-col gap-20 px-4 sm:gap-28 sm:px-6">
           {/* 5. Alur Kerja Umum */}
           <HowItWorksSection />
 

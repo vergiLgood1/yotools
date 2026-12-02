@@ -111,9 +111,10 @@ export function CategoryShowcase() {
   return (
     <section
       id="kategori"
-      className="rounded-[28px] bg-secondary p-6 sm:rounded-[40px] sm:p-10 lg:p-12"
+      className="w-full max-w-full rounded-[28px] bg-secondary px-4 py-8 sm:rounded-[40px] sm:px-6 sm:py-12 lg:py-14"
     >
-      <div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+      <div className="mx-auto w-full max-w-6xl">
+        <div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
         <div className="flex flex-col gap-3">
           <span className="inline-flex w-fit items-center rounded-lg bg-card px-3 py-1 text-xs font-medium text-brand-espresso">
             Kategori Utilitas
@@ -231,6 +232,7 @@ export function CategoryShowcase() {
             </Button>
           </div>
         </div>
+      </div>
       </div>
     </section>
   );
