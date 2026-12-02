@@ -61,6 +61,12 @@ export function SiteNavbar({
 
   return (
     <header className="sticky top-0 z-30 bg-background/90 backdrop-blur-md">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-xl focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-primary-foreground focus:shadow-lg"
+      >
+        Lewati ke konten utama
+      </a>
       <div className="mx-auto flex h-16 w-full max-w-full items-center justify-between px-4 sm:px-8">
         <Link href="/" className="flex items-center gap-2.5">
           <BrandLogo size={18} />
@@ -69,19 +75,26 @@ export function SiteNavbar({
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-7 text-sm font-medium text-muted-foreground md:flex">
-          {SITE_NAV_LINKS.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={cn(
-                "transition-colors hover:text-foreground",
-                activePath === item.href && "text-foreground"
-              )}
-            >
-              {item.label}
-            </Link>
-          ))}
+        <nav
+          aria-label="Navigasi utama"
+          className="hidden items-center gap-7 text-sm font-medium text-muted-foreground md:flex"
+        >
+          {SITE_NAV_LINKS.map((item) => {
+            const isActive = activePath === item.href;
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={isActive ? "page" : undefined}
+                className={cn(
+                  "transition-colors hover:text-foreground",
+                  isActive && "text-foreground"
+                )}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
         </nav>
 
         <div className="flex items-center gap-2">
@@ -110,7 +123,10 @@ export function SiteNavbar({
             <span className="hidden sm:inline">GitHub</span>
             {stars !== null && (
               <span className="inline-flex items-center gap-1 border-l border-border/80 pl-2 font-mono text-[11px] font-medium tabular-nums text-foreground">
-                <StarIcon className="size-3 fill-current text-amber-500" />
+                <StarIcon
+                  aria-hidden="true"
+                  className="size-3 fill-current text-amber-500"
+                />
                 {formatStarCount(stars)}
               </span>
             )}

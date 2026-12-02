@@ -1,20 +1,59 @@
 import type { Metadata } from "next";
 import { DownloaderWorkbench } from "@/components/downloader-workbench";
+import { JsonLd } from "@/components/json-ld";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteNavbar } from "@/components/site-navbar";
+import { getSiteUrl } from "@/lib/site-url";
 
 export const metadata: Metadata = {
-  title: "Media Downloader — YoTools",
+  title: "Media Downloader",
   description:
     "Ekstrak dan unduh video, audio/musik, serta foto dari Facebook, Instagram, TikTok, X, dan tautan media langsung.",
+  alternates: {
+    canonical: "/downloader",
+  },
+  openGraph: {
+    url: "/downloader",
+    title: "Media Downloader | YoTools",
+    description:
+      "Ekstrak dan unduh video, audio/musik, serta foto dari Facebook, Instagram, TikTok, X, dan tautan media langsung.",
+  },
+  twitter: {
+    title: "Media Downloader | YoTools",
+    description:
+      "Ekstrak dan unduh video, audio/musik, serta foto dari Facebook, Instagram, TikTok, X, dan tautan media langsung.",
+  },
 };
 
 export default function DownloaderPage() {
+  const siteUrl = getSiteUrl();
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: "YoTools Media Downloader",
+    url: `${siteUrl}/downloader`,
+    applicationCategory: "MultimediaApplication",
+    operatingSystem: "Web",
+    inLanguage: "id-ID",
+    description:
+      "Ekstraksi cepat tanpa login untuk video, audio, dan foto dari Facebook, Instagram, TikTok, X, serta tautan media langsung.",
+    offers: {
+      "@type": "Offer",
+      price: "0",
+      priceCurrency: "IDR",
+    },
+  };
+
   return (
     <div className="flex min-h-screen flex-col studio-grid-bg">
+      <JsonLd data={structuredData} />
       <SiteNavbar activePath="/downloader" />
 
-      <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-8 px-4 py-16 sm:px-6 sm:py-20">
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-8 px-4 py-16 outline-none sm:px-6 sm:py-20"
+      >
         <section className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-end">
           <div className="flex flex-col gap-3 lg:col-span-8">
             <div className="inline-flex w-fit items-center gap-2 rounded-lg bg-secondary px-3 py-1 text-xs font-medium text-secondary-foreground">

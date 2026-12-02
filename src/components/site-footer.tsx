@@ -10,13 +10,14 @@ export function SiteFooter() {
       <footer className="relative flex min-h-[540px] w-full max-w-full overflow-hidden rounded-[28px] border border-border/60 bg-[#fff4d6] dark:bg-[#1c1916] sm:rounded-[40px] lg:min-h-[calc(100svh-5.5rem)]">
         <Image
           src="/images/footer-fantasy.jpg"
-          alt="Fantasy mountain landscape backdrop"
+          alt=""
+          aria-hidden="true"
           fill
           className="object-cover object-bottom"
           sizes="100vw"
         />
 
-        <div className="absolute inset-0 bg-gradient-to-b from-[#fff4d6] via-[#fff4d6]/85 via-55% to-black/45 dark:from-[#1c1916] dark:via-[#1c1916]/85 dark:to-black/65" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#fff4d6] via-[#fff4d6]/85 via-55% to-black/60 dark:from-[#1c1916] dark:via-[#1c1916]/85 dark:to-black/75" />
 
         <div className="relative flex w-full max-w-full flex-1 flex-col justify-between px-6 pt-10 pb-6 sm:px-10 sm:pt-12 sm:pb-7 lg:px-12 lg:pt-14">
           <div className="flex flex-col items-center gap-5 text-center">

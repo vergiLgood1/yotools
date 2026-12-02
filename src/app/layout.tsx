@@ -4,6 +4,7 @@ import { SmoothScrollProvider } from "@/components/smooth-scroll-provider";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { getMetadataBase } from "@/lib/site-url";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -22,17 +23,6 @@ const loraSerif = Lora({
   style: ["normal", "italic"],
 });
 
-function getMetadataBase(): URL {
-  const siteUrl =
-    process.env.NEXT_PUBLIC_SITE_URL ??
-    (process.env.VERCEL_PROJECT_PRODUCTION_URL
-      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-      : undefined) ??
-    (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : undefined) ??
-    "http://localhost:3000";
-  return new URL(siteUrl);
-}
-
 export const metadata: Metadata = {
   metadataBase: getMetadataBase(),
   title: {
@@ -42,6 +32,15 @@ export const metadata: Metadata = {
   description:
     "Platform utilitas web modern untuk mengunduh media sosial, mengolah audio, gambar, dan berbagai kebutuhan digital dalam satu tempat.",
   applicationName: "YoTools",
+  keywords: [
+    "YoTools",
+    "utilitas web",
+    "social media downloader",
+    "download video tiktok",
+    "download reels instagram",
+    "download video facebook",
+    "tools online gratis",
+  ],
   icons: {
     icon: [
       { url: "/logo-black.svg", type: "image/svg+xml", media: "(prefers-color-scheme: light)" },
@@ -57,19 +56,19 @@ export const metadata: Metadata = {
       "Platform utilitas web modern untuk mengunduh media sosial, mengolah audio, gambar, dan berbagai kebutuhan digital dalam satu tempat.",
     images: [
       {
-        url: "/logo-black.svg",
-        width: 48,
-        height: 48,
-        alt: "YoTools Logo",
+        url: "/images/hero-fantasy.jpg",
+        width: 1200,
+        height: 630,
+        alt: "YoTools — Kumpulan Utilitas Web Cepat & Praktis",
       },
     ],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: "YoTools — Kumpulan Utilitas Web Cepat & Praktis",
     description:
       "Platform utilitas web modern untuk mengunduh media sosial, mengolah audio, gambar, dan berbagai kebutuhan digital dalam satu tempat.",
-    images: ["/logo-black.svg"],
+    images: ["/images/hero-fantasy.jpg"],
   },
 };
 

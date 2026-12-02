@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { JsonLd } from "@/components/json-ld";
 import { AboutSection } from "@/components/landing/about-section";
 import { CategoryShowcase } from "@/components/landing/category-showcase";
 import { FaqSection } from "@/components/landing/faq-section";
@@ -7,13 +9,67 @@ import { TestimonialsMarqueeSection } from "@/components/landing/testimonials-se
 import { ToolsCatalogSection } from "@/components/landing/tools-catalog-section";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteNavbar } from "@/components/site-navbar";
+import { getSiteUrl } from "@/lib/site-url";
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    url: "/",
+    title: "YoTools — Kumpulan Utilitas Web Cepat & Praktis",
+    description:
+      "Platform utilitas web modern untuk mengunduh media sosial, mengolah audio, gambar, dan berbagai kebutuhan digital dalam satu tempat.",
+  },
+  twitter: {
+    title: "YoTools — Kumpulan Utilitas Web Cepat & Praktis",
+    description:
+      "Platform utilitas web modern untuk mengunduh media sosial, mengolah audio, gambar, dan berbagai kebutuhan digital dalam satu tempat.",
+  },
+};
 
 export default function LandingPage() {
+  const siteUrl = getSiteUrl();
+  const structuredData = [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      name: "YoTools",
+      url: siteUrl,
+      inLanguage: "id-ID",
+      description:
+        "Platform utilitas web modern untuk mengunduh media sosial, mengolah audio, gambar, dan berbagai kebutuhan digital dalam satu tempat.",
+      potentialAction: {
+        "@type": "SearchAction",
+        target: `${siteUrl}/tools?q={search_term_string}`,
+        "query-input": "required name=search_term_string",
+      },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      name: "YoTools",
+      applicationCategory: "UtilitiesApplication",
+      operatingSystem: "Web",
+      url: siteUrl,
+      offers: {
+        "@type": "Offer",
+        price: "0",
+        priceCurrency: "IDR",
+      },
+    },
+  ];
+
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
+      <JsonLd data={structuredData} />
       <SiteNavbar activePath="/" />
 
-      <main className="flex w-full flex-1 flex-col gap-20 sm:gap-28">
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="flex w-full flex-1 flex-col gap-20 outline-none sm:gap-28"
+      >
         <HeroSection />
 
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-20 px-4 sm:gap-28 sm:px-6">

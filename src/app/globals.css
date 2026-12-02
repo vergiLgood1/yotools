@@ -161,6 +161,9 @@
   h1, h2, h3, h4 {
     font-family: var(--font-sans), sans-serif;
   }
+  section[id] {
+    scroll-margin-top: 5.5rem;
+  }
 }
 
 .studio-grid-bg {

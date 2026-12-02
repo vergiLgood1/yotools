@@ -121,7 +121,7 @@ export function ToolsDirectory() {
 
             <div className="flex flex-wrap items-center gap-2.5">
               <span className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
-                <SlidersHorizontalIcon className="size-3.5" />
+                <SlidersHorizontalIcon aria-hidden="true" className="size-3.5" />
                 Status:
               </span>
               <ToggleGroup
@@ -167,7 +167,11 @@ export function ToolsDirectory() {
               </TabsList>
             </Tabs>
 
-            <span className="shrink-0 font-mono text-xs text-muted-foreground">
+            <span
+              role="status"
+              aria-live="polite"
+              className="shrink-0 font-mono text-xs text-muted-foreground"
+            >
               {filteredTools.length} / {TOOLS_CATALOG.length} tools
             </span>
           </div>

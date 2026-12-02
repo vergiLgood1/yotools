@@ -1,21 +1,53 @@
+import type { Metadata } from "next";
+import { JsonLd } from "@/components/json-ld";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteNavbar } from "@/components/site-navbar";
 import { ToolsDirectory } from "@/components/tools-directory";
 import { Badge } from "@/components/ui/badge";
-import type { Metadata } from "next";
+import { getSiteUrl } from "@/lib/site-url";
 
 export const metadata: Metadata = {
   title: "Katalog Tools",
   description:
     "Jelajahi seluruh kumpulan utilitas web YoTools — media, gambar, dokumen PDF, teks, dan developer tools.",
+  alternates: {
+    canonical: "/tools",
+  },
+  openGraph: {
+    url: "/tools",
+    title: "Katalog Tools | YoTools",
+    description:
+      "Jelajahi seluruh kumpulan utilitas web YoTools — media, gambar, dokumen PDF, teks, dan developer tools.",
+  },
+  twitter: {
+    title: "Katalog Tools | YoTools",
+    description:
+      "Jelajahi seluruh kumpulan utilitas web YoTools — media, gambar, dokumen PDF, teks, dan developer tools.",
+  },
 };
 
 export default function ToolsPage() {
+  const siteUrl = getSiteUrl();
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: "Katalog Tools YoTools",
+    url: `${siteUrl}/tools`,
+    inLanguage: "id-ID",
+    description:
+      "Direktori lengkap utilitas web YoTools untuk media, gambar, dokumen PDF, teks, dan kebutuhan developer tanpa login.",
+  };
+
   return (
     <div className="flex min-h-screen flex-col studio-grid-bg">
+      <JsonLd data={structuredData} />
       <SiteNavbar activePath="/tools" />
 
-      <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-8 px-4 py-16 sm:px-6 sm:py-20">
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-8 px-4 py-16 outline-none sm:px-6 sm:py-20"
+      >
         <section className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-end">
           <div className="flex flex-col gap-3 lg:col-span-8">
             <Badge variant="secondary" className="w-fit text-brand-espresso">

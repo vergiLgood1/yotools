@@ -8,7 +8,8 @@ export function HeroSection() {
       <section className="relative flex min-h-[540px] w-full max-w-full overflow-hidden rounded-[28px] sm:rounded-[40px] lg:h-[calc(100svh-5.5rem)]">
         <Image
           src="/images/hero-fantasy.jpg"
-          alt="YoTools fantasy botanical hero artwork"
+          alt=""
+          aria-hidden="true"
           fill
           priority
           className="object-cover object-center"
