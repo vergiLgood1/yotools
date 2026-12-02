@@ -19,8 +19,11 @@ export function SiteNavbar({ activePath = "/" }: SiteNavbarProps) {
         </Link>
 
         <nav className="hidden items-center gap-7 text-sm font-medium text-muted-foreground md:flex">
+          <Link href="/#tentang" className="transition-colors hover:text-foreground">
+            Tentang
+          </Link>
           <Link href="/#tools" className="transition-colors hover:text-foreground">
-            Tools
+            Katalog
           </Link>
           <Link href="/#kategori" className="transition-colors hover:text-foreground">
             Kategori
@@ -40,19 +43,19 @@ export function SiteNavbar({ activePath = "/" }: SiteNavbarProps) {
               variant="outline"
               size="sm"
               className="rounded-xl px-4"
-              render={<Link href="/" />}
+              render={<Link href="/#tools" />}
               nativeButton={false}
             >
-              Beranda
+              Katalog Tools
             </Button>
           ) : (
             <Button
               size="sm"
               className="rounded-xl px-4"
-              render={<Link href="/downloader" />}
+              render={<Link href="/#tools" />}
               nativeButton={false}
             >
-              Buka Downloader
+              Jelajahi Tools
             </Button>
           )}
         </div>

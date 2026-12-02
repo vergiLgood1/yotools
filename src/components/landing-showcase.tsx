@@ -6,12 +6,13 @@ import {
   ArrowRightIcon,
   CheckCircle2Icon,
   ChevronDownIcon,
+  Code2Icon,
   DownloadIcon,
   FileTextIcon,
   ImageIcon,
-  Link2Icon,
-  MusicIcon,
+  LayersIcon,
   SparklesIcon,
+  UploadIcon,
   VideoIcon,
   ZapIcon,
 } from "lucide-react";
@@ -24,61 +25,88 @@ interface CategoryTab {
   label: string;
   title: string;
   description: string;
-  status: "Aktif" | "Segera Hadir";
-  href?: string;
-  deliverables: string[];
-  highlightMetric: string;
+  status: "Tersedia" | "Segera Hadir";
+  href: string;
+  ctaLabel: string;
+  capabilities: string[];
+  runtimeNote: string;
 }
 
 const CATEGORY_TABS: CategoryTab[] = [
   {
     id: "media",
     label: "Media & Video",
-    title: "Unduh Video Sosial Media Tanpa Ribet",
+    title: "Ekstraksi & Konversi Media Web",
     description:
-      "Ekstrak tautan video publik dari Facebook, Instagram Reels, TikTok (no-watermark), dan X/Twitter langsung ke perangkat Anda dalam resolusi terbaik.",
-    status: "Aktif",
+      "Kategori untuk mengambil dan mengonversi aset media publik — mulai dari video berbagai resolusi, trek audio MP3/M4A, hingga foto carousel.",
+    status: "Tersedia",
     href: "/downloader",
-    deliverables: ["MP4 HD / SD", "No-Watermark TikTok", "Reels & Carousel", "Proxy Anti-Hotlink"],
-    highlightMetric: "5+ Platform Didukung",
-  },
-  {
-    id: "audio",
-    label: "Audio & Musik",
-    title: "Ekstrak Audio Murni & Konversi MP3",
-    description:
-      "Ambil trek audio M4A asli dari video atau konversi langsung menjadi berkas MP3 siap putar di pemutar musik maupun proyek editing Anda.",
-    status: "Aktif",
-    href: "/downloader",
-    deliverables: ["M4A Original", "MP3 192 kbps", "TikTok Sound", "Tanpa Aplikasi Tambahan"],
-    highlightMetric: "Ekstrak 1-Klik",
+    ctaLabel: "Buka Media Downloader",
+    capabilities: [
+      "Video MP4 HD / SD",
+      "Ekstrak Audio MP3 / M4A",
+      "Foto & Carousel",
+      "Streaming Proxy Aman",
+    ],
+    runtimeNote: "1 tool aktif · Edge Streaming",
   },
   {
     id: "image",
-    label: "Gambar & Foto",
-    title: "Unduh Foto Resolusi Asli & Optimasi",
+    label: "Gambar & Desain",
+    title: "Optimasi & Konversi Aset Visual",
     description:
-      "Simpan foto carousel Instagram, slideshow TikTok, atau thumbnail definisi tinggi. Dukungan kompresi dan konversi WebP/PNG akan segera menyusul.",
-    status: "Aktif",
-    href: "/downloader",
-    deliverables: ["JPG Original", "Multi-Slide Carousel", "Cover Thumbnail", "Kompresor Gambar (Segera)"],
-    highlightMetric: "Resolusi Penuh",
+      "Kategori perkakas untuk memperkecil ukuran gambar, mengubah dimensi, dan mengonversi format modern seperti WebP, PNG, serta JPG.",
+    status: "Segera Hadir",
+    href: "/#tools",
+    ctaLabel: "Lihat di Katalog",
+    capabilities: [
+      "Kompresi Lossless / Lossy",
+      "Konversi WebP, PNG, JPG",
+      "Ubah Ukuran Massal",
+      "Tanpa Upload ke Server",
+    ],
+    runtimeNote: "Pemrosesan lokal di browser",
   },
   {
-    id: "utilities",
-    label: "Utilitas Web",
-    title: "Perkakas Produktivitas Harian di Browser",
+    id: "document",
+    label: "Dokumen & PDF",
+    title: "Pengolah Dokumen Ringan & Privat",
     description:
-      "YoTools sedang memperluas modul untuk kebutuhan sehari-hari: generator QR code, pengolah dokumen PDF ringan, serta formatter teks & JSON.",
+      "Kelola berkas PDF dan dokumen kerja sehari-hari dengan cepat — gabungkan halaman, pisahkan dokumen, atau perkecil ukuran file untuk dikirim.",
     status: "Segera Hadir",
-    deliverables: ["QR Code Studio", "Merge & Compress PDF", "JSON & Text Tools", "100% Client-Side"],
-    highlightMetric: "Dalam Pengembangan",
+    href: "/#tools",
+    ctaLabel: "Lihat di Katalog",
+    capabilities: [
+      "Gabung & Pisah PDF",
+      "Kompres Ukuran Dokumen",
+      "Ekstrak Halaman Tertentu",
+      "Privasi Terjaga",
+    ],
+    runtimeNote: "Pemrosesan lokal di browser",
+  },
+  {
+    id: "developer",
+    label: "Teks & Developer",
+    title: "Utilitas Teks, Kode, & Tautan",
+    description:
+      "Kumpulan utilitas cepat untuk kebutuhan teknis maupun produktivitas: validasi JSON, generator QR code, konverter warna, dan pembersih teks.",
+    status: "Segera Hadir",
+    href: "/#tools",
+    ctaLabel: "Lihat di Katalog",
+    capabilities: [
+      "JSON & Code Formatter",
+      "QR Code Generator",
+      "Base64 & URL Encoder",
+      "Konverter Warna & Unit",
+    ],
+    runtimeNote: "Instan · Zero-latency",
   },
 ];
 
 export function CategoryShowcase() {
   const [activeId, setActiveId] = useState<string>(CATEGORY_TABS[0].id);
-  const activeTab = CATEGORY_TABS.find((t) => t.id === activeId) ?? CATEGORY_TABS[0];
+  const activeTab =
+    CATEGORY_TABS.find((t) => t.id === activeId) ?? CATEGORY_TABS[0];
 
   return (
     <section
@@ -88,18 +116,18 @@ export function CategoryShowcase() {
       <div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
         <div className="flex flex-col gap-3">
           <span className="inline-flex w-fit items-center rounded-lg bg-card px-3 py-1 text-xs font-medium text-brand-espresso">
-            Kapabilitas
+            Kategori Utilitas
           </span>
           <h2 className="text-3xl font-medium tracking-[-0.04em] text-foreground sm:text-5xl">
-            Satu ekosistem untuk{" "}
+            Empat pilar{" "}
             <span className="font-serif italic text-brand-espresso">
-              beragam kebutuhan.
+              kebutuhan digital.
             </span>
           </h2>
         </div>
         <p className="max-w-md text-sm leading-relaxed text-muted-foreground">
-          Setiap tool di YoTools dirancang ringan, bebas iklan mengganggu, dan
-          langsung berjalan di browser tanpa instalasi.
+          Setiap kategori menghimpun utilitas spesifik yang dirancang fokus pada
+          satu tugas agar tetap cepat dan mudah dipahami.
         </p>
       </div>
 
@@ -138,10 +166,10 @@ export function CategoryShowcase() {
 
           <div className="grid grid-cols-4 gap-2.5 border-t border-border/70 pt-5">
             {[
-              { icon: VideoIcon, label: "Video" },
-              { icon: MusicIcon, label: "Audio" },
-              { icon: ImageIcon, label: "Foto" },
-              { icon: FileTextIcon, label: "Docs" },
+              { icon: VideoIcon, label: "Media" },
+              { icon: ImageIcon, label: "Gambar" },
+              { icon: FileTextIcon, label: "Dokumen" },
+              { icon: Code2Icon, label: "Teks" },
             ].map((item) => (
               <div
                 key={item.label}
@@ -158,13 +186,13 @@ export function CategoryShowcase() {
           <div className="flex flex-col gap-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <Badge
-                variant={activeTab.status === "Aktif" ? "default" : "secondary"}
+                variant={activeTab.status === "Tersedia" ? "default" : "secondary"}
                 className="rounded-lg px-2.5 py-1 text-xs"
               >
                 {activeTab.status}
               </Badge>
               <span className="font-mono text-xs text-muted-foreground">
-                {activeTab.highlightMetric}
+                {activeTab.runtimeNote}
               </span>
             </div>
 
@@ -176,7 +204,7 @@ export function CategoryShowcase() {
             </p>
 
             <div className="flex flex-wrap gap-2 pt-2">
-              {activeTab.deliverables.map((item) => (
+              {activeTab.capabilities.map((item) => (
                 <span
                   key={item}
                   className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-3 py-1.5 text-xs font-medium text-foreground"
@@ -190,22 +218,17 @@ export function CategoryShowcase() {
 
           <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border/70 pt-5">
             <span className="text-xs text-muted-foreground">
-              Berjalan di arsitektur serverless &amp; aman dari SSRF.
+              Terintegrasi dalam satu antarmuka YoTools yang konsisten.
             </span>
-            {activeTab.href ? (
-              <Button
-                className="rounded-xl px-5"
-                render={<Link href={activeTab.href} />}
-                nativeButton={false}
-              >
-                Coba Sekarang
-                <ArrowRightIcon data-icon="inline-end" />
-              </Button>
-            ) : (
-              <Button variant="outline" className="rounded-xl px-5" disabled>
-                Segera Hadir
-              </Button>
-            )}
+            <Button
+              variant={activeTab.status === "Tersedia" ? "default" : "outline"}
+              className="rounded-xl px-5"
+              render={<Link href={activeTab.href} />}
+              nativeButton={false}
+            >
+              {activeTab.ctaLabel}
+              <ArrowRightIcon data-icon="inline-end" />
+            </Button>
           </div>
         </div>
       </div>
@@ -216,30 +239,30 @@ export function CategoryShowcase() {
 const PROCESS_STEPS = [
   {
     step: "1",
-    title: "Pilih Tool.",
+    title: "Pilih Utilitas.",
     description:
-      "Buka tool yang Anda butuhkan dari beranda YoTools — mulai dari Media Downloader hingga utilitas berikutnya.",
-    icon: SparklesIcon,
+      "Buka direktori YoTools dan pilih perkakas yang sesuai dengan tugas Anda — media, gambar, dokumen, atau teks.",
+    icon: LayersIcon,
   },
   {
     step: "2",
-    title: "Tempel Tautan.",
+    title: "Masukkan Input.",
     description:
-      "Salin URL video, reel, foto, atau unggah berkas yang ingin diproses tanpa perlu registrasi akun.",
-    icon: Link2Icon,
+      "Unggah berkas dari perangkat, tempel teks/kode, atau masukkan tautan yang ingin diproses.",
+    icon: UploadIcon,
   },
   {
     step: "3",
-    title: "Ekstraksi Otomatis.",
+    title: "Proses Instan.",
     description:
-      "Sistem kami memvalidasi URL secara aman dan menyiapkan pilihan format terbaik (MP4, MP3, M4A, JPG).",
+      "Utilitas memproses data secara langsung di browser atau edge server dengan validasi keamanan ketat.",
     icon: ZapIcon,
   },
   {
     step: "4",
-    title: "Unduh ke Perangkat.",
+    title: "Ambil Hasilnya.",
     description:
-      "Klik unduh dan pantau progresnya secara real-time hingga file tersimpan rapi di perangkat Anda.",
+      "Unduh berkas hasil atau salin keluaran yang sudah rapi tanpa watermark dan tanpa perlu akun.",
     icon: DownloadIcon,
   },
 ];
@@ -255,8 +278,10 @@ export function HowItWorksSection() {
           Cara Kerja
         </span>
         <h2 className="max-w-2xl text-3xl font-medium tracking-[-0.04em] text-foreground sm:text-5xl">
-          Dari tautan mentah ke file siap pakai dalam{" "}
-          <span className="font-serif italic text-brand-espresso">hitungan detik.</span>
+          Alur seragam untuk semua{" "}
+          <span className="font-serif italic text-brand-espresso">
+            kebutuhan Anda.
+          </span>
         </h2>
       </div>
 
@@ -305,8 +330,9 @@ export function HowItWorksSection() {
               <span className="rounded-lg bg-card px-3 py-1 font-mono text-xs text-brand-espresso">
                 Langkah 0{current.step} / 04
               </span>
-              <span className="text-xs font-medium text-muted-foreground">
-                Alur Kerja YoTools
+              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
+                <SparklesIcon className="size-3.5" />
+                Pola Kerja YoTools
               </span>
             </div>
 
@@ -352,20 +378,20 @@ export function HowItWorksSection() {
 
 const FAQ_ITEMS = [
   {
-    q: "Apakah YoTools gratis digunakan tanpa login?",
-    a: "Ya. Semua tool yang tersedia di YoTools dapat langsung digunakan secara gratis di browser tanpa perlu membuat akun atau login.",
+    q: "Apa itu YoTools?",
+    a: "YoTools adalah kumpulan utilitas web serbaguna (all-in-one web utilities) yang dirancang ringan, bebas iklan mengganggu, dan langsung berjalan di browser tanpa perlu instalasi aplikasi.",
   },
   {
-    q: "Platform apa saja yang didukung Media Downloader saat ini?",
-    a: "Saat ini mendukung tautan publik Facebook (termasuk /share/v/ dan /reel/), Instagram (Post, Reel, Carousel), TikTok (video no-watermark & slideshow), X/Twitter, serta tautan berkas media langsung.",
+    q: "Apakah perlu membuat akun untuk menggunakan tools di YoTools?",
+    a: "Tidak. Seluruh utilitas yang tersedia dapat langsung dipakai secara gratis tanpa registrasi, login, maupun batasan kuota harian.",
   },
   {
-    q: "Apakah YoTools menyimpan video atau file yang saya unduh?",
-    a: "Tidak. Media diproses secara streaming langsung dari CDN sumber ke perangkat Anda dan riwayat unduhan hanya disimpan secara lokal di browser Anda (localStorage).",
+    q: "Bagaimana privasi berkas dan data saya dijaga?",
+    a: "Sebagian besar tool dirancang berjalan langsung di browser Anda, sementara utilitas berbasis server memproses permintaan secara streaming tanpa menyimpan file pengguna secara permanen.",
   },
   {
-    q: "Tool apa lagi yang akan hadir di YoTools?",
-    a: "YoTools dirancang sebagai hub utilitas web yang terus berkembang — berikutnya kami menyiapkan Image Optimizer, PDF & Document Utility, serta QR & Link Studio.",
+    q: "Tool apa yang sudah aktif dan apa yang sedang disiapkan?",
+    a: "Saat ini Social Media Downloader sudah aktif untuk mengekstrak video, audio, dan foto publik. Berikutnya kami sedang menyiapkan Image Optimizer, PDF Toolkit, QR & Link Studio, serta Text & JSON Formatter.",
   },
 ];
 
@@ -420,19 +446,19 @@ export function FaqSection() {
       <div className="flex flex-col items-start justify-between gap-4 rounded-2xl bg-secondary p-6 sm:flex-row sm:items-center">
         <div>
           <p className="text-base font-medium text-foreground">
-            Siap mencoba tool pertama kami?
+            Ingin langsung mencoba salah satu utilitas?
           </p>
           <p className="text-sm text-muted-foreground">
-            Langsung tempel tautan media publik Anda di Media Downloader.
+            Lihat daftar lengkap perkakas yang tersedia di direktori YoTools.
           </p>
         </div>
         <Button
           variant="outline"
           className="rounded-xl border-border bg-card px-5 hover:bg-card/80"
-          render={<Link href="/downloader" />}
+          render={<Link href="/#tools" />}
           nativeButton={false}
         >
-          Buka Downloader
+          Lihat Katalog
           <ArrowRightIcon data-icon="inline-end" />
         </Button>
       </div>
