@@ -32,8 +32,8 @@ export default function LandingPage() {
 
       <main className="flex w-full flex-1 flex-col gap-20 sm:gap-28">
         {/* 1. HERO — Tools-first, pas 1 layar bersama SiteNavbar */}
-        <div className="w-full max-w-full px-3 pb-3 sm:px-5 sm:pb-5">
-          <section className="relative flex min-h-[540px] w-full max-w-full overflow-hidden rounded-[28px] sm:rounded-[36px] lg:h-[calc(100svh-5.25rem)]">
+        <div className="w-full max-w-full px-4 pb-4 sm:px-8 sm:pb-6">
+          <section className="relative flex min-h-[540px] w-full max-w-full overflow-hidden rounded-[28px] sm:rounded-[40px] lg:h-[calc(100svh-5.5rem)]">
             <Image
               src="/images/hero-fantasy.jpg"
               alt="YoTools fantasy botanical hero artwork"
@@ -283,7 +283,7 @@ export default function LandingPage() {
         </div>
 
         {/* 4. Eksplorasi Kategori Utilitas — card full-width, konten max-w-6xl */}
-        <div className="w-full max-w-full px-3 sm:px-5">
+        <div className="w-full max-w-full px-4 sm:px-8">
           <CategoryShowcase />
         </div>
 

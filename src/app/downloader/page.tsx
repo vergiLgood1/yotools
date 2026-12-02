@@ -14,7 +14,7 @@ export default function DownloaderPage() {
     <div className="flex min-h-screen flex-col studio-grid-bg">
       <SiteNavbar activePath="/downloader" />
 
-      <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-8 px-4 py-8 sm:px-6 sm:py-12">
+      <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-8 px-4 py-16 sm:px-6 sm:py-20">
         <section className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-end">
           <div className="flex flex-col gap-3 lg:col-span-8">
             <div className="inline-flex w-fit items-center gap-2 rounded-lg bg-secondary px-3 py-1 text-xs font-medium text-secondary-foreground">

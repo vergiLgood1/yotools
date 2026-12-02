@@ -6,8 +6,8 @@ import Link from "next/link";
 
 export function SiteFooter() {
   return (
-    <div className="w-full max-w-full px-3 pb-3 sm:px-5 sm:pb-5">
-      <footer className="relative flex min-h-[540px] w-full max-w-full overflow-hidden rounded-[28px] border border-border/60 bg-[#fff4d6] dark:bg-[#1c1916] sm:rounded-[36px] lg:min-h-[calc(100svh-5.25rem)]">
+    <div className="w-full max-w-full px-4 pb-4 sm:px-8 sm:pb-6">
+      <footer className="relative flex min-h-[540px] w-full max-w-full overflow-hidden rounded-[28px] border border-border/60 bg-[#fff4d6] dark:bg-[#1c1916] sm:rounded-[40px] lg:min-h-[calc(100svh-5.5rem)]">
         <Image
           src="/images/footer-fantasy.jpg"
           alt="Fantasy mountain landscape backdrop"
