@@ -28,12 +28,12 @@ import {
   FileTextIcon,
   ImageIcon,
   LayersIcon,
-  type LucideIcon,
   SparklesIcon,
   StarIcon,
   UploadIcon,
   VideoIcon,
-  ZapIcon
+  ZapIcon,
+  type LucideIcon,
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -148,6 +148,8 @@ const CATEGORY_TABS: CategoryTab[] = [
 ];
 
 export function CategoryShowcase() {
+  const [activeTab, setActiveTab] = useState<string>(CATEGORY_TABS[0].id);
+
   return (
     <section
       id="kategori"
@@ -156,7 +158,10 @@ export function CategoryShowcase() {
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-8">
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div className="flex flex-col gap-3">
-            <Badge variant="outline" className="w-fit bg-card text-brand-espresso">
+            <Badge
+              variant="outline"
+              className="w-fit bg-card text-brand-espresso"
+            >
               Kategori Utilitas
             </Badge>
             <h2 className="text-3xl font-medium tracking-[-0.04em] text-foreground sm:text-5xl">
@@ -175,7 +180,8 @@ export function CategoryShowcase() {
         <Card className="rounded-2xl border-0 shadow-xs">
           <CardContent className="p-5 sm:p-8">
             <Tabs
-              defaultValue={CATEGORY_TABS[0].id}
+              value={activeTab}
+              onValueChange={setActiveTab}
               orientation="vertical"
               className="grid grid-cols-1 gap-6 lg:grid-cols-12"
             >
@@ -186,15 +192,16 @@ export function CategoryShowcase() {
                     <TabsTrigger
                       key={tab.id}
                       value={tab.id}
-                      className="group flex w-full items-center justify-between rounded-xl border border-border/60 bg-muted/50 px-4 py-3 text-left text-sm font-medium data-active:border-primary data-active:bg-primary data-active:text-primary-foreground data-active:hover:text-primary-foreground"
+                      className="group flex w-full items-center justify-between rounded-xl border border-border/70 bg-muted/60 px-4 py-3 text-left text-sm font-medium text-foreground/85 transition-all duration-200 hover:bg-muted hover:text-foreground dark:border-border/80 dark:bg-muted/35 dark:hover:bg-muted/60 data-active:border-primary data-active:bg-primary data-active:text-primary-foreground data-active:hover:bg-primary data-active:hover:text-primary-foreground"
                     >
-                      <span>{tab.label}</span>
+                      <span className="truncate">{tab.label}</span>
                       <Badge
                         variant={tab.status === "Tersedia" ? "secondary" : "outline"}
                         className={cn(
-                          "pointer-events-none transition-colors",
-                          tab.status === "Segera Hadir" &&
-                          "group-data-active:border-primary-foreground/30 group-data-active:text-primary-foreground group-data-active:dark:text-foreground"
+                          "pointer-events-none shrink-0 transition-colors duration-200",
+                          tab.status === "Tersedia"
+                            ? "border-transparent bg-background/80 text-foreground dark:bg-background/20 dark:text-foreground group-data-active:bg-primary-foreground/15 group-data-active:text-primary-foreground"
+                            : "border-border bg-transparent text-muted-foreground group-data-active:border-primary-foreground/35 group-data-active:bg-primary-foreground/10 group-data-active:text-primary-foreground"
                         )}
                       >
                         {tab.status}
@@ -209,13 +216,20 @@ export function CategoryShowcase() {
                     {CATEGORY_TABS.map((item) => (
                       <Card
                         key={item.id}
-                        className="rounded-xl bg-background shadow-none"
+                        className={cn(
+                          "rounded-xl bg-background shadow-none transition-all duration-200",
+                          activeTab === item.id && "border-primary/35 bg-muted/40"
+                        )}
                       >
-                        <CardContent className="flex flex-col items-center gap-1 text-center">
-                          <item.icon className="size-4 text-foreground" />
-                          {/* <span className="text-[10px] font-medium text-muted-foreground">
-                            {item.shortLabel}
-                          </span> */}
+                        <CardContent className="flex flex-col items-center gap-1 p-3 text-center">
+                          <item.icon
+                            className={cn(
+                              "size-4 transition-colors duration-200",
+                              activeTab === item.id
+                                ? "text-foreground"
+                                : "text-muted-foreground"
+                            )}
+                          />
                         </CardContent>
                       </Card>
                     ))}
@@ -268,7 +282,7 @@ export function CategoryShowcase() {
                             src={tab.image}
                             alt={tab.title}
                             fill
-                            className="object-cover object-center"
+                            className="object-cover object-center transition-transform duration-500 ease-out"
                             sizes="(max-width: 1024px) 100vw, 720px"
                           />
                         </div>
@@ -360,7 +374,7 @@ export function HowItWorksSection() {
                 variant="outline"
                 onClick={() => setActiveStep(idx)}
                 className={cn(
-                  "flex h-auto w-full flex-col items-start gap-1.5 rounded-2xl p-5 text-left whitespace-normal",
+                  "flex h-auto w-full flex-col items-start gap-1.5 rounded-2xl p-5 text-left whitespace-normal transition-all duration-200",
                   isActive
                     ? "border-foreground/25 bg-card shadow-sm"
                     : "border-border/70 bg-card/50 hover:bg-card"
@@ -385,7 +399,10 @@ export function HowItWorksSection() {
         <div className="lg:sticky lg:top-24 lg:col-span-6">
           <Card className="rounded-[28px] border-0 bg-secondary shadow-none">
             <CardHeader className="flex-row items-center justify-between space-y-0">
-              <Badge variant="outline" className="bg-card font-mono text-brand-espresso">
+              <Badge
+                variant="outline"
+                className="bg-card font-mono text-brand-espresso"
+              >
                 Langkah 0{current.step} / 04
               </Badge>
               <span className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
@@ -395,7 +412,10 @@ export function HowItWorksSection() {
             </CardHeader>
 
             <CardContent className="flex flex-col gap-6">
-              <Card className="rounded-2xl shadow-xs">
+              <Card
+                key={current.step}
+                className="rounded-2xl shadow-xs animate-in fade-in-0 slide-in-from-bottom-1.5 duration-250 ease-out"
+              >
                 <CardContent className="flex flex-col items-center gap-4 p-8 text-center">
                   <div className="flex size-14 items-center justify-center rounded-2xl bg-brand-yellow text-[#202020]">
                     <current.icon className="size-7" />
@@ -419,7 +439,7 @@ export function HowItWorksSection() {
                       variant={isActive ? "secondary" : "ghost"}
                       onClick={() => setActiveStep(idx)}
                       className={cn(
-                        "flex h-auto flex-col gap-1.5 rounded-xl py-3",
+                        "flex h-auto flex-col gap-1.5 rounded-xl py-3 transition-all duration-200",
                         isActive
                           ? "-translate-y-1 bg-card text-foreground shadow-sm"
                           : "bg-card/50 text-muted-foreground hover:bg-card/80"
@@ -443,16 +463,20 @@ export function HowItWorksSection() {
 
 const TECH_STACK_ITEMS: Array<{
   name: string;
-  role: string;
+  wordmarkClassName?: string;
   icon: SimpleIcon;
 }> = [
-  { name: "Next.js 16", role: "App Router", icon: siNextdotjs },
-  { name: "React 19", role: "UI Runtime", icon: siReact },
-  { name: "TypeScript", role: "Type Safety", icon: siTypescript },
-  { name: "Bun", role: "Runtime & Test", icon: siBun },
-  { name: "Tailwind CSS v4", role: "Styling", icon: siTailwindcss },
-  { name: "shadcn/ui", role: "Components", icon: siShadcnui },
-  { name: "Vercel", role: "Serverless", icon: siVercel },
+    { name: "Next.js", icon: siNextdotjs },
+    { name: "React", icon: siReact },
+    { name: "TypeScript", icon: siTypescript },
+    { name: "Bun", icon: siBun },
+    {
+      name: "Tailwind CSS",
+      wordmarkClassName: "italic tracking-tight",
+      icon: siTailwindcss,
+    },
+    { name: "shadcn/ui", icon: siShadcnui },
+    { name: "Vercel", icon: siVercel },
 ];
 
 export function TechStackMarquee() {
@@ -461,26 +485,29 @@ export function TechStackMarquee() {
       <span className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
         Dibangun dengan tech stack modern
       </span>
-      <Marquee autoFill speed={40} spacing="12px">
+
+      <Marquee autoFill speed={38} spacing="16px" className="py-1">
         <MarqueeContent>
           {TECH_STACK_ITEMS.map((tech) => (
             <MarqueeItem key={tech.name} className="w-auto">
-              <Card className="rounded-2xl shadow-none">
-                <CardContent className="flex items-center gap-2.5 px-4 py-3">
-                  <svg
-                    role="img"
-                    viewBox="0 0 24 24"
-                    className="size-4 shrink-0 fill-current text-foreground"
-                    aria-hidden="true"
-                  >
-                    <path d={tech.icon.path} />
-                  </svg>
-                  <span className="text-sm font-medium text-foreground">
-                    {tech.name}
-                  </span>
-                  <Badge variant="secondary">{tech.role}</Badge>
-                </CardContent>
-              </Card>
+              <div className="flex h-24 w-56 items-center justify-center gap-3 rounded-2xl border border-border/70 bg-card/85 px-6 text-muted-foreground transition-colors duration-200 hover:border-border hover:text-foreground dark:bg-card/60 sm:h-28 sm:w-64">
+                <svg
+                  role="img"
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  className="size-6 shrink-0 fill-current"
+                >
+                  <path d={tech.icon.path} />
+                </svg>
+                <span
+                  className={cn(
+                    "truncate text-lg font-semibold tracking-[-0.02em]",
+                    tech.wordmarkClassName
+                  )}
+                >
+                  {tech.name}
+                </span>
+              </div>
             </MarqueeItem>
           ))}
         </MarqueeContent>
@@ -529,7 +556,7 @@ const TESTIMONIALS = [
 
 export function TestimonialsMarqueeSection() {
   return (
-    <section id="testimoni" className="flex flex-col gap-10 ">
+    <section id="testimoni" className="flex flex-col gap-10">
       <div className="flex flex-col items-center gap-3 text-center">
         <Badge variant="secondary" className="text-brand-espresso">
           Testimoni
@@ -547,38 +574,38 @@ export function TestimonialsMarqueeSection() {
           {TESTIMONIALS.map((item) => (
             <MarqueeItem
               key={item.name}
-        className="flex h-auto w-80 shrink-0 whitespace-normal sm:w-96"
-      >
-        <div className="flex w-full flex-col justify-between gap-3 rounded-3xl bg-secondary p-3 pb-6">
-          <div className="flex items-center gap-1 px-2 pt-1 text-brand-espresso">
-            {Array.from({ length: 5 }).map((_, idx) => (
-              <StarIcon key={idx} className="size-3.5 fill-current" />
-            ))}
-          </div>
+              className="flex h-auto w-80 shrink-0 whitespace-normal sm:w-96"
+            >
+              <div className="flex w-full flex-col justify-between gap-3 rounded-3xl bg-secondary p-3 transition-colors duration-200 hover:bg-secondary/90">
+                <div className="flex items-center gap-1 px-2 pt-1 text-brand-espresso">
+                  {Array.from({ length: 5 }).map((_, idx) => (
+                    <StarIcon key={idx} className="size-3.5 fill-current" />
+                  ))}
+                </div>
 
-          <Card className="flex flex-1 flex-col justify-between rounded-2xl border-0 shadow-xs">
-            <CardContent className="p-5">
-              <p className="text-sm leading-relaxed text-foreground">
-                &ldquo;{item.quote}&rdquo;
-              </p>
-            </CardContent>
-            <CardFooter className="gap-3 border-t border-border/60 px-5 py-3.5">
-              <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-secondary text-xs font-semibold text-brand-espresso">
-                {item.initials}
+                <Card className="flex flex-1 flex-col justify-between rounded-2xl border-0 shadow-xs">
+                  <CardContent className="p-5">
+                    <p className="text-sm leading-relaxed text-foreground">
+                      &ldquo;{item.quote}&rdquo;
+                    </p>
+                  </CardContent>
+                  <CardFooter className="gap-3 border-t border-border/60 px-5 py-3.5">
+                    <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-secondary text-xs font-semibold text-brand-espresso">
+                      {item.initials}
+                    </div>
+                    <div className="flex flex-col">
+                      <span className="text-sm font-medium text-foreground">
+                        {item.name}
+                      </span>
+                      <span className="text-xs text-muted-foreground">
+                        {item.role}
+                      </span>
+                    </div>
+                  </CardFooter>
+                </Card>
               </div>
-              <div className="flex flex-col">
-                <span className="text-sm font-medium text-foreground">
-                  {item.name}
-                </span>
-                <span className="text-xs text-muted-foreground">
-                  {item.role}
-                </span>
-              </div>
-            </CardFooter>
-          </Card>
-        </div>
-      </MarqueeItem>
-    ))}
+            </MarqueeItem>
+          ))}
         </MarqueeContent>
       </Marquee>
     </section>
@@ -628,7 +655,7 @@ export function FaqSection() {
           <AccordionItem
             key={item.id}
             value={item.id}
-            className="rounded-2xl border border-border bg-card px-5 not-last:border-b"
+            className="rounded-2xl border border-border/80 bg-card px-5 transition-colors duration-200 not-last:border-b hover:border-border"
           >
             <AccordionTrigger className="py-4 text-base font-medium tracking-[-0.01em] hover:no-underline">
               {item.q}

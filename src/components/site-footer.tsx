@@ -1,7 +1,7 @@
-import Image from "next/image";
-import Link from "next/link";
 import { BrandLogo } from "@/components/brand-logo";
 import { Button } from "@/components/ui/button";
+import Image from "next/image";
+import Link from "next/link";
 
 export function SiteFooter() {
   return (
@@ -119,7 +119,12 @@ export function SiteFooter() {
 
           <div className="mt-12 flex flex-col items-start justify-between gap-2 text-xs text-white/90 drop-shadow-xs sm:mt-16 sm:flex-row sm:items-center">
             <span>© 2026 YoTools. All rights reserved.</span>
-            <span className="font-mono">Next.js · Bun · shadcn/ui</span>
+            <span className="font-mono">
+              Created by{" "}
+              <span className="font-bold text-white underline underline-offset-4">
+                Yodev
+              </span>
+            </span>
           </div>
         </div>
       </footer>
