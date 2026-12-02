@@ -50,6 +50,24 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
+  --animate-marquee-x: marqueeX var(--marquee-duration) linear var(--marquee-loop-count, infinite) var(--marquee-delay);
+  --animate-marquee-y: marqueeY var(--marquee-duration) linear var(--marquee-loop-count, infinite) var(--marquee-delay);
+  @keyframes marqueeX {
+  from {
+    transform: translateX(0);
+    }
+  to {
+    transform: translateX(var(--marquee-translate));
+    }
+  }
+  @keyframes marqueeY {
+  from {
+    transform: translateY(0);
+    }
+  to {
+    transform: translateY(var(--marquee-translate));
+    }
+  }
 }
 
 :root {

@@ -1,17 +1,5 @@
 "use client";
 
-import { useState } from "react";
-import Image from "next/image";
-import Link from "next/link";
-import {
-  ArrowRightIcon,
-  CheckCircle2Icon,
-  DownloadIcon,
-  LayersIcon,
-  SparklesIcon,
-  UploadIcon,
-  ZapIcon,
-} from "lucide-react";
 import {
   Accordion,
   AccordionContent,
@@ -31,10 +19,28 @@ import {
 import { Separator } from "@/components/ui/separator";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { cn } from "@/lib/utils";
+import {
+  ArrowRightIcon,
+  CheckCircle2Icon,
+  Code2Icon,
+  DownloadIcon,
+  FileTextIcon,
+  ImageIcon,
+  LayersIcon,
+  type LucideIcon,
+  SparklesIcon,
+  UploadIcon,
+  VideoIcon,
+  ZapIcon,
+} from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
+import { useState } from "react";
 
 interface CategoryTab {
   id: string;
   label: string;
+  shortLabel: string;
   title: string;
   description: string;
   status: "Tersedia" | "Segera Hadir";
@@ -42,12 +48,15 @@ interface CategoryTab {
   ctaLabel: string;
   capabilities: string[];
   runtimeNote: string;
+  image: string;
+  icon: LucideIcon;
 }
 
 const CATEGORY_TABS: CategoryTab[] = [
   {
     id: "media",
     label: "Media & Video",
+    shortLabel: "Media",
     title: "Ekstraksi & Konversi Media Web",
     description:
       "Kategori untuk mengambil dan mengonversi aset media publik — mulai dari video berbagai resolusi, trek audio MP3/M4A, hingga foto carousel.",
@@ -61,10 +70,13 @@ const CATEGORY_TABS: CategoryTab[] = [
       "Streaming Proxy Aman",
     ],
     runtimeNote: "1 tool aktif · Edge Streaming",
+    image: "/images/flower.png",
+    icon: VideoIcon,
   },
   {
     id: "image",
     label: "Gambar & Desain",
+    shortLabel: "Gambar",
     title: "Optimasi & Konversi Aset Visual",
     description:
       "Kategori perkakas untuk memperkecil ukuran gambar, mengubah dimensi, dan mengonversi format modern seperti WebP, PNG, serta JPG.",
@@ -78,10 +90,13 @@ const CATEGORY_TABS: CategoryTab[] = [
       "Tanpa Upload ke Server",
     ],
     runtimeNote: "Pemrosesan lokal di browser",
+    image: "/images/bloomhaze.png",
+    icon: ImageIcon,
   },
   {
     id: "document",
     label: "Dokumen & PDF",
+    shortLabel: "Dokumen",
     title: "Pengolah Dokumen Ringan & Privat",
     description:
       "Kelola berkas PDF dan dokumen kerja sehari-hari dengan cepat — gabungkan halaman, pisahkan dokumen, atau perkecil ukuran file untuk dikirim.",
@@ -95,10 +110,13 @@ const CATEGORY_TABS: CategoryTab[] = [
       "Privasi Terjaga",
     ],
     runtimeNote: "Pemrosesan lokal di browser",
+    image: "/images/bloomhaze2.png",
+    icon: FileTextIcon,
   },
   {
     id: "developer",
     label: "Teks & Developer",
+    shortLabel: "Teks",
     title: "Utilitas Teks, Kode, & Tautan",
     description:
       "Kumpulan utilitas cepat untuk kebutuhan teknis maupun produktivitas: validasi JSON, generator QR code, konverter warna, dan pembersih teks.",
@@ -112,6 +130,8 @@ const CATEGORY_TABS: CategoryTab[] = [
       "Konverter Warna & Unit",
     ],
     runtimeNote: "Instan · Zero-latency",
+    image: "/images/bloomhaze3.png",
+    icon: Code2Icon,
   },
 ];
 
@@ -148,18 +168,22 @@ export function CategoryShowcase() {
               className="grid grid-cols-1 gap-6 lg:grid-cols-12"
             >
               {/* Kolom kiri: CATEGORY_TABS */}
-              <div className="flex flex-col justify-between gap-6 lg:col-span-5">
+              <div className="flex flex-col justify-between gap-6 lg:col-span-3">
                 <TabsList className="flex h-auto w-full flex-col gap-2 bg-transparent p-0">
                   {CATEGORY_TABS.map((tab) => (
                     <TabsTrigger
                       key={tab.id}
                       value={tab.id}
-                      className="flex w-full items-center justify-between rounded-xl border border-border/60 bg-muted/50 px-4 py-3 text-left text-sm font-medium data-active:border-primary data-active:bg-primary data-active:text-primary-foreground"
+                      className="group flex w-full items-center justify-between rounded-xl border border-border/60 bg-muted/50 px-4 py-3 text-left text-sm font-medium data-active:border-primary data-active:bg-primary data-active:text-primary-foreground data-active:hover:text-primary-foreground"
                     >
                       <span>{tab.label}</span>
                       <Badge
                         variant={tab.status === "Tersedia" ? "secondary" : "outline"}
-                        className="pointer-events-none"
+                        className={cn(
+                          "pointer-events-none transition-colors",
+                          tab.status === "Segera Hadir" &&
+                          "group-data-active:border-primary-foreground/30 group-data-active:text-primary-foreground group-data-active:dark:text-foreground"
+                        )}
                       >
                         {tab.status}
                       </Badge>
@@ -169,15 +193,26 @@ export function CategoryShowcase() {
 
                 <div className="flex flex-col gap-3">
                   <Separator />
-                  <p className="text-xs leading-relaxed text-muted-foreground">
-                    Pilih salah satu kategori untuk melihat kapabilitas, status
-                    ketersediaan, dan arsitektur pemrosesan masing-masing modul.
-                  </p>
+                  <div className="grid grid-cols-4 gap-2">
+                    {CATEGORY_TABS.map((item) => (
+                      <Card
+                        key={item.id}
+                        className="rounded-xl bg-background shadow-none"
+                      >
+                        <CardContent className="flex flex-col items-center gap-1 text-center">
+                          <item.icon className="size-4 text-foreground" />
+                          {/* <span className="text-[10px] font-medium text-muted-foreground">
+                            {item.shortLabel}
+                          </span> */}
+                        </CardContent>
+                      </Card>
+                    ))}
+                  </div>
                 </div>
               </div>
 
-              {/* Kolom kanan: Panel konten tab + Foto flower.png */}
-              <div className="lg:col-span-7">
+              {/* Kolom kanan: Panel konten tab + Foto per tab */}
+              <div className="lg:col-span-9">
                 {CATEGORY_TABS.map((tab) => (
                   <TabsContent key={tab.id} value={tab.id} className="h-full">
                     <Card className="flex h-full flex-col justify-between rounded-2xl bg-background shadow-none">
@@ -218,11 +253,11 @@ export function CategoryShowcase() {
 
                         <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-border/70">
                           <Image
-                            src="/images/flower.png"
+                            src={tab.image}
                             alt={tab.title}
                             fill
                             className="object-cover object-center"
-                            sizes="(max-width: 1024px) 100vw, 640px"
+                            sizes="(max-width: 1024px) 100vw, 720px"
                           />
                         </div>
                       </CardContent>
