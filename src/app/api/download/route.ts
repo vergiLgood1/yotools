@@ -6,7 +6,12 @@ import { promisify } from "node:util";
 import { NextRequest, NextResponse } from "next/server";
 import { ExtractorError } from "@/lib/extractors/types";
 import { getCdnRequestHeaders, isFfmpegAvailable } from "@/lib/extractors/utils";
-import { assertSafeExternalUrl, buildContentDisposition, sanitizeFilename } from "@/lib/security";
+import {
+  assertSafeExternalUrl,
+  buildContentDisposition,
+  safeFetch,
+  sanitizeFilename,
+} from "@/lib/security";
 
 const execFileAsync = promisify(execFile);
 const MAX_TRANSCODE_BYTES = 150 * 1024 * 1024; // 150 MB guard for server MP3 transcoding
@@ -24,10 +29,9 @@ export async function GET(request: NextRequest) {
     const safeUrl = assertSafeExternalUrl(rawUrl);
     const baseName = sanitizeFilename(rawFilename);
 
-    const upstream = await fetch(safeUrl.toString(), {
+    const upstream = await safeFetch(safeUrl.toString(), {
       method: "GET",
       headers: getCdnRequestHeaders(safeUrl, "*/*"),
-      redirect: "follow",
       signal: AbortSignal.timeout(60000),
     });
 
@@ -86,6 +90,7 @@ export async function GET(request: NextRequest) {
       "Content-Type": contentType,
       "Content-Disposition": buildContentDisposition(baseName, rawExt),
       "Cache-Control": "no-store",
+      "X-Content-Type-Options": "nosniff",
     };
 
     if (contentLength) {

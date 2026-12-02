@@ -42,10 +42,17 @@ function isPrivateIpv6(hostname: string): boolean {
   return false;
 }
 
+const MAX_URL_LENGTH = 2048;
+
 export function assertSafeExternalUrl(rawUrl: string): URL {
+  const trimmed = rawUrl.trim();
+  if (trimmed.length > MAX_URL_LENGTH) {
+    throw new ExtractorError("URL terlalu panjang (maksimal 2048 karakter).", 400);
+  }
+
   let parsed: URL;
   try {
-    parsed = new URL(rawUrl.trim());
+    parsed = new URL(trimmed);
   } catch {
     throw new ExtractorError("Format URL tidak valid. Pastikan dimulai dengan http:// atau https://", 400);
   }
@@ -87,4 +94,36 @@ export function buildContentDisposition(name: string, ext: string, fallback = "y
       .trim() || fallback;
   const encodedName = encodeURIComponent(utf8Filename);
   return `attachment; filename="${asciiBase}.${safeExt}"; filename*=UTF-8''${encodedName}`;
+}
+
+export async function safeFetch(
+  rawUrl: string,
+  init: RequestInit = {},
+  maxRedirects = 5
+): Promise<Response> {
+  let currentUrl = assertSafeExternalUrl(rawUrl);
+
+  for (let hop = 0; hop <= maxRedirects; hop++) {
+    const res = await fetch(currentUrl.toString(), {
+      ...init,
+      redirect: "manual",
+    });
+
+    if (res.status >= 300 && res.status < 400) {
+      const location = res.headers.get("location");
+      if (!location) {
+        throw new ExtractorError("Redirect tidak valid dari server sumber.", 502);
+      }
+      if (hop === maxRedirects) {
+        throw new ExtractorError("Terlalu banyak pengalihan (redirect) URL.", 502);
+      }
+      const nextUrl = new URL(location, currentUrl);
+      currentUrl = assertSafeExternalUrl(nextUrl.toString());
+      continue;
+    }
+
+    return res;
+  }
+
+  throw new ExtractorError("Terlalu banyak pengalihan (redirect) URL.", 502);
 }

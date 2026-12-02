@@ -36,6 +36,8 @@ describe("security helpers", () => {
     const blocked = [
       "http://localhost:3000",
       "http://127.0.0.1:8080/api",
+      "http://2130706433/admin",
+      "http://0x7f000001/admin",
       "http://10.0.0.1/admin",
       "http://172.16.0.5/internal",
       "http://192.168.1.1/",
@@ -46,6 +48,9 @@ describe("security helpers", () => {
     for (const url of blocked) {
       expect(() => assertSafeExternalUrl(url)).toThrow(ExtractorError);
     }
+    expect(() =>
+      assertSafeExternalUrl(`https://example.com/${"a".repeat(2100)}`)
+    ).toThrow(ExtractorError);
   });
 
   it("sanitizes filenames safely", () => {

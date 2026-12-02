@@ -1,7 +1,16 @@
 import { NextRequest, NextResponse } from "next/server";
 import { ExtractorError } from "@/lib/extractors/types";
 import { getCdnRequestHeaders } from "@/lib/extractors/utils";
-import { assertSafeExternalUrl } from "@/lib/security";
+import { assertSafeExternalUrl, safeFetch } from "@/lib/security";
+
+const SAFE_IMAGE_MIME_TYPES = new Set([
+  "image/jpeg",
+  "image/jpg",
+  "image/png",
+  "image/webp",
+  "image/gif",
+  "image/avif",
+]);
 
 export async function GET(request: NextRequest) {
   const rawUrl = request.nextUrl.searchParams.get("url") || "";
@@ -11,13 +20,12 @@ export async function GET(request: NextRequest) {
 
   try {
     const safeUrl = assertSafeExternalUrl(rawUrl);
-    const upstream = await fetch(safeUrl.toString(), {
+    const upstream = await safeFetch(safeUrl.toString(), {
       method: "GET",
       headers: getCdnRequestHeaders(
         safeUrl,
         "image/avif,image/webp,image/apng,image/*,*/*;q=0.8"
       ),
-      redirect: "follow",
       signal: AbortSignal.timeout(12000),
     });
 
@@ -26,15 +34,18 @@ export async function GET(request: NextRequest) {
     }
 
     const contentType = upstream.headers.get("content-type") || "image/jpeg";
-    if (!contentType.startsWith("image/")) {
-      return NextResponse.json({ error: "Respons bukan gambar." }, { status: 415 });
+    const mimeBase = contentType.split(";")[0]?.trim().toLowerCase() || "";
+    if (!SAFE_IMAGE_MIME_TYPES.has(mimeBase)) {
+      return NextResponse.json({ error: "Format gambar tidak didukung." }, { status: 415 });
     }
 
     return new NextResponse(upstream.body, {
       status: 200,
       headers: {
-        "Content-Type": contentType,
+        "Content-Type": mimeBase,
         "Cache-Control": "public, max-age=3600",
+        "X-Content-Type-Options": "nosniff",
+        "Content-Security-Policy": "default-src 'none'; sandbox",
       },
     });
   } catch (error) {
