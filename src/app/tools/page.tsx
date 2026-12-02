@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
+import { SiteFooter } from "@/components/site-footer";
 import { SiteNavbar } from "@/components/site-navbar";
 import { ToolsDirectory } from "@/components/tools-directory";
 import { Badge } from "@/components/ui/badge";
-import { Separator } from "@/components/ui/separator";
 
 export const metadata: Metadata = {
   title: "Katalog Tools",
@@ -37,18 +37,7 @@ export default function ToolsPage() {
         <ToolsDirectory />
       </main>
 
-      <footer className="border-t bg-background/80">
-        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-2 px-4 py-5 text-xs text-muted-foreground sm:flex-row sm:items-center sm:px-6">
-          <span>
-            © 2026 YoTools — Kumpulan utilitas digital cepat &amp; privat.
-          </span>
-          <div className="flex items-center gap-3">
-            <span>Serverless &amp; Browser</span>
-            <Separator orientation="vertical" className="h-3" />
-            <span>Tanpa Login</span>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

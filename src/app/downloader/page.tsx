@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { DownloaderWorkbench } from "@/components/downloader-workbench";
+import { SiteFooter } from "@/components/site-footer";
 import { SiteNavbar } from "@/components/site-navbar";
-import { Separator } from "@/components/ui/separator";
 
 export const metadata: Metadata = {
   title: "Media Downloader — YoTools",
@@ -38,19 +38,7 @@ export default function DownloaderPage() {
         <DownloaderWorkbench />
       </main>
 
-      <footer className="border-t bg-background/80">
-        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-2 px-4 py-5 text-xs text-muted-foreground sm:flex-row sm:items-center sm:px-6">
-          <span>
-            YoTools Media Downloader — Gunakan hanya untuk konten publik dan
-            kebutuhan pribadi yang sah.
-          </span>
-          <div className="flex items-center gap-3">
-            <span>Serverless Ready</span>
-            <Separator orientation="vertical" className="h-3" />
-            <span>SSR-Safe Proxy</span>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }
