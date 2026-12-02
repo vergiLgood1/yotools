@@ -1,23 +1,35 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRightIcon,
   CheckCircle2Icon,
-  ChevronDownIcon,
-  Code2Icon,
   DownloadIcon,
-  FileTextIcon,
-  ImageIcon,
   LayersIcon,
   SparklesIcon,
   UploadIcon,
-  VideoIcon,
   ZapIcon,
 } from "lucide-react";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Separator } from "@/components/ui/separator";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { cn } from "@/lib/utils";
 
 interface CategoryTab {
@@ -104,135 +116,133 @@ const CATEGORY_TABS: CategoryTab[] = [
 ];
 
 export function CategoryShowcase() {
-  const [activeId, setActiveId] = useState<string>(CATEGORY_TABS[0].id);
-  const activeTab =
-    CATEGORY_TABS.find((t) => t.id === activeId) ?? CATEGORY_TABS[0];
-
   return (
     <section
       id="kategori"
       className="w-full max-w-full rounded-[28px] bg-secondary px-4 py-8 sm:rounded-[40px] sm:px-6 sm:py-12 lg:py-14"
     >
-      <div className="mx-auto w-full max-w-6xl">
-        <div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
-        <div className="flex flex-col gap-3">
-          <span className="inline-flex w-fit items-center rounded-lg bg-card px-3 py-1 text-xs font-medium text-brand-espresso">
-            Kategori Utilitas
-          </span>
-          <h2 className="text-3xl font-medium tracking-[-0.04em] text-foreground sm:text-5xl">
-            Empat pilar{" "}
-            <span className="font-serif italic text-brand-espresso">
-              kebutuhan digital.
-            </span>
-          </h2>
-        </div>
-        <p className="max-w-md text-sm leading-relaxed text-muted-foreground">
-          Setiap kategori menghimpun utilitas spesifik yang dirancang fokus pada
-          satu tugas agar tetap cepat dan mudah dipahami.
-        </p>
-      </div>
-
-      <div className="grid grid-cols-1 gap-6 rounded-2xl bg-card p-5 shadow-xs sm:p-8 lg:grid-cols-12">
-        <div className="flex flex-col justify-between gap-6 lg:col-span-5">
-          <div className="flex flex-col gap-2">
-            {CATEGORY_TABS.map((tab) => {
-              const isActive = tab.id === activeTab.id;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => setActiveId(tab.id)}
-                  className={cn(
-                    "flex items-center justify-between rounded-xl px-4 py-3.5 text-left text-sm font-medium transition-all",
-                    isActive
-                      ? "bg-primary text-primary-foreground shadow-xs"
-                      : "bg-muted/60 text-foreground hover:bg-secondary"
-                  )}
-                >
-                  <span>{tab.label}</span>
-                  <span
-                    className={cn(
-                      "rounded-md px-2 py-0.5 text-[11px]",
-                      isActive
-                        ? "bg-primary-foreground/15 text-primary-foreground"
-                        : "bg-card text-muted-foreground"
-                    )}
-                  >
-                    {tab.status}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-
-          <div className="grid grid-cols-4 gap-2.5 border-t border-border/70 pt-5">
-            {[
-              { icon: VideoIcon, label: "Media" },
-              { icon: ImageIcon, label: "Gambar" },
-              { icon: FileTextIcon, label: "Dokumen" },
-              { icon: Code2Icon, label: "Teks" },
-            ].map((item) => (
-              <div
-                key={item.label}
-                className="flex flex-col items-center gap-1.5 rounded-xl border border-border/70 bg-background py-3 text-xs text-muted-foreground"
-              >
-                <item.icon className="size-4 text-foreground" />
-                <span>{item.label}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div className="flex flex-col justify-between gap-6 rounded-2xl border border-border/70 bg-background p-6 lg:col-span-7">
-          <div className="flex flex-col gap-4">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <Badge
-                variant={activeTab.status === "Tersedia" ? "default" : "secondary"}
-                className="rounded-lg px-2.5 py-1 text-xs"
-              >
-                {activeTab.status}
-              </Badge>
-              <span className="font-mono text-xs text-muted-foreground">
-                {activeTab.runtimeNote}
+      <div className="mx-auto flex w-full max-w-6xl flex-col gap-8">
+        <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+          <div className="flex flex-col gap-3">
+            <Badge variant="outline" className="w-fit bg-card text-brand-espresso">
+              Kategori Utilitas
+            </Badge>
+            <h2 className="text-3xl font-medium tracking-[-0.04em] text-foreground sm:text-5xl">
+              Empat pilar{" "}
+              <span className="font-serif italic text-brand-espresso">
+                kebutuhan digital.
               </span>
-            </div>
-
-            <h3 className="text-2xl font-medium tracking-[-0.02em] text-foreground">
-              {activeTab.title}
-            </h3>
-            <p className="text-sm leading-relaxed text-muted-foreground">
-              {activeTab.description}
-            </p>
-
-            <div className="flex flex-wrap gap-2 pt-2">
-              {activeTab.capabilities.map((item) => (
-                <span
-                  key={item}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-3 py-1.5 text-xs font-medium text-foreground"
-                >
-                  <CheckCircle2Icon className="size-3.5 text-brand-espresso" />
-                  {item}
-                </span>
-              ))}
-            </div>
+            </h2>
           </div>
-
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border/70 pt-5">
-            <span className="text-xs text-muted-foreground">
-              Terintegrasi dalam satu antarmuka YoTools yang konsisten.
-            </span>
-            <Button
-              variant={activeTab.status === "Tersedia" ? "default" : "outline"}
-              className="rounded-xl px-5"
-              render={<Link href={activeTab.href} />}
-              nativeButton={false}
-            >
-              {activeTab.ctaLabel}
-              <ArrowRightIcon data-icon="inline-end" />
-            </Button>
-          </div>
+          <p className="max-w-md text-sm leading-relaxed text-muted-foreground">
+            Setiap kategori menghimpun utilitas spesifik yang dirancang fokus
+            pada satu tugas agar tetap cepat dan mudah dipahami.
+          </p>
         </div>
-      </div>
+
+        <Card className="rounded-2xl border-0 shadow-xs">
+          <CardContent className="p-5 sm:p-8">
+            <Tabs
+              defaultValue={CATEGORY_TABS[0].id}
+              orientation="vertical"
+              className="grid grid-cols-1 gap-6 lg:grid-cols-12"
+            >
+              {/* Kolom kiri: CATEGORY_TABS + Image di bagian bawahnya */}
+              <div className="flex flex-col justify-between gap-6 lg:col-span-5">
+                <TabsList className="flex h-auto w-full flex-col gap-2 bg-transparent p-0">
+                  {CATEGORY_TABS.map((tab) => (
+                    <TabsTrigger
+                      key={tab.id}
+                      value={tab.id}
+                      className="flex w-full items-center justify-between rounded-xl border border-border/60 bg-muted/50 px-4 py-3 text-left text-sm font-medium data-active:border-primary data-active:bg-primary data-active:text-primary-foreground"
+                    >
+                      <span>{tab.label}</span>
+                      <Badge
+                        variant={tab.status === "Tersedia" ? "secondary" : "outline"}
+                        className="pointer-events-none"
+                      >
+                        {tab.status}
+                      </Badge>
+                    </TabsTrigger>
+                  ))}
+                </TabsList>
+
+                <Separator />
+
+                {/* Gambar editorial di bagian bawah CATEGORY_TABS */}
+                <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl border border-border/70 bg-background">
+                  <Image
+                    src="/images/category-showcase.svg"
+                    alt="Ilustrasi kategori utilitas YoTools"
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 1024px) 100vw, 420px"
+                  />
+                </div>
+              </div>
+
+              {/* Kolom kanan: Panel konten tab */}
+              <div className="lg:col-span-7">
+                {CATEGORY_TABS.map((tab) => (
+                  <TabsContent key={tab.id} value={tab.id} className="h-full">
+                    <Card className="flex h-full flex-col justify-between rounded-2xl bg-background shadow-none">
+                      <CardHeader className="gap-3">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <Badge
+                            variant={
+                              tab.status === "Tersedia" ? "default" : "secondary"
+                            }
+                          >
+                            {tab.status}
+                          </Badge>
+                          <span className="font-mono text-xs text-muted-foreground">
+                            {tab.runtimeNote}
+                          </span>
+                        </div>
+                        <CardTitle className="text-2xl font-medium tracking-[-0.02em]">
+                          {tab.title}
+                        </CardTitle>
+                        <CardDescription className="text-sm leading-relaxed">
+                          {tab.description}
+                        </CardDescription>
+                      </CardHeader>
+
+                      <CardContent>
+                        <div className="flex flex-wrap gap-2">
+                          {tab.capabilities.map((item) => (
+                            <Badge
+                              key={item}
+                              variant="outline"
+                              className="bg-card px-3 py-1.5 font-medium"
+                            >
+                              <CheckCircle2Icon data-icon="inline-start" />
+                              {item}
+                            </Badge>
+                          ))}
+                        </div>
+                      </CardContent>
+
+                      <CardFooter className="flex-wrap justify-between gap-3 border-t border-border/70 pt-5">
+                        <span className="text-xs text-muted-foreground">
+                          Terintegrasi dalam satu antarmuka YoTools yang konsisten.
+                        </span>
+                        <Button
+                          variant={tab.status === "Tersedia" ? "default" : "outline"}
+                          className="rounded-xl px-5"
+                          render={<Link href={tab.href} />}
+                          nativeButton={false}
+                        >
+                          {tab.ctaLabel}
+                          <ArrowRightIcon data-icon="inline-end" />
+                        </Button>
+                      </CardFooter>
+                    </Card>
+                  </TabsContent>
+                ))}
+              </div>
+            </Tabs>
+          </CardContent>
+        </Card>
       </div>
     </section>
   );
@@ -276,9 +286,9 @@ export function HowItWorksSection() {
   return (
     <section id="cara-kerja" className="flex flex-col gap-10">
       <div className="flex flex-col items-center gap-3 text-center">
-        <span className="inline-flex items-center rounded-lg bg-secondary px-3 py-1 text-xs font-medium text-brand-espresso">
+        <Badge variant="secondary" className="text-brand-espresso">
           Cara Kerja
-        </span>
+        </Badge>
         <h2 className="max-w-2xl text-3xl font-medium tracking-[-0.04em] text-foreground sm:text-5xl">
           Alur seragam untuk semua{" "}
           <span className="font-serif italic text-brand-espresso">
@@ -292,86 +302,87 @@ export function HowItWorksSection() {
           {PROCESS_STEPS.map((item, idx) => {
             const isActive = idx === activeStep;
             return (
-              <button
+              <Button
                 key={item.step}
                 type="button"
+                variant="outline"
                 onClick={() => setActiveStep(idx)}
                 className={cn(
-                  "flex flex-col gap-1.5 rounded-2xl border p-5 text-left transition-all",
+                  "flex h-auto w-full flex-col items-start gap-1.5 rounded-2xl p-5 text-left whitespace-normal",
                   isActive
-                    ? "border-foreground/20 bg-card shadow-sm"
+                    ? "border-foreground/25 bg-card shadow-sm"
                     : "border-border/70 bg-card/50 hover:bg-card"
                 )}
               >
                 <div className="flex items-center gap-3">
-                  <span
-                    className={cn(
-                      "flex size-7 items-center justify-center rounded-lg text-xs font-medium",
-                      isActive
-                        ? "bg-primary text-primary-foreground"
-                        : "bg-secondary text-secondary-foreground"
-                    )}
-                  >
+                  <Badge variant={isActive ? "default" : "secondary"}>
                     {item.step}
-                  </span>
+                  </Badge>
                   <span className="text-lg font-medium tracking-[-0.02em] text-foreground">
                     {item.title}
                   </span>
                 </div>
-                <p className="pl-10 text-sm leading-relaxed text-muted-foreground">
+                <p className="pl-9 text-sm leading-relaxed font-normal text-muted-foreground">
                   {item.description}
                 </p>
-              </button>
+              </Button>
             );
           })}
         </div>
 
         <div className="lg:sticky lg:top-24 lg:col-span-6">
-          <div className="flex flex-col justify-between gap-8 rounded-[28px] bg-secondary p-6 sm:p-8">
-            <div className="flex items-center justify-between">
-              <span className="rounded-lg bg-card px-3 py-1 font-mono text-xs text-brand-espresso">
+          <Card className="rounded-[28px] border-0 bg-secondary shadow-none">
+            <CardHeader className="flex-row items-center justify-between space-y-0">
+              <Badge variant="outline" className="bg-card font-mono text-brand-espresso">
                 Langkah 0{current.step} / 04
-              </span>
+              </Badge>
               <span className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
                 <SparklesIcon className="size-3.5" />
                 Pola Kerja YoTools
               </span>
-            </div>
+            </CardHeader>
 
-            <div className="flex flex-col items-center gap-4 rounded-2xl bg-card p-8 text-center shadow-xs">
-              <div className="flex size-14 items-center justify-center rounded-2xl bg-brand-yellow text-[#202020]">
-                <current.icon className="size-7" />
+            <CardContent className="flex flex-col gap-6">
+              <Card className="rounded-2xl shadow-xs">
+                <CardContent className="flex flex-col items-center gap-4 p-8 text-center">
+                  <div className="flex size-14 items-center justify-center rounded-2xl bg-brand-yellow text-[#202020]">
+                    <current.icon className="size-7" />
+                  </div>
+                  <h3 className="text-2xl font-medium tracking-[-0.02em] text-foreground">
+                    {current.title}
+                  </h3>
+                  <p className="max-w-sm text-sm leading-relaxed text-muted-foreground">
+                    {current.description}
+                  </p>
+                </CardContent>
+              </Card>
+
+              <div className="grid grid-cols-4 gap-2.5">
+                {PROCESS_STEPS.map((item, idx) => {
+                  const isActive = idx === activeStep;
+                  return (
+                    <Button
+                      key={item.step}
+                      type="button"
+                      variant={isActive ? "secondary" : "ghost"}
+                      onClick={() => setActiveStep(idx)}
+                      className={cn(
+                        "flex h-auto flex-col gap-1.5 rounded-xl py-3",
+                        isActive
+                          ? "-translate-y-1 bg-card text-foreground shadow-sm"
+                          : "bg-card/50 text-muted-foreground hover:bg-card/80"
+                      )}
+                    >
+                      <item.icon />
+                      <span className="text-[11px] font-medium">
+                        Step {item.step}
+                      </span>
+                    </Button>
+                  );
+                })}
               </div>
-              <h3 className="text-2xl font-medium tracking-[-0.02em] text-foreground">
-                {current.title}
-              </h3>
-              <p className="max-w-sm text-sm leading-relaxed text-muted-foreground">
-                {current.description}
-              </p>
-            </div>
-
-            <div className="grid grid-cols-4 gap-2.5">
-              {PROCESS_STEPS.map((item, idx) => {
-                const isActive = idx === activeStep;
-                return (
-                  <button
-                    key={item.step}
-                    type="button"
-                    onClick={() => setActiveStep(idx)}
-                    className={cn(
-                      "flex flex-col items-center gap-1.5 rounded-xl py-3 transition-all",
-                      isActive
-                        ? "-translate-y-1 bg-card text-foreground shadow-sm"
-                        : "bg-card/50 text-muted-foreground hover:bg-card/80"
-                    )}
-                  >
-                    <item.icon className="size-4" />
-                    <span className="text-[11px] font-medium">Step {item.step}</span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
+            </CardContent>
+          </Card>
         </div>
       </div>
     </section>
@@ -380,90 +391,80 @@ export function HowItWorksSection() {
 
 const FAQ_ITEMS = [
   {
+    id: "faq-1",
     q: "Apa itu YoTools?",
     a: "YoTools adalah kumpulan utilitas web serbaguna (all-in-one web utilities) yang dirancang ringan, bebas iklan mengganggu, dan langsung berjalan di browser tanpa perlu instalasi aplikasi.",
   },
   {
+    id: "faq-2",
     q: "Apakah perlu membuat akun untuk menggunakan tools di YoTools?",
     a: "Tidak. Seluruh utilitas yang tersedia dapat langsung dipakai secara gratis tanpa registrasi, login, maupun batasan kuota harian.",
   },
   {
+    id: "faq-3",
     q: "Bagaimana privasi berkas dan data saya dijaga?",
     a: "Sebagian besar tool dirancang berjalan langsung di browser Anda, sementara utilitas berbasis server memproses permintaan secara streaming tanpa menyimpan file pengguna secara permanen.",
   },
   {
+    id: "faq-4",
     q: "Tool apa yang sudah aktif dan apa yang sedang disiapkan?",
     a: "Saat ini Social Media Downloader sudah aktif untuk mengekstrak video, audio, dan foto publik. Berikutnya kami sedang menyiapkan Image Optimizer, PDF Toolkit, QR & Link Studio, serta Text & JSON Formatter.",
   },
 ];
 
 export function FaqSection() {
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
-
   return (
     <section id="faq" className="mx-auto flex w-full max-w-3xl flex-col gap-8">
       <div className="flex flex-col items-center gap-3 text-center">
-        <span className="inline-flex items-center rounded-lg bg-secondary px-3 py-1 text-xs font-medium text-brand-espresso">
+        <Badge variant="secondary" className="text-brand-espresso">
           FAQ
-        </span>
+        </Badge>
         <h2 className="text-3xl font-medium tracking-[-0.04em] text-foreground sm:text-5xl">
           Pertanyaan yang sering{" "}
-          <span className="font-serif italic text-brand-espresso">ditanyakan.</span>
+          <span className="font-serif italic text-brand-espresso">
+            ditanyakan.
+          </span>
         </h2>
       </div>
 
-      <div className="flex flex-col gap-3">
-        {FAQ_ITEMS.map((item, idx) => {
-          const isOpen = openIndex === idx;
-          return (
-            <div
-              key={item.q}
-              className="rounded-2xl border border-border bg-card transition-shadow hover:shadow-xs"
-            >
-              <button
-                type="button"
-                onClick={() => setOpenIndex(isOpen ? null : idx)}
-                className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left"
-              >
-                <span className="text-base font-medium tracking-[-0.01em] text-foreground">
-                  {item.q}
-                </span>
-                <ChevronDownIcon
-                  className={cn(
-                    "size-4 shrink-0 text-muted-foreground transition-transform duration-200",
-                    isOpen && "rotate-180"
-                  )}
-                />
-              </button>
-              {isOpen && (
-                <div className="border-t border-border/60 px-5 py-4 text-sm leading-relaxed text-muted-foreground">
-                  {item.a}
-                </div>
-              )}
-            </div>
-          );
-        })}
-      </div>
+      <Accordion defaultValue={["faq-1"]} className="flex flex-col gap-3">
+        {FAQ_ITEMS.map((item) => (
+          <AccordionItem
+            key={item.id}
+            value={item.id}
+            className="rounded-2xl border border-border bg-card px-5 not-last:border-b"
+          >
+            <AccordionTrigger className="py-4 text-base font-medium tracking-[-0.01em] hover:no-underline">
+              {item.q}
+            </AccordionTrigger>
+            <AccordionContent className="text-sm leading-relaxed text-muted-foreground">
+              {item.a}
+            </AccordionContent>
+          </AccordionItem>
+        ))}
+      </Accordion>
 
-      <div className="flex flex-col items-start justify-between gap-4 rounded-2xl bg-secondary p-6 sm:flex-row sm:items-center">
-        <div>
-          <p className="text-base font-medium text-foreground">
-            Ingin langsung mencoba salah satu utilitas?
-          </p>
-          <p className="text-sm text-muted-foreground">
-            Lihat daftar lengkap perkakas yang tersedia di direktori YoTools.
-          </p>
-        </div>
-        <Button
-          variant="outline"
-          className="rounded-xl border-border bg-card px-5 hover:bg-card/80"
-          render={<Link href="/#tools" />}
-          nativeButton={false}
-        >
-          Lihat Katalog
-          <ArrowRightIcon data-icon="inline-end" />
-        </Button>
-      </div>
+      <Card className="rounded-2xl border-0 bg-secondary shadow-none">
+        <CardContent className="flex flex-col items-start justify-between gap-4 p-6 sm:flex-row sm:items-center">
+          <div className="flex flex-col gap-1">
+            <p className="text-base font-medium text-foreground">
+              Ingin langsung mencoba salah satu utilitas?
+            </p>
+            <p className="text-sm text-muted-foreground">
+              Lihat daftar lengkap perkakas yang tersedia di direktori YoTools.
+            </p>
+          </div>
+          <Button
+            variant="outline"
+            className="rounded-xl bg-card px-5 hover:bg-card/80"
+            render={<Link href="/#tools" />}
+            nativeButton={false}
+          >
+            Lihat Katalog
+            <ArrowRightIcon data-icon="inline-end" />
+          </Button>
+        </CardContent>
+      </Card>
     </section>
   );
 }
