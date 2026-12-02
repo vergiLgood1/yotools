@@ -16,6 +16,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { Marquee, MarqueeContent, MarqueeItem } from "@/components/ui/marquee";
 import { Separator } from "@/components/ui/separator";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { cn } from "@/lib/utils";
@@ -29,6 +30,7 @@ import {
   LayersIcon,
   type LucideIcon,
   SparklesIcon,
+  StarIcon,
   UploadIcon,
   VideoIcon,
   ZapIcon,
@@ -425,6 +427,144 @@ export function HowItWorksSection() {
           </Card>
         </div>
       </div>
+    </section>
+  );
+}
+
+const TECH_STACK_ITEMS = [
+  { name: "Next.js 16", role: "App Router" },
+  { name: "React 19", role: "UI Runtime" },
+  { name: "TypeScript", role: "Type Safety" },
+  { name: "Bun", role: "Runtime & Test" },
+  { name: "Tailwind CSS v4", role: "Styling" },
+  { name: "shadcn/ui", role: "Components" },
+  { name: "Base UI", role: "Primitives" },
+  { name: "Ark UI", role: "Marquee" },
+  { name: "Vercel", role: "Serverless" },
+  { name: "GitHub Actions", role: "CI/CD" },
+];
+
+export function TechStackMarquee() {
+  return (
+    <div className="flex flex-col items-center gap-4">
+      <span className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
+        Dibangun dengan tech stack modern
+      </span>
+      <Marquee autoFill speed={40} spacing="12px">
+        <MarqueeContent>
+          {TECH_STACK_ITEMS.map((tech) => (
+            <MarqueeItem key={tech.name} className="w-auto">
+              <Card className="rounded-2xl shadow-none">
+                <CardContent className="flex items-center gap-2.5 px-4 py-3">
+                  <span className="text-sm font-medium text-foreground">
+                    {tech.name}
+                  </span>
+                  <Badge variant="secondary">{tech.role}</Badge>
+                </CardContent>
+              </Card>
+            </MarqueeItem>
+          ))}
+        </MarqueeContent>
+      </Marquee>
+    </div>
+  );
+}
+
+const TESTIMONIALS = [
+  {
+    name: "Raka Pratama",
+    role: "Content Creator",
+    initials: "RP",
+    quote:
+      "Antarmukanya bersih banget tanpa pop-up iklan. Tinggal tempel link, pilih format, langsung beres dalam beberapa detik.",
+  },
+  {
+    name: "Nadia Kusuma",
+    role: "UI/UX Designer",
+    initials: "NK",
+    quote:
+      "Suka dengan konsep satu ruang kerja untuk banyak utilitas. Desainnya hangat, rapi, dan nyaman dipakai setiap hari.",
+  },
+  {
+    name: "Dimas Wijaya",
+    role: "Frontend Developer",
+    initials: "DW",
+    quote:
+      "Cepat dan tidak perlu login sama sekali. Sangat membantu saat butuh mengolah aset media atau utilitas web dengan cepat.",
+  },
+  {
+    name: "Sinta Maharani",
+    role: "Social Media Specialist",
+    initials: "SM",
+    quote:
+      "Ekstraksi video dan audio langsung dari browser tanpa watermark bikin alur kerja tim konten kami jauh lebih efisien.",
+  },
+  {
+    name: "Bagas Aditya",
+    role: "Mahasiswa & Freelancer",
+    initials: "BA",
+    quote:
+      "Ringan di HP maupun laptop. Tidak sabar menunggu modul Image Optimizer dan PDF Toolkit rilis di direktori YoTools.",
+  },
+];
+
+export function TestimonialsMarqueeSection() {
+  return (
+    <section id="testimoni" className="flex flex-col gap-10">
+      <div className="flex flex-col items-center gap-3 text-center">
+        <Badge variant="secondary" className="text-brand-espresso">
+          Testimoni
+        </Badge>
+        <h2 className="max-w-2xl text-3xl font-medium tracking-[-0.04em] text-foreground sm:text-5xl">
+          Dipercaya kreator, desainer, hingga{" "}
+          <span className="font-serif italic text-brand-espresso">
+            developer.
+          </span>
+        </h2>
+      </div>
+
+      <Marquee autoFill speed={35} spacing="16px">
+        <MarqueeContent>
+          {TESTIMONIALS.map((item) => (
+            <MarqueeItem
+              key={item.name}
+              className="w-80 shrink-0 whitespace-normal sm:w-96"
+            >
+              <Card className="flex h-full flex-col justify-between gap-3 rounded-3xl border-0 bg-secondary p-3 shadow-none">
+                <div className="flex items-center gap-1 px-2 pt-1 text-brand-espresso">
+                  {Array.from({ length: 5 }).map((_, idx) => (
+                    <StarIcon
+                      key={idx}
+                      className="size-3.5 fill-current"
+                    />
+                  ))}
+                </div>
+
+                <Card className="flex flex-1 flex-col justify-between rounded-2xl shadow-xs">
+                  <CardContent className="p-5">
+                    <p className="text-sm leading-relaxed text-foreground">
+                      &ldquo;{item.quote}&rdquo;
+                    </p>
+                  </CardContent>
+                  <CardFooter className="gap-3 border-t border-border/60 px-5 py-3.5">
+                    <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-secondary text-xs font-semibold text-brand-espresso">
+                      {item.initials}
+                    </div>
+                    <div className="flex flex-col">
+                      <span className="text-sm font-medium text-foreground">
+                        {item.name}
+                      </span>
+                      <span className="text-xs text-muted-foreground">
+                        {item.role}
+                      </span>
+                    </div>
+                  </CardFooter>
+                </Card>
+              </Card>
+            </MarqueeItem>
+          ))}
+        </MarqueeContent>
+      </Marquee>
     </section>
   );
 }

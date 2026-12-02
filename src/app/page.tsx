@@ -3,6 +3,8 @@ import {
   CategoryShowcase,
   FaqSection,
   HowItWorksSection,
+  TechStackMarquee,
+  TestimonialsMarqueeSection,
 } from "@/components/landing-showcase";
 import { SiteNavbar } from "@/components/site-navbar";
 import { Badge } from "@/components/ui/badge";
@@ -26,14 +28,6 @@ const PLATFORM_STATS = [
   { value: "0", label: "Login atau akun diperlukan" },
   { value: "100%", label: "Berjalan langsung di browser" },
   { value: "Gratis", label: "Akses tanpa batasan harian" },
-];
-
-const UTILITY_PILLARS = [
-  "Media & Video",
-  "Gambar & Desain",
-  "Dokumen & PDF",
-  "Teks & Developer",
-  "Tautan & QR",
 ];
 
 const TOOLS_CATALOG = [
@@ -260,21 +254,7 @@ export default function LandingPage() {
               </div>
             </div>
 
-            <div className="flex flex-col items-center gap-4">
-              <span className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
-                Cakupan kategori utilitas di YoTools
-              </span>
-              <div className="grid w-full grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5">
-                {UTILITY_PILLARS.map((pillar) => (
-                  <div
-                    key={pillar}
-                    className="flex items-center justify-center rounded-2xl border border-border bg-card px-4 py-3.5 text-sm font-medium text-foreground"
-                  >
-                    {pillar}
-                  </div>
-                ))}
-              </div>
-            </div>
+            <TechStackMarquee />
           </section>
 
           {/* 3. Katalog Tools Setara (Tools-first, semua tool sejajar) */}
@@ -357,7 +337,10 @@ export default function LandingPage() {
           {/* 5. Alur Kerja Umum */}
           <HowItWorksSection />
 
-          {/* 6. FAQ Platform */}
+          {/* 6. Marquee Testimoni */}
+          <TestimonialsMarqueeSection />
+
+          {/* 7. FAQ Platform */}
           <FaqSection />
         </div>
 
