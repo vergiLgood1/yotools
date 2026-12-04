@@ -94,6 +94,9 @@ export function SiteFooter() {
                 <Link href="/image-optimizer" className="hover:underline">
                   Gambar &amp; Desain
                 </Link>
+                <Link href="/pdf-toolkit" className="hover:underline">
+                  Dokumen &amp; PDF
+                </Link>
                 <Link href="/qr" className="hover:underline">
                   Tautan &amp; QR
                 </Link>

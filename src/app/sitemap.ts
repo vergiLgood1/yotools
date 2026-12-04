@@ -10,6 +10,8 @@ const SITEMAP_ROUTES: Array<{ path: string; priority: number }> = [
   { path: "/qr", priority: 0.9 },
   { path: "/image-optimizer", priority: 0.9 },
   { path: "/json", priority: 0.9 },
+  { path: "/color-converter", priority: 0.9 },
+  { path: "/pdf-toolkit", priority: 0.9 },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

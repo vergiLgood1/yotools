@@ -8,7 +8,16 @@ export default function robots(): MetadataRoute.Robots {
     rules: [
       {
         userAgent: "*",
-        allow: ["/", "/tools", "/downloader", "/qr", "/image-optimizer", "/json"],
+        allow: [
+          "/",
+          "/tools",
+          "/downloader",
+          "/qr",
+          "/image-optimizer",
+          "/json",
+          "/color-converter",
+          "/pdf-toolkit",
+        ],
         disallow: ["/api/"],
       },
     ],

@@ -74,8 +74,9 @@ export const TOOLS_CATALOG: ToolItem[] = [
     category: "Dokumen & PDF",
     description:
       "Gabungkan beberapa berkas PDF, pisahkan halaman tertentu, dan perkecil ukuran dokumen.",
-    status: "Segera Hadir",
+    status: "Aktif",
     runtime: "100% Browser",
+    href: "/pdf-toolkit",
     tags: ["Merge PDF", "Split PDF", "Compress", "Dokumen"],
     icon: FileTextIcon,
   },
@@ -112,8 +113,9 @@ export const TOOLS_CATALOG: ToolItem[] = [
     category: "Gambar & Desain",
     description:
       "Konversi palet warna (HEX, RGB, OKLCH) serta satuan ukuran desain web dengan presisi.",
-    status: "Segera Hadir",
+    status: "Aktif",
     runtime: "100% Browser",
+    href: "/color-converter",
     tags: ["HEX", "RGB", "OKLCH", "REM", "PX"],
     icon: PaletteIcon,
   },
