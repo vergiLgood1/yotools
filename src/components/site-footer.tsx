@@ -91,13 +91,13 @@ export function SiteFooter() {
                 <Link href="/downloader" className="hover:underline">
                   Media &amp; Video
                 </Link>
-                <Link href="/tools" className="hover:underline">
+                <Link href="/image-optimizer" className="hover:underline">
                   Gambar &amp; Desain
                 </Link>
-                <Link href="/tools" className="hover:underline">
-                  Dokumen &amp; PDF
+                <Link href="/qr" className="hover:underline">
+                  Tautan &amp; QR
                 </Link>
-                <Link href="/tools" className="hover:underline">
+                <Link href="/json" className="hover:underline">
                   Teks &amp; Developer
                 </Link>
               </div>

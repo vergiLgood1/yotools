@@ -11,7 +11,7 @@ import { useEffect, useState } from "react";
 import { siGithub } from "simple-icons";
 
 interface SiteNavbarProps {
-  activePath?: "/" | "/tools" | "/downloader";
+  activePath?: string;
   githubRepo?: string;
   initialStars?: number;
 }

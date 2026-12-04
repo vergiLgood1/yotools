@@ -1,29 +1,24 @@
 import type { MetadataRoute } from "next";
 import { getSiteUrl } from "@/lib/site-url";
 
-const LAST_MODIFIED = new Date("2026-12-03T00:00:00.000Z");
+const LAST_MODIFIED = new Date("2026-12-04T00:00:00.000Z");
+
+const SITEMAP_ROUTES: Array<{ path: string; priority: number }> = [
+  { path: "/", priority: 1 },
+  { path: "/tools", priority: 0.9 },
+  { path: "/downloader", priority: 0.9 },
+  { path: "/qr", priority: 0.9 },
+  { path: "/image-optimizer", priority: 0.9 },
+  { path: "/json", priority: 0.9 },
+];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const siteUrl = getSiteUrl();
 
-  return [
-    {
-      url: `${siteUrl}/`,
-      lastModified: LAST_MODIFIED,
-      changeFrequency: "weekly",
-      priority: 1,
-    },
-    {
-      url: `${siteUrl}/tools`,
-      lastModified: LAST_MODIFIED,
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-    {
-      url: `${siteUrl}/downloader`,
-      lastModified: LAST_MODIFIED,
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-  ];
+  return SITEMAP_ROUTES.map(({ path, priority }) => ({
+    url: `${siteUrl}${path}`,
+    lastModified: LAST_MODIFIED,
+    changeFrequency: "weekly",
+    priority,
+  }));
 }

@@ -61,8 +61,9 @@ export const TOOLS_CATALOG: ToolItem[] = [
     category: "Gambar & Desain",
     description:
       "Kompres ukuran berkas gambar serta konversi antar format JPG, PNG, dan WebP secara lokal.",
-    status: "Segera Hadir",
+    status: "Aktif",
     runtime: "100% Browser",
+    href: "/image-optimizer",
     tags: ["WebP", "PNG", "JPG", "Kompresi", "Resize"],
     icon: ImageIcon,
   },
@@ -85,9 +86,10 @@ export const TOOLS_CATALOG: ToolItem[] = [
     category: "Tautan & QR",
     description:
       "Buat QR code resolusi tinggi untuk tautan, Wi-Fi, atau kartu digital lengkap dengan parameter UTM.",
-    status: "Segera Hadir",
+    status: "Aktif",
     runtime: "100% Browser",
-    tags: ["QR Code", "SVG", "PNG", "UTM Builder", "Shortlink"],
+    href: "/qr",
+    tags: ["QR Code", "SVG", "PNG", "UTM Builder", "WhatsApp"],
     icon: QrCodeIcon,
   },
   {
@@ -97,8 +99,9 @@ export const TOOLS_CATALOG: ToolItem[] = [
     category: "Teks & Developer",
     description:
       "Rapikan struktur JSON, encode/decode Base64, dan bersihkan format teks mentah secara instan.",
-    status: "Segera Hadir",
+    status: "Aktif",
     runtime: "100% Browser",
+    href: "/json",
     tags: ["JSON", "Base64", "URL Encode", "Formatter"],
     icon: Code2Icon,
   },
