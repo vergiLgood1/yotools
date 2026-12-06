@@ -35,6 +35,7 @@ import { Separator } from "@/components/ui/separator";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import { recordToolUsage } from "@/lib/analytics-tracker";
 import {
   buildUrlWithUtm,
   buildWhatsappUrl,
@@ -161,6 +162,7 @@ export function QrStudioWorkbench() {
     if (!payload) return;
     await navigator.clipboard.writeText(payload);
     setCopiedPayload(true);
+    recordToolUsage({ toolId: "qr-link-studio" });
     toast.success("Tautan / payload berhasil disalin.");
     setTimeout(() => setCopiedPayload(false), 1800);
   };
@@ -171,6 +173,7 @@ export function QrStudioWorkbench() {
     link.href = effectivePreviewDataUrl;
     link.download = `yotools-qr-${mode}-${exportSize}px.png`;
     link.click();
+    recordToolUsage({ toolId: "qr-link-studio" });
     toast.success("QR PNG berhasil diunduh.");
   };
 
@@ -183,6 +186,7 @@ export function QrStudioWorkbench() {
     link.download = `yotools-qr-${mode}.svg`;
     link.click();
     URL.revokeObjectURL(url);
+    recordToolUsage({ toolId: "qr-link-studio" });
     toast.success("QR SVG berhasil diunduh.");
   };
 

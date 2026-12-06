@@ -28,6 +28,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Spinner } from "@/components/ui/spinner";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { recordToolUsage } from "@/lib/analytics-tracker";
 import { formatBytes } from "@/lib/image-optimizer";
 import {
   extractPdfPages,
@@ -104,6 +105,10 @@ export function PdfToolkitWorkbench() {
       const buffers = await Promise.all(mergeFiles.map((f) => f.arrayBuffer()));
       const mergedBytes = await mergePdfBuffers(buffers);
       triggerPdfDownload(mergedBytes, "yotools-merged.pdf");
+      recordToolUsage({
+        toolId: "pdf-toolkit",
+        itemsProcessed: mergeFiles.length,
+      });
       toast.success("PDF berhasil digabungkan dan diunduh.");
     } catch (error) {
       toast.error(
@@ -137,6 +142,10 @@ export function PdfToolkitWorkbench() {
       const res = await extractPdfPages(buf, splitRanges);
       const baseName = splitFile.name.replace(/\.pdf$/i, "");
       triggerPdfDownload(res.bytes, `${baseName}-extracted.pdf`);
+      recordToolUsage({
+        toolId: "pdf-toolkit",
+        itemsProcessed: res.pageCount,
+      });
       toast.success(`${res.pageCount} halaman berhasil diekstrak.`);
     } catch (error) {
       toast.error(
@@ -174,6 +183,10 @@ export function PdfToolkitWorkbench() {
       );
       const pdfBytes = await imagesToPdf(items);
       triggerPdfDownload(pdfBytes, "yotools-images.pdf");
+      recordToolUsage({
+        toolId: "pdf-toolkit",
+        itemsProcessed: imageFiles.length,
+      });
       toast.success("Gambar berhasil dikonversi menjadi PDF.");
     } catch (error) {
       toast.error(
@@ -199,6 +212,11 @@ export function PdfToolkitWorkbench() {
       });
       const baseName = file.name.replace(/\.pdf$/i, "");
       triggerPdfDownload(res.bytes, `${baseName}-optimized.pdf`);
+      recordToolUsage({
+        toolId: "pdf-toolkit",
+        itemsProcessed: res.pageCount,
+        bytesSaved: Math.max(0, file.size - res.bytes.byteLength),
+      });
       toast.success("PDF berhasil dioptimasi & diunduh.");
     } catch {
       toast.error("Berkas PDF tidak valid atau terenkripsi.");

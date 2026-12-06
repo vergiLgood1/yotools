@@ -29,6 +29,7 @@ import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
 import { Spinner } from "@/components/ui/spinner";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import { recordToolUsage } from "@/lib/analytics-tracker";
 import {
   formatBytes,
   optimizeImageFile,
@@ -88,6 +89,19 @@ export function ImageOptimizerWorkbench() {
         setResults((prev) => {
           revokeResults(prev);
           return nextResults;
+        });
+        const originalSum = nextResults.reduce(
+          (sum, item) => sum + item.originalSize,
+          0
+        );
+        const optimizedSum = nextResults.reduce(
+          (sum, item) => sum + item.optimizedSize,
+          0
+        );
+        recordToolUsage({
+          toolId: "image-optimizer",
+          itemsProcessed: nextResults.length,
+          bytesSaved: Math.max(0, originalSum - optimizedSum),
         });
       } catch (error) {
         toast.error(

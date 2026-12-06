@@ -67,6 +67,7 @@ import {
   PLATFORM_LABELS,
   saveExtractionHistory,
 } from "@/lib/downloader-client";
+import { recordToolUsage } from "@/lib/analytics-tracker";
 import type { ExtractedMedia, MediaFormat } from "@/lib/extractors/types";
 
 const SUPPORTED_BADGES = [
@@ -143,6 +144,10 @@ export function DownloaderWorkbench() {
 
       setResult(data);
       setHistory((prev) => saveExtractionHistory(prev, data));
+      recordToolUsage({
+        toolId: "media-downloader",
+        itemsProcessed: Math.max(1, data.formats.length),
+      });
       toast.success("Media berhasil diekstrak", {
         description: `${data.formats.length} opsi unduhan tersedia dari ${PLATFORM_LABELS[data.platform]}.`,
       });

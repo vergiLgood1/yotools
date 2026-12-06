@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/json-ld";
 import { AboutSection } from "@/components/landing/about-section";
+import { AnalyticsShowcaseSection } from "@/components/landing/analytics-showcase-section";
 import { CategoryShowcase } from "@/components/landing/category-showcase";
 import { FaqSection } from "@/components/landing/faq-section";
 import { HeroSection } from "@/components/landing/hero-section";
@@ -75,6 +76,7 @@ export default function LandingPage() {
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-20 px-4 sm:gap-28 sm:px-6">
           <AboutSection />
           <ToolsCatalogSection />
+          <AnalyticsShowcaseSection />
         </div>
 
         <div className="w-full max-w-full px-4 sm:px-8">

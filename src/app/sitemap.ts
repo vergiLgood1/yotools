@@ -12,6 +12,7 @@ const SITEMAP_ROUTES: Array<{ path: string; priority: number }> = [
   { path: "/json", priority: 0.9 },
   { path: "/color-converter", priority: 0.9 },
   { path: "/pdf-toolkit", priority: 0.9 },
+  { path: "/analytics", priority: 0.8 },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

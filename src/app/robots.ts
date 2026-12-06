@@ -17,6 +17,7 @@ export default function robots(): MetadataRoute.Robots {
           "/json",
           "/color-converter",
           "/pdf-toolkit",
+          "/analytics",
         ],
         disallow: ["/api/"],
       },

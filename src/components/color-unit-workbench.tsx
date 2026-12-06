@@ -23,6 +23,7 @@ import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import { recordToolUsage } from "@/lib/analytics-tracker";
 import {
   convertFromPx,
   type CssUnit,
@@ -130,6 +131,7 @@ export function ColorUnitWorkbench() {
   const handleCopy = async (id: string, value: string) => {
     await navigator.clipboard.writeText(value);
     setCopiedKey(id);
+    recordToolUsage({ toolId: "color-unit-converter" });
     toast.success(`Disalin: ${value}`);
     setTimeout(() => setCopiedKey(null), 1500);
   };
