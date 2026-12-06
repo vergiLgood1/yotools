@@ -141,6 +141,20 @@ export function recordToolUsage(params: {
   }
 
   saveUsageAnalytics(snapshot);
+
+  // Sync to global backend (Upstash Redis) when available; never block UI
+  if (typeof fetch === "function") {
+    void fetch("/api/analytics", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        toolId,
+        itemsProcessed: Math.max(1, itemsProcessed),
+        bytesSaved: Math.max(0, bytesSaved),
+      }),
+      keepalive: true,
+    }).catch(() => {});
+  }
 }
 
 export function resetUsageAnalytics(): void {

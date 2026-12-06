@@ -16,7 +16,7 @@ import { Progress } from "@/components/ui/progress";
 import { formatBytes } from "@/lib/image-optimizer";
 
 export function AnalyticsShowcaseSection() {
-  const { summary, hydrated } = useYoToolsAnalytics();
+  const { summary, hydrated, mode } = useYoToolsAnalytics();
   const topThree = summary.topTools.slice(0, 3);
 
   return (
@@ -112,7 +112,7 @@ export function AnalyticsShowcaseSection() {
                 Top 3 Tools
               </span>
               <span className="font-mono text-[11px] text-muted-foreground">
-                Live lokal
+                {mode === "global" ? "Live global" : "Live lokal"}
               </span>
             </div>
 

@@ -5,6 +5,10 @@ import {
   type UsageAnalyticsSnapshot,
 } from "../analytics-tracker";
 import { TOOLS_CATALOG } from "../tools-catalog";
+import {
+  parseUpstashHashesToSnapshot,
+  validateUsagePayload,
+} from "../upstash-analytics";
 
 describe("Analytics tracker & summary", () => {
   it("computes empty usage summary accurately from catalog", () => {
@@ -57,5 +61,41 @@ describe("Analytics tracker & summary", () => {
     expect(summary.topTools[1]?.id).toBe("qr-link-studio");
     expect(summary.topTools[1]?.sharePercent).toBe(40);
     expect(summary.dailySeries[6]?.count).toBe(10);
+  });
+
+  it("validates analytics payloads against TOOLS_CATALOG and clamps bounds", () => {
+    expect(validateUsagePayload({ toolId: "unknown-tool" }, TOOLS_CATALOG).ok).toBe(
+      false
+    );
+    expect(validateUsagePayload("bad-payload", TOOLS_CATALOG).ok).toBe(false);
+
+    const valid = validateUsagePayload(
+      { toolId: "pdf-toolkit", itemsProcessed: 9999, bytesSaved: -50 },
+      TOOLS_CATALOG
+    );
+    expect(valid).toEqual({
+      ok: true,
+      data: { toolId: "pdf-toolkit", itemsProcessed: 500, bytesSaved: 0 },
+    });
+  });
+
+  it("parses Upstash HGETALL array responses into UsageAnalyticsSnapshot", () => {
+    const snapshot = parseUpstashHashesToSnapshot(
+      [
+        "qr-link-studio:count",
+        "12",
+        "qr-link-studio:items",
+        "12",
+        "image-optimizer:count",
+        "5",
+        "image-optimizer:bytes",
+        "1048576",
+      ],
+      ["2026-12-06", "17"]
+    );
+
+    expect(snapshot.tools["qr-link-studio"]?.count).toBe(12);
+    expect(snapshot.tools["image-optimizer"]?.bytesSaved).toBe(1048576);
+    expect(snapshot.daily["2026-12-06"]).toBe(17);
   });
 });

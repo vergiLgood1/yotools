@@ -47,25 +47,52 @@ const EMPTY_SNAPSHOT: UsageAnalyticsSnapshot = {
   daily: {},
 };
 
+export type AnalyticsMode = "global" | "local";
+
 export function useYoToolsAnalytics() {
   const [snapshot, setSnapshot] =
     React.useState<UsageAnalyticsSnapshot>(EMPTY_SNAPSHOT);
+  const [mode, setMode] = React.useState<AnalyticsMode>("local");
   const [referenceDate, setReferenceDate] = React.useState<Date | null>(null);
   const [hydrated, setHydrated] = React.useState(false);
 
   React.useEffect(() => {
-    const sync = () => {
-      setSnapshot(loadUsageAnalytics());
-      setReferenceDate(new Date());
-      setHydrated(true);
+    let active = true;
+
+    const loadAll = async () => {
+      const localSnapshot = loadUsageAnalytics();
+      if (active) {
+        setSnapshot(localSnapshot);
+        setReferenceDate(new Date());
+        setHydrated(true);
+      }
+
+      try {
+        const res = await fetch("/api/analytics", { cache: "no-store" });
+        if (!res.ok) return;
+        const data = (await res.json()) as {
+          mode?: AnalyticsMode;
+          snapshot?: UsageAnalyticsSnapshot | null;
+        };
+        if (active && data.mode === "global" && data.snapshot) {
+          setSnapshot(data.snapshot);
+          setMode("global");
+        }
+      } catch {
+        // Keep localStorage fallback silently
+      }
     };
 
-    queueMicrotask(sync);
-    window.addEventListener(ANALYTICS_UPDATED_EVENT, sync);
-    window.addEventListener("storage", sync);
+    void loadAll();
+    const onLocalSync = () => {
+      void loadAll();
+    };
+    window.addEventListener(ANALYTICS_UPDATED_EVENT, onLocalSync);
+    window.addEventListener("storage", onLocalSync);
     return () => {
-      window.removeEventListener(ANALYTICS_UPDATED_EVENT, sync);
-      window.removeEventListener("storage", sync);
+      active = false;
+      window.removeEventListener(ANALYTICS_UPDATED_EVENT, onLocalSync);
+      window.removeEventListener("storage", onLocalSync);
     };
   }, []);
 
@@ -74,11 +101,11 @@ export function useYoToolsAnalytics() {
     [referenceDate, snapshot]
   );
 
-  return { summary, hydrated };
+  return { summary, hydrated, mode };
 }
 
 export function AnalyticsShowcase() {
-  const { summary, hydrated } = useYoToolsAnalytics();
+  const { summary, hydrated, mode } = useYoToolsAnalytics();
   const [github, setGithub] = React.useState<GithubRepoStats | null>(null);
 
   React.useEffect(() => {
@@ -135,7 +162,8 @@ export function AnalyticsShowcase() {
               {hydrated ? summary.totalUses : "—"}
             </p>
             <p className="text-xs text-muted-foreground">
-              {summary.totalItemsProcessed} item/berkas diproses di perangkat ini
+              {summary.totalItemsProcessed} item/berkas diproses{" "}
+              {mode === "global" ? "secara global" : "di perangkat ini"}
             </p>
           </CardContent>
         </Card>
@@ -202,19 +230,28 @@ export function AnalyticsShowcase() {
             <div>
               <CardTitle className="text-lg">Peringkat Top Tools</CardTitle>
               <CardDescription>
-                Dihitung otomatis setiap kali Anda menyelesaikan aksi di tool.
+                {mode === "global"
+                  ? "Agregat global seluruh pengunjung via Upstash Redis."
+                  : "Dihitung otomatis di browser (isi env Upstash untuk mode global)."}
               </CardDescription>
             </div>
-            <Button
-              type="button"
-              size="xs"
-              variant="outline"
-              className="rounded-lg"
-              onClick={handleReset}
-            >
-              <RotateCcwIcon data-icon="inline-start" />
-              Reset
-            </Button>
+            <div className="flex items-center gap-2">
+              <Badge variant="secondary" className="font-mono text-[11px]">
+                {mode === "global" ? "Global · Upstash" : "Mode Lokal"}
+              </Badge>
+              {mode === "local" && (
+                <Button
+                  type="button"
+                  size="xs"
+                  variant="outline"
+                  className="rounded-lg"
+                  onClick={handleReset}
+                >
+                  <RotateCcwIcon data-icon="inline-start" />
+                  Reset
+                </Button>
+              )}
+            </div>
           </CardHeader>
           <CardContent className="flex flex-col gap-4">
             {summary.topTools.map((tool, idx) => (
