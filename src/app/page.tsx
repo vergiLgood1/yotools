@@ -69,11 +69,11 @@ export default function LandingPage() {
       <main
         id="main-content"
         tabIndex={-1}
-        className="flex w-full flex-1 flex-col gap-20 outline-none sm:gap-28"
+        className="flex w-full flex-1 flex-col gap-24 outline-none sm:gap-32 lg:gap-40"
       >
         <HeroSection />
 
-        <div className="mx-auto flex w-full max-w-6xl flex-col gap-20 px-4 sm:gap-28 sm:px-6">
+        <div className="mx-auto flex w-full max-w-6xl flex-col gap-24 px-4 sm:gap-32 sm:px-6 lg:gap-40">
           <AboutSection />
           <ToolsCatalogSection />
           <AnalyticsShowcaseSection />
@@ -83,7 +83,7 @@ export default function LandingPage() {
           <CategoryShowcase />
         </div>
 
-        <div className="mx-auto flex w-full max-w-6xl flex-col gap-20 px-4 sm:gap-28 sm:px-6">
+        <div className="mx-auto flex w-full max-w-6xl flex-col gap-24 px-4 sm:gap-32 sm:px-6 lg:gap-40">
           <HowItWorksSection />
           <TestimonialsMarqueeSection />
           <FaqSection />
