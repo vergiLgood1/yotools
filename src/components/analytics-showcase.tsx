@@ -170,8 +170,7 @@ export function AnalyticsShowcase() {
               {hydrated ? summary.totalUses : "—"}
             </p>
             <p className="text-xs text-muted-foreground">
-              {summary.totalItemsProcessed} item/berkas diproses{" "}
-              {mode === "global" ? "secara global" : "di perangkat ini"}
+              {summary.totalItemsProcessed} item/berkas telah diproses
             </p>
           </CardContent>
         </Card>
@@ -240,13 +239,11 @@ export function AnalyticsShowcase() {
             <div>
               <CardTitle className="text-lg">Peringkat Top Tools</CardTitle>
               <CardDescription>
-                {mode === "global"
-                  ? "Agregat global seluruh pengunjung via Upstash Redis."
-                  : "Dihitung otomatis di browser (isi env Upstash untuk mode global)."}
+                Agregat pemakaian seluruh pengunjung secara real-time.
               </CardDescription>
             </div>
             <Badge variant="secondary" className="font-mono text-[11px]">
-              {mode === "global" ? "Global · Upstash" : "Mode Lokal"}
+              {mode === "global" ? "Live · Global" : "Live Analytics"}
             </Badge>
           </CardHeader>
           <CardContent className="flex flex-col gap-4">

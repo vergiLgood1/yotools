@@ -112,7 +112,7 @@ export function AnalyticsShowcaseSection() {
                 Top 3 Tools
               </span>
               <span className="font-mono text-[11px] text-muted-foreground">
-                {mode === "global" ? "Live global" : "Live lokal"}
+                {mode === "global" ? "Live global" : "Real-time"}
               </span>
             </div>
 
