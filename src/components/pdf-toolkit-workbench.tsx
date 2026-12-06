@@ -108,6 +108,7 @@ export function PdfToolkitWorkbench() {
       recordToolUsage({
         toolId: "pdf-toolkit",
         itemsProcessed: mergeFiles.length,
+        feature: "pdf:merge",
       });
       toast.success("PDF berhasil digabungkan dan diunduh.");
     } catch (error) {
@@ -145,6 +146,7 @@ export function PdfToolkitWorkbench() {
       recordToolUsage({
         toolId: "pdf-toolkit",
         itemsProcessed: res.pageCount,
+        feature: "pdf:split",
       });
       toast.success(`${res.pageCount} halaman berhasil diekstrak.`);
     } catch (error) {
@@ -186,6 +188,7 @@ export function PdfToolkitWorkbench() {
       recordToolUsage({
         toolId: "pdf-toolkit",
         itemsProcessed: imageFiles.length,
+        feature: "pdf:images",
       });
       toast.success("Gambar berhasil dikonversi menjadi PDF.");
     } catch (error) {
@@ -216,6 +219,7 @@ export function PdfToolkitWorkbench() {
         toolId: "pdf-toolkit",
         itemsProcessed: res.pageCount,
         bytesSaved: Math.max(0, file.size - res.bytes.byteLength),
+        feature: "pdf:optimize",
       });
       toast.success("PDF berhasil dioptimasi & diunduh.");
     } catch {

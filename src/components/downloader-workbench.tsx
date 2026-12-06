@@ -147,6 +147,7 @@ export function DownloaderWorkbench() {
       recordToolUsage({
         toolId: "media-downloader",
         itemsProcessed: Math.max(1, data.formats.length),
+        feature: `platform:${data.platform}`,
       });
       toast.success("Media berhasil diekstrak", {
         description: `${data.formats.length} opsi unduhan tersedia dari ${PLATFORM_LABELS[data.platform]}.`,

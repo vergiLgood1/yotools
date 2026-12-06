@@ -162,7 +162,7 @@ export function QrStudioWorkbench() {
     if (!payload) return;
     await navigator.clipboard.writeText(payload);
     setCopiedPayload(true);
-    recordToolUsage({ toolId: "qr-link-studio" });
+    recordToolUsage({ toolId: "qr-link-studio", feature: `qr:${mode}` });
     toast.success("Tautan / payload berhasil disalin.");
     setTimeout(() => setCopiedPayload(false), 1800);
   };
@@ -173,7 +173,7 @@ export function QrStudioWorkbench() {
     link.href = effectivePreviewDataUrl;
     link.download = `yotools-qr-${mode}-${exportSize}px.png`;
     link.click();
-    recordToolUsage({ toolId: "qr-link-studio" });
+    recordToolUsage({ toolId: "qr-link-studio", feature: `qr:${mode}` });
     toast.success("QR PNG berhasil diunduh.");
   };
 
@@ -186,7 +186,7 @@ export function QrStudioWorkbench() {
     link.download = `yotools-qr-${mode}.svg`;
     link.click();
     URL.revokeObjectURL(url);
-    recordToolUsage({ toolId: "qr-link-studio" });
+    recordToolUsage({ toolId: "qr-link-studio", feature: `qr:${mode}` });
     toast.success("QR SVG berhasil diunduh.");
   };
 

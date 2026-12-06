@@ -83,7 +83,7 @@ export function TextJsonWorkbench() {
     if (!value) return;
     await navigator.clipboard.writeText(value);
     setCopiedId(id);
-    recordToolUsage({ toolId: "text-json-formatter" });
+    recordToolUsage({ toolId: "text-json-formatter", feature: `json:${id}` });
     toast.success("Berhasil disalin ke clipboard.");
     setTimeout(() => setCopiedId(null), 1600);
   };
@@ -97,7 +97,7 @@ export function TextJsonWorkbench() {
     link.download = "formatted.json";
     link.click();
     URL.revokeObjectURL(url);
-    recordToolUsage({ toolId: "text-json-formatter" });
+    recordToolUsage({ toolId: "text-json-formatter", feature: "json:json" });
   };
 
   const runCodec = (
@@ -107,21 +107,21 @@ export function TextJsonWorkbench() {
     try {
       if (action === "b64-encode") {
         setCodecOutput(encodeBase64Utf8(codecInput));
-        recordToolUsage({ toolId: "text-json-formatter" });
+        recordToolUsage({ toolId: "text-json-formatter", feature: "json:codec" });
       } else if (action === "b64-decode") {
         const res = decodeBase64Utf8(codecInput);
         if (res.ok) {
           setCodecOutput(res.output);
-          recordToolUsage({ toolId: "text-json-formatter" });
+          recordToolUsage({ toolId: "text-json-formatter", feature: "json:codec" });
         } else {
           setCodecError(res.error);
         }
       } else if (action === "url-encode") {
         setCodecOutput(encodeURIComponent(codecInput));
-        recordToolUsage({ toolId: "text-json-formatter" });
+        recordToolUsage({ toolId: "text-json-formatter", feature: "json:codec" });
       } else {
         setCodecOutput(decodeURIComponent(codecInput));
-        recordToolUsage({ toolId: "text-json-formatter" });
+        recordToolUsage({ toolId: "text-json-formatter", feature: "json:codec" });
       }
     } catch {
       setCodecError("Input URL-encoded tidak valid.");

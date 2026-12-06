@@ -14,7 +14,7 @@ describe("Analytics tracker & summary", () => {
   it("computes empty usage summary accurately from catalog", () => {
     const summary = computeAnalyticsSummary(
       TOOLS_CATALOG,
-      { version: 1, tools: {}, daily: {} },
+      { version: 1, tools: {}, daily: {}, features: {}, hours: {} },
       new Date("2026-12-06T12:00:00.000Z")
     );
 
@@ -26,9 +26,11 @@ describe("Analytics tracker & summary", () => {
     expect(summary.catalogStats.browserOnlyPercent).toBeGreaterThan(80);
   });
 
-  it("ranks top tools, computes share percentages, and maps 7-day series", () => {
+  it("ranks top tools, computes growth, peak hour, and feature breakdowns", () => {
     const refDate = new Date(2026, 11, 6, 12, 0, 0);
     const todayKey = formatDateKey(refDate);
+    const prevWeekDate = new Date(2026, 10, 27, 12, 0, 0);
+    const prevWeekKey = formatDateKey(prevWeekDate);
 
     const snapshot: UsageAnalyticsSnapshot = {
       version: 1,
@@ -39,7 +41,7 @@ describe("Analytics tracker & summary", () => {
           bytesSaved: 2_400_000,
           lastUsedAt: refDate.getTime(),
         },
-        "qr-link-studio": {
+        "media-downloader": {
           count: 4,
           itemsProcessed: 4,
           bytesSaved: 0,
@@ -47,7 +49,17 @@ describe("Analytics tracker & summary", () => {
         },
       },
       daily: {
+        [prevWeekKey]: 5,
         [todayKey]: 10,
+      },
+      features: {
+        "platform:tiktok": 3,
+        "platform:instagram": 1,
+        "image:webp": 6,
+      },
+      hours: {
+        "14": 2,
+        "20": 8,
       },
     };
 
@@ -55,12 +67,15 @@ describe("Analytics tracker & summary", () => {
     expect(summary.totalUses).toBe(10);
     expect(summary.totalItemsProcessed).toBe(18);
     expect(summary.totalBytesSaved).toBe(2_400_000);
-    expect(summary.usedToolsCount).toBe(2);
+    expect(summary.avgBytesSavedPerCompression).toBe(400_000);
+    expect(summary.browserOnlyUsagePercent).toBe(60);
+    expect(summary.weeklyGrowthPercent).toBe(100);
+    expect(summary.peakHour?.label).toBe("20:00");
+    expect(summary.busiestDay).toEqual({ date: todayKey, count: 10 });
     expect(summary.topTool?.id).toBe("image-optimizer");
-    expect(summary.topTool?.sharePercent).toBe(60);
-    expect(summary.topTools[1]?.id).toBe("qr-link-studio");
-    expect(summary.topTools[1]?.sharePercent).toBe(40);
-    expect(summary.dailySeries[6]?.count).toBe(10);
+    expect(summary.platformBreakdown[0]?.label).toBe("TikTok");
+    expect(summary.platformBreakdown[0]?.sharePercent).toBe(75);
+    expect(summary.topFeatures[0]?.label).toBe("Image → WebP");
   });
 
   it("validates analytics payloads against TOOLS_CATALOG and clamps bounds", () => {
@@ -70,12 +85,24 @@ describe("Analytics tracker & summary", () => {
     expect(validateUsagePayload("bad-payload", TOOLS_CATALOG).ok).toBe(false);
 
     const valid = validateUsagePayload(
-      { toolId: "pdf-toolkit", itemsProcessed: 9999, bytesSaved: -50 },
+      {
+        toolId: "pdf-toolkit",
+        itemsProcessed: 9999,
+        bytesSaved: -50,
+        feature: "pdf:merge",
+        hour: 21,
+      },
       TOOLS_CATALOG
     );
     expect(valid).toEqual({
       ok: true,
-      data: { toolId: "pdf-toolkit", itemsProcessed: 500, bytesSaved: 0 },
+      data: {
+        toolId: "pdf-toolkit",
+        itemsProcessed: 500,
+        bytesSaved: 0,
+        feature: "pdf:merge",
+        hour: 21,
+      },
     });
   });
 
@@ -84,18 +111,18 @@ describe("Analytics tracker & summary", () => {
       [
         "qr-link-studio:count",
         "12",
-        "qr-link-studio:items",
-        "12",
-        "image-optimizer:count",
-        "5",
         "image-optimizer:bytes",
         "1048576",
       ],
-      ["2026-12-06", "17"]
+      ["2026-12-06", "17"],
+      ["platform:tiktok", "9"],
+      ["21", "11"]
     );
 
     expect(snapshot.tools["qr-link-studio"]?.count).toBe(12);
     expect(snapshot.tools["image-optimizer"]?.bytesSaved).toBe(1048576);
     expect(snapshot.daily["2026-12-06"]).toBe(17);
+    expect(snapshot.features["platform:tiktok"]).toBe(9);
+    expect(snapshot.hours["21"]).toBe(11);
   });
 });

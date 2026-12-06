@@ -131,7 +131,10 @@ export function ColorUnitWorkbench() {
   const handleCopy = async (id: string, value: string) => {
     await navigator.clipboard.writeText(value);
     setCopiedKey(id);
-    recordToolUsage({ toolId: "color-unit-converter" });
+    recordToolUsage({
+      toolId: "color-unit-converter",
+      feature: `color:${activeTab}`,
+    });
     toast.success(`Disalin: ${value}`);
     setTimeout(() => setCopiedKey(null), 1500);
   };

@@ -6,14 +6,19 @@ import type { ToolItem } from "@/lib/tools-catalog";
 
 const TOOLS_HASH_KEY = "yotools:analytics:tools";
 const DAILY_HASH_KEY = "yotools:analytics:daily";
+const FEATURES_HASH_KEY = "yotools:analytics:features";
+const HOURS_HASH_KEY = "yotools:analytics:hours";
 
 const MAX_ITEMS_PER_EVENT = 500;
 const MAX_BYTES_SAVED_PER_EVENT = 500 * 1024 * 1024; // 500 MB
+const FEATURE_KEY_PATTERN = /^[a-z0-9:_-]{2,48}$/;
 
 export interface ValidatedUsageEvent {
   toolId: string;
   itemsProcessed: number;
   bytesSaved: number;
+  feature?: string;
+  hour?: number;
 }
 
 export function isUpstashConfigured(): boolean {
@@ -55,9 +60,22 @@ export function validateUsagePayload(
     ? Math.max(0, Math.min(MAX_BYTES_SAVED_PER_EVENT, Math.round(rawBytes)))
     : 0;
 
+  const rawFeature =
+    typeof record.feature === "string" ? record.feature.trim().toLowerCase() : "";
+  const feature = FEATURE_KEY_PATTERN.test(rawFeature) ? rawFeature : undefined;
+
+  const rawHour = record.hour;
+  const parsedHour =
+    typeof rawHour === "number" &&
+    Number.isInteger(rawHour) &&
+    rawHour >= 0 &&
+    rawHour <= 23
+      ? rawHour
+      : undefined;
+
   return {
     ok: true,
-    data: { toolId, itemsProcessed, bytesSaved },
+    data: { toolId, itemsProcessed, bytesSaved, feature, hour: parsedHour },
   };
 }
 
@@ -65,9 +83,7 @@ function parseRedisHashPairs(raw: unknown): Record<string, string> {
   const result: Record<string, string> = {};
   if (Array.isArray(raw)) {
     for (let i = 0; i + 1 < raw.length; i += 2) {
-      const key = String(raw[i]);
-      const val = String(raw[i + 1]);
-      result[key] = val;
+      result[String(raw[i])] = String(raw[i + 1]);
     }
     return result;
   }
@@ -80,13 +96,25 @@ function parseRedisHashPairs(raw: unknown): Record<string, string> {
   return result;
 }
 
+function parseCountHash(raw: unknown): Record<string, number> {
+  const pairs = parseRedisHashPairs(raw);
+  const result: Record<string, number> = {};
+  for (const [key, rawVal] of Object.entries(pairs)) {
+    const num = Number(rawVal);
+    if (Number.isFinite(num) && num > 0) {
+      result[key] = num;
+    }
+  }
+  return result;
+}
+
 export function parseUpstashHashesToSnapshot(
   rawToolsHash: unknown,
-  rawDailyHash: unknown
+  rawDailyHash: unknown,
+  rawFeaturesHash?: unknown,
+  rawHoursHash?: unknown
 ): UsageAnalyticsSnapshot {
   const toolsPairs = parseRedisHashPairs(rawToolsHash);
-  const dailyPairs = parseRedisHashPairs(rawDailyHash);
-
   const tools: UsageAnalyticsSnapshot["tools"] = {};
 
   for (const [field, rawVal] of Object.entries(toolsPairs)) {
@@ -113,18 +141,12 @@ export function parseUpstashHashesToSnapshot(
     else if (metric === "last") tools[toolId].lastUsedAt = num;
   }
 
-  const daily: Record<string, number> = {};
-  for (const [dateKey, rawVal] of Object.entries(dailyPairs)) {
-    const num = Number(rawVal);
-    if (Number.isFinite(num) && num > 0) {
-      daily[dateKey] = num;
-    }
-  }
-
   return {
     version: 1,
     tools,
-    daily,
+    daily: parseCountHash(rawDailyHash),
+    features: parseCountHash(rawFeaturesHash),
+    hours: parseCountHash(rawHoursHash),
   };
 }
 
@@ -156,21 +178,36 @@ export async function recordGlobalUsageInUpstash(
   now: Date = new Date()
 ): Promise<void> {
   const dayKey = formatDateKey(now);
+  const hourKey = String(event.hour ?? now.getHours()).padStart(2, "0");
 
-  await runUpstashPipeline([
+  const commands: Array<Array<string | number>> = [
     ["HINCRBY", TOOLS_HASH_KEY, `${event.toolId}:count`, 1],
     ["HINCRBY", TOOLS_HASH_KEY, `${event.toolId}:items`, event.itemsProcessed],
     ["HINCRBY", TOOLS_HASH_KEY, `${event.toolId}:bytes`, event.bytesSaved],
     ["HSET", TOOLS_HASH_KEY, `${event.toolId}:last`, now.getTime()],
     ["HINCRBY", DAILY_HASH_KEY, dayKey, 1],
-  ]);
+    ["HINCRBY", HOURS_HASH_KEY, hourKey, 1],
+  ];
+
+  if (event.feature) {
+    commands.push(["HINCRBY", FEATURES_HASH_KEY, event.feature, 1]);
+  }
+
+  await runUpstashPipeline(commands);
 }
 
 export async function fetchGlobalUsageFromUpstash(): Promise<UsageAnalyticsSnapshot> {
   const results = await runUpstashPipeline([
     ["HGETALL", TOOLS_HASH_KEY],
     ["HGETALL", DAILY_HASH_KEY],
+    ["HGETALL", FEATURES_HASH_KEY],
+    ["HGETALL", HOURS_HASH_KEY],
   ]);
 
-  return parseUpstashHashesToSnapshot(results[0]?.result, results[1]?.result);
+  return parseUpstashHashesToSnapshot(
+    results[0]?.result,
+    results[1]?.result,
+    results[2]?.result,
+    results[3]?.result
+  );
 }

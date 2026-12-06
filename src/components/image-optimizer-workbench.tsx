@@ -102,6 +102,7 @@ export function ImageOptimizerWorkbench() {
           toolId: "image-optimizer",
           itemsProcessed: nextResults.length,
           bytesSaved: Math.max(0, originalSum - optimizedSum),
+          feature: `image:${mime.replace("image/", "")}`,
         });
       } catch (error) {
         toast.error(
