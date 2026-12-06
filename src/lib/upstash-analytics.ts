@@ -1,3 +1,4 @@
+import { Redis } from "@upstash/redis";
 import {
   formatDateKey,
   type UsageAnalyticsSnapshot,
@@ -21,17 +22,54 @@ export interface ValidatedUsageEvent {
   hour?: number;
 }
 
-export function isUpstashConfigured(): boolean {
-  const url = process.env.UPSTASH_REDIS_REST_URL?.trim();
-  const token = process.env.UPSTASH_REDIS_REST_TOKEN?.trim();
-  if (!url || !token) return false;
+function resolveUpstashCredentials(): { url: string; token: string } | null {
+  const url = (
+    process.env.UPSTASH_REDIS_REST_URL ??
+    process.env.KV_REST_API_URL ??
+    ""
+  ).trim();
+  const token = (
+    process.env.UPSTASH_REDIS_REST_TOKEN ??
+    process.env.KV_REST_API_TOKEN ??
+    ""
+  ).trim();
+
+  if (!url || !token) return null;
 
   try {
     const parsed = new URL(url);
-    return parsed.protocol === "https:" || parsed.protocol === "http:";
+    if (parsed.protocol !== "https:" && parsed.protocol !== "http:") {
+      return null;
+    }
+    return { url, token };
   } catch {
-    return false;
+    return null;
   }
+}
+
+let cachedClient: { url: string; token: string; client: Redis } | null = null;
+
+function getUpstashClient(): Redis {
+  const creds = resolveUpstashCredentials();
+  if (!creds) {
+    throw new Error("Upstash Redis environment variables are not configured.");
+  }
+
+  if (
+    cachedClient &&
+    cachedClient.url === creds.url &&
+    cachedClient.token === creds.token
+  ) {
+    return cachedClient.client;
+  }
+
+  const client = new Redis({ url: creds.url, token: creds.token });
+  cachedClient = { ...creds, client };
+  return client;
+}
+
+export function isUpstashConfigured(): boolean {
+  return resolveUpstashCredentials() !== null;
 }
 
 export function validateUsagePayload(
@@ -150,64 +188,37 @@ export function parseUpstashHashesToSnapshot(
   };
 }
 
-async function runUpstashPipeline(
-  commands: Array<Array<string | number>>
-): Promise<Array<{ result?: unknown; error?: string }>> {
-  const baseUrl = process.env.UPSTASH_REDIS_REST_URL!.trim().replace(/\/+$/, "");
-  const token = process.env.UPSTASH_REDIS_REST_TOKEN!.trim();
-
-  const res = await fetch(`${baseUrl}/pipeline`, {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${token}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify(commands),
-    cache: "no-store",
-  });
-
-  if (!res.ok) {
-    throw new Error(`Upstash REST error: HTTP ${res.status}`);
-  }
-
-  return (await res.json()) as Array<{ result?: unknown; error?: string }>;
-}
-
 export async function recordGlobalUsageInUpstash(
   event: ValidatedUsageEvent,
   now: Date = new Date()
 ): Promise<void> {
+  const redis = getUpstashClient();
   const dayKey = formatDateKey(now);
   const hourKey = String(event.hour ?? now.getHours()).padStart(2, "0");
 
-  const commands: Array<Array<string | number>> = [
-    ["HINCRBY", TOOLS_HASH_KEY, `${event.toolId}:count`, 1],
-    ["HINCRBY", TOOLS_HASH_KEY, `${event.toolId}:items`, event.itemsProcessed],
-    ["HINCRBY", TOOLS_HASH_KEY, `${event.toolId}:bytes`, event.bytesSaved],
-    ["HSET", TOOLS_HASH_KEY, `${event.toolId}:last`, now.getTime()],
-    ["HINCRBY", DAILY_HASH_KEY, dayKey, 1],
-    ["HINCRBY", HOURS_HASH_KEY, hourKey, 1],
-  ];
+  const pipeline = redis.pipeline();
+  pipeline.hincrby(TOOLS_HASH_KEY, `${event.toolId}:count`, 1);
+  pipeline.hincrby(TOOLS_HASH_KEY, `${event.toolId}:items`, event.itemsProcessed);
+  pipeline.hincrby(TOOLS_HASH_KEY, `${event.toolId}:bytes`, event.bytesSaved);
+  pipeline.hset(TOOLS_HASH_KEY, { [`${event.toolId}:last`]: now.getTime() });
+  pipeline.hincrby(DAILY_HASH_KEY, dayKey, 1);
+  pipeline.hincrby(HOURS_HASH_KEY, hourKey, 1);
 
   if (event.feature) {
-    commands.push(["HINCRBY", FEATURES_HASH_KEY, event.feature, 1]);
+    pipeline.hincrby(FEATURES_HASH_KEY, event.feature, 1);
   }
 
-  await runUpstashPipeline(commands);
+  await pipeline.exec();
 }
 
 export async function fetchGlobalUsageFromUpstash(): Promise<UsageAnalyticsSnapshot> {
-  const results = await runUpstashPipeline([
-    ["HGETALL", TOOLS_HASH_KEY],
-    ["HGETALL", DAILY_HASH_KEY],
-    ["HGETALL", FEATURES_HASH_KEY],
-    ["HGETALL", HOURS_HASH_KEY],
+  const redis = getUpstashClient();
+  const [toolsRaw, dailyRaw, featuresRaw, hoursRaw] = await Promise.all([
+    redis.hgetall<Record<string, unknown>>(TOOLS_HASH_KEY),
+    redis.hgetall<Record<string, unknown>>(DAILY_HASH_KEY),
+    redis.hgetall<Record<string, unknown>>(FEATURES_HASH_KEY),
+    redis.hgetall<Record<string, unknown>>(HOURS_HASH_KEY),
   ]);
 
-  return parseUpstashHashesToSnapshot(
-    results[0]?.result,
-    results[1]?.result,
-    results[2]?.result,
-    results[3]?.result
-  );
+  return parseUpstashHashesToSnapshot(toolsRaw, dailyRaw, featuresRaw, hoursRaw);
 }
