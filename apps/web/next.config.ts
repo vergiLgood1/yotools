@@ -1,7 +1,14 @@
+import path from "node:path";
 import type { NextConfig } from "next";
+
+const apiUrl = (process.env.API_URL ?? "http://localhost:3001").replace(
+  /\/+$/,
+  ""
+);
 
 const nextConfig: NextConfig = {
   output: "standalone",
+  outputFileTracingRoot: path.join(__dirname, "../.."),
   images: {
     remotePatterns: [
       { protocol: "https", hostname: "images.unsplash.com" },
@@ -12,11 +19,18 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   transpilePackages: [
     "@yotools/contracts",
-    "@yotools/extractors",
     "@yotools/media",
     "@yotools/pdf",
     "@yotools/shared",
   ],
+  async rewrites() {
+    return [
+      {
+        source: "/api/:path*",
+        destination: `${apiUrl}/api/:path*`,
+      },
+    ];
+  },
   turbopack: {
     rules: {
       "*.css": {

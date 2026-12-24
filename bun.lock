@@ -31,10 +31,8 @@
       "dependencies": {
         "@ark-ui/react": "^5.40.1",
         "@base-ui/react": "^1.9.0",
-        "@upstash/redis": "^1.41.1",
         "@vercel/analytics": "^2.0.1",
         "@yotools/contracts": "workspace:*",
-        "@yotools/extractors": "workspace:*",
         "@yotools/media": "workspace:*",
         "@yotools/pdf": "workspace:*",
         "@yotools/shared": "workspace:*",
