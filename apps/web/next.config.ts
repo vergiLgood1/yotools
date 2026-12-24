@@ -1,10 +1,9 @@
 import path from "node:path";
 import type { NextConfig } from "next";
 
-const apiUrl = (process.env.API_URL ?? "http://localhost:3001").replace(
-  /\/+$/,
-  ""
-);
+const apiUrl = (
+  process.env.API_URL?.trim() || "http://localhost:3001"
+).replace(/\/+$/, "");
 
 const nextConfig: NextConfig = {
   output: "standalone",

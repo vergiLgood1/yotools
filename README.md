@@ -111,4 +111,4 @@ docker build -f apps/api/Dockerfile -t yotools-api:local .
 docker run --rm -p 3001:3001 -e WEB_ORIGIN=http://localhost:3000 yotools-api:local
 ```
 
-The web image bakes `API_URL` in at build time because Next.js rewrites are compiled into the standalone server. The API image includes `ffmpeg` for MP3 transcode downloads.
+The web image bakes `API_URL` in at build time because Next.js rewrites are compiled into the standalone server. Set the GitHub Actions repository variable `API_URL` to the public API base URL so the CD workflow passes it to the web image build. The API image includes `ffmpeg` for MP3 transcode downloads.
