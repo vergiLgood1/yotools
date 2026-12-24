@@ -82,14 +82,15 @@ export const CATEGORY_TABS: CategoryTab[] = [
     shortLabel: "Dokumen",
     title: "Pengolah Dokumen Ringan & Privat",
     description:
-      "Kelola berkas PDF dengan cepat tanpa unggah ke server — gabungkan berkas, ekstrak halaman tertentu, konversi gambar ↔ PDF, dan optimasi metadata.",
+      "Kelola berkas PDF dengan cepat tanpa unggah ke server — gabung, pisah, atur halaman, ekstrak teks, konversi, watermark, tanda tangan, isi form, dan kompres dokumen.",
     status: "Tersedia",
     href: "/pdf-toolkit",
     ctaLabel: "Buka PDF Toolkit",
     capabilities: [
       "Gabung & Pisah Halaman PDF",
-      "Konversi JPG / PNG ↔ PDF",
-      "PDF → Gambar PNG / JPG",
+      "Atur Halaman, Watermark, Tanda Tangan",
+      "PDF ↔ Gambar, Teks, Markdown & HTML",
+      "Isi Form & Kompres PDF",
       "Privasi Terjaga 100%",
     ],
     runtimeNote: "1 tool aktif · 100% Browser",

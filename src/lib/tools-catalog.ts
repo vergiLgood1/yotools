@@ -73,11 +73,20 @@ export const TOOLS_CATALOG: ToolItem[] = [
     categoryId: "document",
     category: "Dokumen & PDF",
     description:
-      "Gabungkan beberapa berkas PDF, pisahkan halaman tertentu, konversi PDF ke gambar atau sebaliknya, dan optimasi dokumen.",
+      "Gabung, pisah, atur halaman, ekstrak teks, konversi PDF ke gambar/Markdown/HTML, tambah watermark, tanda tangan, isi form, dan kompres dokumen.",
     status: "Aktif",
     runtime: "100% Browser",
     href: "/pdf-toolkit",
-    tags: ["Merge PDF", "Split PDF", "PDF to Image", "Compress", "Dokumen"],
+    tags: [
+      "Merge PDF",
+      "Split PDF",
+      "PDF to Image",
+      "Organize",
+      "Watermark",
+      "Form",
+      "Compress",
+      "Dokumen",
+    ],
     icon: FileTextIcon,
   },
   {

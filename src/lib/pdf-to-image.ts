@@ -1,4 +1,5 @@
 import { zipSync } from "fflate";
+import { loadPdfJs, normalizePdfError } from "./pdf-render";
 
 export type PdfImageFormat = "png" | "jpeg";
 
@@ -22,40 +23,7 @@ export interface RenderPdfPagesOptions {
   onProgress?: (completed: number, total: number) => void;
 }
 
-const PDF_WORKER_SRC = "/pdf.worker.min.mjs";
 const MAX_CANVAS_SIDE = 16384;
-
-let pdfjsPromise: Promise<typeof import("pdfjs-dist")> | null = null;
-
-function loadPdfJs() {
-  if (typeof window === "undefined") {
-    throw new Error("Konversi PDF ke gambar hanya dapat dijalankan di browser.");
-  }
-
-  if (!pdfjsPromise) {
-    pdfjsPromise = import("pdfjs-dist").then((pdfjs) => {
-      pdfjs.GlobalWorkerOptions.workerSrc = PDF_WORKER_SRC;
-      return pdfjs;
-    });
-  }
-
-  return pdfjsPromise;
-}
-
-function normalizePdfError(error: unknown): Error {
-  if (error && typeof error === "object" && "name" in error) {
-    const name = String((error as { name?: string }).name);
-    if (name === "PasswordException") {
-      return new Error("PDF terenkripsi. Buka kunci berkas terlebih dahulu.");
-    }
-    if (name === "InvalidPDFException") {
-      return new Error("Berkas PDF tidak valid atau rusak.");
-    }
-  }
-
-  if (error instanceof Error) return error;
-  return new Error("Gagal mengonversi halaman PDF menjadi gambar.");
-}
 
 export function buildPdfImageFilename(
   originalName: string,

@@ -5,13 +5,19 @@ import { PDFDocument } from "pdf-lib";
 import {
   ArrowDownIcon,
   ArrowUpIcon,
+  BookmarkIcon,
   DownloadIcon,
+  FileCode2Icon,
   FileImageIcon,
   FileTextIcon,
+  FormInputIcon,
   ImagePlusIcon,
   LayersIcon,
+  LayoutGridIcon,
   Minimize2Icon,
   ScissorsIcon,
+  SignatureIcon,
+  StampIcon,
   Trash2Icon,
   UploadCloudIcon,
 } from "lucide-react";
@@ -33,6 +39,14 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { recordToolUsage } from "@/lib/analytics-tracker";
 import { formatBytes } from "@/lib/image-optimizer";
+import { PdfCompressTab } from "@/components/pdf/compress-tab";
+import { PdfFormTab } from "@/components/pdf/form-tab";
+import { PdfMarkdownTab } from "@/components/pdf/markdown-tab";
+import { PdfMergeBookmarksTab } from "@/components/pdf/merge-bookmarks-tab";
+import { PdfOrganizerTab } from "@/components/pdf/organizer-tab";
+import { PdfSignatureTab } from "@/components/pdf/signature-tab";
+import { PdfToTextTab } from "@/components/pdf/text-tab";
+import { PdfWatermarkTab } from "@/components/pdf/watermark-tab";
 import {
   buildPdfImagesZip,
   renderPdfPages,
@@ -383,24 +397,86 @@ export function PdfToolkitWorkbench() {
           onValueChange={setActiveTab}
           className="flex flex-col gap-6"
         >
-          <TabsList className="grid w-full grid-cols-2 gap-1 bg-muted/70 p-1 sm:grid-cols-5">
-            <TabsTrigger value="merge" className="gap-1.5 rounded-lg">
+          <TabsList className="flex h-auto w-full flex-wrap justify-start gap-1 bg-muted/70 p-1">
+            <TabsTrigger value="merge" className="flex-none gap-1.5 rounded-lg">
               <LayersIcon aria-hidden="true" className="size-3.5" />
               Gabung PDF
             </TabsTrigger>
-            <TabsTrigger value="split" className="gap-1.5 rounded-lg">
+            <TabsTrigger
+              value="merge-bookmarks"
+              className="flex-none gap-1.5 rounded-lg"
+            >
+              <BookmarkIcon aria-hidden="true" className="size-3.5" />
+              Gabung + Bookmark
+            </TabsTrigger>
+            <TabsTrigger value="split" className="flex-none gap-1.5 rounded-lg">
               <ScissorsIcon aria-hidden="true" className="size-3.5" />
               Pisah Halaman
             </TabsTrigger>
-            <TabsTrigger value="images" className="gap-1.5 rounded-lg">
+            <TabsTrigger
+              value="organize"
+              className="flex-none gap-1.5 rounded-lg"
+            >
+              <LayoutGridIcon aria-hidden="true" className="size-3.5" />
+              Atur Halaman
+            </TabsTrigger>
+            <TabsTrigger
+              value="images"
+              className="flex-none gap-1.5 rounded-lg"
+            >
               <ImagePlusIcon aria-hidden="true" className="size-3.5" />
               Gambar → PDF
             </TabsTrigger>
-            <TabsTrigger value="pdf-to-image" className="gap-1.5 rounded-lg">
+            <TabsTrigger
+              value="pdf-to-image"
+              className="flex-none gap-1.5 rounded-lg"
+            >
               <FileImageIcon aria-hidden="true" className="size-3.5" />
               PDF → Gambar
             </TabsTrigger>
-            <TabsTrigger value="optimize" className="gap-1.5 rounded-lg">
+            <TabsTrigger
+              value="pdf-to-text"
+              className="flex-none gap-1.5 rounded-lg"
+            >
+              <FileTextIcon aria-hidden="true" className="size-3.5" />
+              PDF → Teks
+            </TabsTrigger>
+            <TabsTrigger
+              value="pdf-to-markdown"
+              className="flex-none gap-1.5 rounded-lg"
+            >
+              <FileCode2Icon aria-hidden="true" className="size-3.5" />
+              PDF → MD/HTML
+            </TabsTrigger>
+            <TabsTrigger
+              value="watermark"
+              className="flex-none gap-1.5 rounded-lg"
+            >
+              <StampIcon aria-hidden="true" className="size-3.5" />
+              Watermark
+            </TabsTrigger>
+            <TabsTrigger
+              value="signature"
+              className="flex-none gap-1.5 rounded-lg"
+            >
+              <SignatureIcon aria-hidden="true" className="size-3.5" />
+              Tanda Tangan
+            </TabsTrigger>
+            <TabsTrigger value="form" className="flex-none gap-1.5 rounded-lg">
+              <FormInputIcon aria-hidden="true" className="size-3.5" />
+              Isi Form
+            </TabsTrigger>
+            <TabsTrigger
+              value="compress"
+              className="flex-none gap-1.5 rounded-lg"
+            >
+              <Minimize2Icon aria-hidden="true" className="size-3.5" />
+              Kompres PDF
+            </TabsTrigger>
+            <TabsTrigger
+              value="optimize"
+              className="flex-none gap-1.5 rounded-lg"
+            >
               <Minimize2Icon aria-hidden="true" className="size-3.5" />
               Optimasi PDF
             </TabsTrigger>
@@ -897,6 +973,52 @@ export function PdfToolkitWorkbench() {
                 )}
               </div>
             )}
+          </TabsContent>
+
+          {/* Tab: Merge with preview & bookmarks */}
+          <TabsContent
+            value="merge-bookmarks"
+            className="mt-0 flex flex-col gap-4"
+          >
+            <PdfMergeBookmarksTab />
+          </TabsContent>
+
+          {/* Tab: Organize pages */}
+          <TabsContent value="organize" className="mt-0 flex flex-col gap-4">
+            <PdfOrganizerTab />
+          </TabsContent>
+
+          {/* Tab: PDF to text */}
+          <TabsContent value="pdf-to-text" className="mt-0 flex flex-col gap-4">
+            <PdfToTextTab />
+          </TabsContent>
+
+          {/* Tab: PDF to Markdown / HTML */}
+          <TabsContent
+            value="pdf-to-markdown"
+            className="mt-0 flex flex-col gap-4"
+          >
+            <PdfMarkdownTab />
+          </TabsContent>
+
+          {/* Tab: Watermark & page numbers */}
+          <TabsContent value="watermark" className="mt-0 flex flex-col gap-4">
+            <PdfWatermarkTab />
+          </TabsContent>
+
+          {/* Tab: Signature */}
+          <TabsContent value="signature" className="mt-0 flex flex-col gap-4">
+            <PdfSignatureTab />
+          </TabsContent>
+
+          {/* Tab: Form */}
+          <TabsContent value="form" className="mt-0 flex flex-col gap-4">
+            <PdfFormTab />
+          </TabsContent>
+
+          {/* Tab: Compress PDF */}
+          <TabsContent value="compress" className="mt-0 flex flex-col gap-4">
+            <PdfCompressTab />
           </TabsContent>
 
           {/* Tab 5: Optimize */}
