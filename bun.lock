@@ -4,6 +4,17 @@
   "workspaces": {
     "": {
       "name": "yotools",
+      "devDependencies": {
+        "@types/bun": "^1.4.5",
+        "@types/node": "^20",
+        "eslint": "^9",
+        "eslint-config-next": "16.4.6",
+        "typescript": "^5",
+      },
+    },
+    "apps/web": {
+      "name": "@yotools/web",
+      "version": "0.1.0",
       "dependencies": {
         "@ark-ui/react": "^5.40.1",
         "@base-ui/react": "^1.9.0",
@@ -28,15 +39,10 @@
       },
       "devDependencies": {
         "@tailwindcss/turbopack": "4.3.3",
-        "@types/bun": "^1.4.5",
-        "@types/node": "^20",
         "@types/qrcode": "^1.5.6",
         "@types/react": "^19",
         "@types/react-dom": "^19",
-        "eslint": "^9",
-        "eslint-config-next": "16.4.6",
         "tailwindcss": "4.3.3",
-        "typescript": "^5",
       },
     },
   },
@@ -408,6 +414,8 @@
     "@upstash/redis": ["@upstash/redis@1.41.1", "", { "dependencies": { "uncrypto": "^0.1.3" } }, "sha512-HT5ixMRbylOM058GETYbh1DKV0Q5qL5bRf7YpOzpp3VR2YZNoYqsWznPvFWNFQEBTPcGANWoCDvA1+M2f6ub4w=="],
 
     "@vercel/analytics": ["@vercel/analytics@2.0.1", "", { "peerDependencies": { "@remix-run/react": "^2", "@sveltejs/kit": "^1 || ^2", "next": ">= 13", "nuxt": ">= 3", "react": "^18 || ^19 || ^19.0.0-rc", "svelte": ">= 4", "vue": "^3", "vue-router": "^4" }, "optionalPeers": ["@remix-run/react", "@sveltejs/kit", "next", "nuxt", "react", "svelte", "vue", "vue-router"] }, "sha512-MTQG6V9qQrt1tsDeF+2Uoo5aPjqbVPys1xvnIftXSJYG2SrwXRHnqEvVoYID7BTruDz4lCd2Z7rM1BdkUehk2g=="],
+
+    "@yotools/web": ["@yotools/web@workspace:apps/web"],
 
     "@zag-js/accordion": ["@zag-js/accordion@1.49.0", "", { "dependencies": { "@zag-js/anatomy": "1.49.0", "@zag-js/core": "1.49.0", "@zag-js/dom-query": "1.49.0", "@zag-js/types": "1.49.0", "@zag-js/utils": "1.49.0" } }, "sha512-Y9AHiS6xOu2Am5aVSiOFAZ5d/84fr9L1wDDwKTxTAsJys2vWhNHiak8k+KEtCgkRu961YpZ9gTjyoewDm8d3Aw=="],
 
