@@ -1,0 +1,5 @@
+{
+  "extends": "@yotools/config/tsconfig.client.json",
+  "include": ["src/**/*.ts"],
+  "exclude": ["node_modules"]
+}

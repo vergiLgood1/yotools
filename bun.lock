@@ -21,6 +21,7 @@
         "@upstash/redis": "^1.41.1",
         "@vercel/analytics": "^2.0.1",
         "@yotools/contracts": "workspace:*",
+        "@yotools/media": "workspace:*",
         "@yotools/pdf": "workspace:*",
         "@yotools/shared": "workspace:*",
         "class-variance-authority": "^0.7.1",
@@ -54,6 +55,16 @@
     "packages/contracts": {
       "name": "@yotools/contracts",
       "version": "0.0.0",
+      "devDependencies": {
+        "@yotools/config": "workspace:*",
+      },
+    },
+    "packages/media": {
+      "name": "@yotools/media",
+      "version": "0.0.0",
+      "dependencies": {
+        "@yotools/shared": "workspace:*",
+      },
       "devDependencies": {
         "@yotools/config": "workspace:*",
       },
@@ -450,6 +461,8 @@
     "@yotools/config": ["@yotools/config@workspace:packages/config"],
 
     "@yotools/contracts": ["@yotools/contracts@workspace:packages/contracts"],
+
+    "@yotools/media": ["@yotools/media@workspace:packages/media"],
 
     "@yotools/pdf": ["@yotools/pdf@workspace:packages/pdf"],
 

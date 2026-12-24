@@ -35,7 +35,7 @@ import {
   optimizeImageFile,
   type OptimizedImageResult,
   type OutputImageMime,
-} from "@/lib/image-optimizer";
+} from "@yotools/media";
 
 const MAX_DIMENSION_OPTIONS = [
   { value: "0", label: "Asli" },
