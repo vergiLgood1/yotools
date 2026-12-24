@@ -23,9 +23,9 @@ import {
   buildHtmlFromPages,
   buildMarkdownFromPages,
   extractPdfTextPages,
+  parsePageRanges,
   type PdfTextPage,
-} from "@/lib/pdf-text";
-import { parsePageRanges } from "@/lib/pdf-tools";
+} from "@yotools/pdf";
 
 type ExportFormat = "markdown" | "html";
 

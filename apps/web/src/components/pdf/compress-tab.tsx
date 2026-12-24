@@ -20,7 +20,7 @@ import {
   buildBaseFilename,
   downloadBytes,
 } from "@/lib/client-download";
-import { compressPdfByRasterizing } from "@/lib/pdf-compress";
+import { compressPdfByRasterizing } from "@yotools/pdf";
 import { formatBytes } from "@yotools/shared";
 
 const DPI_OPTIONS = [

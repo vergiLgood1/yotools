@@ -21,9 +21,9 @@ import {
 import {
   buildPlainTextFromPages,
   extractPdfTextPages,
+  parsePageRanges,
   type PdfTextPage,
-} from "@/lib/pdf-text";
-import { parsePageRanges } from "@/lib/pdf-tools";
+} from "@yotools/pdf";
 
 export function PdfToTextTab() {
   const [file, setFile] = React.useState<File | null>(null);

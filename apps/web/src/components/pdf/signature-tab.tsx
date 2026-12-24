@@ -13,7 +13,7 @@ import {
   buildBaseFilename,
   downloadBytes,
 } from "@/lib/client-download";
-import { signPdfBuffer } from "@/lib/pdf-annotate";
+import { signPdfBuffer } from "@yotools/pdf";
 
 export function PdfSignatureTab() {
   const canvasRef = React.useRef<HTMLCanvasElement>(null);

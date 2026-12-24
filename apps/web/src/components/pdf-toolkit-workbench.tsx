@@ -49,17 +49,15 @@ import { PdfToTextTab } from "@/components/pdf/text-tab";
 import { PdfWatermarkTab } from "@/components/pdf/watermark-tab";
 import {
   buildPdfImagesZip,
-  renderPdfPages,
-  type PdfImageFormat,
-  type PdfRenderResult,
-} from "@/lib/pdf-to-image";
-import {
   extractPdfPages,
   imagesToPdf,
   mergePdfBuffers,
   optimizePdfBuffer,
   parsePageRanges,
-} from "@/lib/pdf-tools";
+  renderPdfPages,
+  type PdfImageFormat,
+  type PdfRenderResult,
+} from "@yotools/pdf";
 
 const PDF_IMAGE_DPI_OPTIONS = [
   { value: "72", label: "72 DPI" },

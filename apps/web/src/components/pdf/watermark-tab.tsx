@@ -14,8 +14,7 @@ import {
   buildBaseFilename,
   downloadBytes,
 } from "@/lib/client-download";
-import { addWatermarkAndPageNumbers } from "@/lib/pdf-annotate";
-import { parsePageRanges } from "@/lib/pdf-tools";
+import { addWatermarkAndPageNumbers, parsePageRanges } from "@yotools/pdf";
 
 export function PdfWatermarkTab() {
   const [file, setFile] = React.useState<File | null>(null);

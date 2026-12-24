@@ -19,7 +19,7 @@ import {
   type PdfFormFieldInfo,
   type PdfFormFieldValue,
   type PdfFormInspection,
-} from "@/lib/pdf-form";
+} from "@yotools/pdf";
 
 function getInitialFieldValue(field: PdfFormFieldInfo): PdfFormFieldValue {
   if (field.type === "checkbox") return Boolean(field.value);

@@ -25,11 +25,11 @@ import {
   downloadBytes,
 } from "@/lib/client-download";
 import { formatBytes } from "@yotools/shared";
-import { organizePdfBuffer } from "@/lib/pdf-organizer";
 import {
+  organizePdfBuffer,
   renderPdfThumbnails,
   type PdfThumbnail,
-} from "@/lib/pdf-render";
+} from "@yotools/pdf";
 
 interface OrganizerPage {
   id: string;
