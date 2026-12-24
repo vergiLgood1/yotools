@@ -47,7 +47,7 @@ jobs:
         run: bun test
 
   build:
-    name: Production Build
+    name: Production Builds
     needs: quality
     runs-on: ubuntu-latest
     steps:
@@ -73,8 +73,8 @@ jobs:
       - name: Cache Next.js build
         uses: actions/cache@v4
         with:
-          path: .next/cache
-          key: ${{ runner.os }}-nextjs-${{ hashFiles('**/bun.lock') }}-${{ hashFiles('src/**') }}
+          path: apps/web/.next/cache
+          key: ${{ runner.os }}-nextjs-${{ hashFiles('**/bun.lock', 'apps/web/src/**', 'packages/**') }}
           restore-keys: |
             ${{ runner.os }}-nextjs-${{ hashFiles('**/bun.lock') }}-
             ${{ runner.os }}-nextjs-
@@ -82,4 +82,8 @@ jobs:
       - name: Build Next.js app
         env:
           NEXT_TELEMETRY_DISABLED: "1"
-        run: bun run build
+          API_URL: http://localhost:3001
+        run: bun run build:web
+
+      - name: Build API service
+        run: bun run build:api
