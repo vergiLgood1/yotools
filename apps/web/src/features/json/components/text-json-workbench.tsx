@@ -39,7 +39,7 @@ import {
   minifyJsonString,
   type TextCaseMode,
   transformTextCase,
-} from "@/lib/text-json-tools";
+} from "../lib/text-json-tools";
 
 const SAMPLE_JSON = `{
   "app": "YoTools",

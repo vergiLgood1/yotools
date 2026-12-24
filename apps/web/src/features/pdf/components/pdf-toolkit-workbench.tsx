@@ -39,14 +39,14 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/shared/components/ui
 import { ToggleGroup, ToggleGroupItem } from "@/shared/components/ui/toggle-group";
 import { recordToolUsage } from "@/shared/lib/analytics-tracker";
 import { formatBytes } from "@yotools/shared";
-import { PdfCompressTab } from "@/components/pdf/compress-tab";
-import { PdfFormTab } from "@/components/pdf/form-tab";
-import { PdfMarkdownTab } from "@/components/pdf/markdown-tab";
-import { PdfMergeBookmarksTab } from "@/components/pdf/merge-bookmarks-tab";
-import { PdfOrganizerTab } from "@/components/pdf/organizer-tab";
-import { PdfSignatureTab } from "@/components/pdf/signature-tab";
-import { PdfToTextTab } from "@/components/pdf/text-tab";
-import { PdfWatermarkTab } from "@/components/pdf/watermark-tab";
+import { PdfCompressTab } from "./tabs/compress-tab";
+import { PdfFormTab } from "./tabs/form-tab";
+import { PdfMarkdownTab } from "./tabs/markdown-tab";
+import { PdfMergeBookmarksTab } from "./tabs/merge-bookmarks-tab";
+import { PdfOrganizerTab } from "./tabs/organizer-tab";
+import { PdfSignatureTab } from "./tabs/signature-tab";
+import { PdfToTextTab } from "./tabs/text-tab";
+import { PdfWatermarkTab } from "./tabs/watermark-tab";
 import {
   buildPdfImagesZip,
   extractPdfPages,

@@ -12,7 +12,7 @@ import { recordToolUsage } from "@/shared/lib/analytics-tracker";
 import {
   buildBaseFilename,
   downloadBytes,
-} from "@/lib/client-download";
+} from "../../lib/client-download";
 import {
   fillPdfFormBuffer,
   inspectPdfForm,

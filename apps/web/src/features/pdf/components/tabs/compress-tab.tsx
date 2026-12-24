@@ -19,7 +19,7 @@ import { recordToolUsage } from "@/shared/lib/analytics-tracker";
 import {
   buildBaseFilename,
   downloadBytes,
-} from "@/lib/client-download";
+} from "../../lib/client-download";
 import { compressPdfByRasterizing } from "@yotools/pdf";
 import { formatBytes } from "@yotools/shared";
 

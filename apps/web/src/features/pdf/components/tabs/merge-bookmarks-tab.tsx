@@ -20,7 +20,7 @@ import { recordToolUsage } from "@/shared/lib/analytics-tracker";
 import {
   buildBaseFilename,
   downloadBytes,
-} from "@/lib/client-download";
+} from "../../lib/client-download";
 import { formatBytes } from "@yotools/shared";
 import { mergePdfsWithBookmarks, renderPdfThumbnails } from "@yotools/pdf";
 

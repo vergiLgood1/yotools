@@ -41,7 +41,7 @@ import {
   buildWhatsappUrl,
   buildWifiPayload,
   type WifiEncryption,
-} from "@/lib/qr-studio";
+} from "../lib/qr-studio";
 
 type QrMode = "url" | "wifi" | "whatsapp";
 type QrEcLevel = "L" | "M" | "Q" | "H";

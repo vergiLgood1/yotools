@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { JsonLd } from "@/shared/components/layout/json-ld";
 import { SiteFooter } from "@/shared/components/layout/site-footer";
 import { SiteNavbar } from "@/shared/components/layout/site-navbar";
-import { ToolsDirectory } from "@/components/tools-directory";
+import { ToolsDirectory } from "@/features/tools/components/tools-directory";
 import { Badge } from "@/shared/components/ui/badge";
 import { getSiteUrl } from "@/shared/lib/site-url";
 

@@ -12,7 +12,7 @@ import {
   type HistoryItem,
   MEDIA_KIND_LABELS,
   PLATFORM_LABELS,
-} from "@/lib/downloader-client";
+} from "../lib/downloader-client";
 
 interface DownloaderHistoryProps {
   history: HistoryItem[];

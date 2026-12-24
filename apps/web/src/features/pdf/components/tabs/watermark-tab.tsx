@@ -13,7 +13,7 @@ import { recordToolUsage } from "@/shared/lib/analytics-tracker";
 import {
   buildBaseFilename,
   downloadBytes,
-} from "@/lib/client-download";
+} from "../../lib/client-download";
 import { addWatermarkAndPageNumbers, parsePageRanges } from "@yotools/pdf";
 
 export function PdfWatermarkTab() {

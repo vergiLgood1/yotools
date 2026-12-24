@@ -10,7 +10,7 @@ import {
   rgbToHsl,
   rgbToOklch,
   toPxFromUnit,
-} from "../color-unit-tools";
+} from "../lib/color-unit-tools";
 
 describe("Color & Unit Converter helpers", () => {
   it("parses 3-digit and 6-digit hex colors and converts to HSL/OKLCH", () => {

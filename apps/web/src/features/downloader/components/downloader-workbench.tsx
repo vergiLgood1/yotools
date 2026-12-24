@@ -16,8 +16,8 @@ import {
   XIcon,
 } from "lucide-react";
 import { toast } from "sonner";
-import { DownloaderFormatList } from "@/components/downloader-format-list";
-import { DownloaderHistory } from "@/components/downloader-history";
+import { DownloaderFormatList } from "./downloader-format-list";
+import { DownloaderHistory } from "./downloader-history";
 import { Alert, AlertDescription, AlertTitle } from "@/shared/components/ui/alert";
 import { Badge } from "@/shared/components/ui/badge";
 import { Button } from "@/shared/components/ui/button";
@@ -66,7 +66,7 @@ import {
   MEDIA_KIND_LABELS,
   PLATFORM_LABELS,
   saveExtractionHistory,
-} from "@/lib/downloader-client";
+} from "../lib/downloader-client";
 import { recordToolUsage } from "@/shared/lib/analytics-tracker";
 import type { ExtractedMedia, MediaFormat } from "@yotools/contracts";
 

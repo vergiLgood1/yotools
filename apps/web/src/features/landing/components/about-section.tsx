@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRightIcon, LayersIcon, ShieldCheckIcon } from "lucide-react";
-import { TechStackMarquee } from "@/components/landing/tech-stack-marquee";
+import { TechStackMarquee } from "./tech-stack-marquee";
 
 const PLATFORM_STATS = [
   { value: "4", label: "Kategori utilitas utama" },

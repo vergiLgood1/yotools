@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ImageOptimizerWorkbench } from "@/components/image-optimizer-workbench";
+import { ImageOptimizerWorkbench } from "@/features/image-optimizer/components/image-optimizer-workbench";
 import { ToolPageShell } from "@/shared/components/layout/tool-page-shell";
 
 export const metadata: Metadata = {

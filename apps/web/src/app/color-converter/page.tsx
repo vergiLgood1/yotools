@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ColorUnitWorkbench } from "@/components/color-unit-workbench";
+import { ColorUnitWorkbench } from "@/features/color-converter/components/color-unit-workbench";
 import { ToolPageShell } from "@/shared/components/layout/tool-page-shell";
 
 export const metadata: Metadata = {

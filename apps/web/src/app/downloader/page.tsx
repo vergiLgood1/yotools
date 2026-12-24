@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { DownloaderWorkbench } from "@/components/downloader-workbench";
+import { DownloaderWorkbench } from "@/features/downloader/components/downloader-workbench";
 import { JsonLd } from "@/shared/components/layout/json-ld";
 import { SiteFooter } from "@/shared/components/layout/site-footer";
 import { SiteNavbar } from "@/shared/components/layout/site-navbar";
