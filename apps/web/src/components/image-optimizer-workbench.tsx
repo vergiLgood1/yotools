@@ -29,9 +29,9 @@ import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
 import { Spinner } from "@/components/ui/spinner";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import { formatBytes } from "@yotools/shared";
 import { recordToolUsage } from "@/lib/analytics-tracker";
 import {
-  formatBytes,
   optimizeImageFile,
   type OptimizedImageResult,
   type OutputImageMime,

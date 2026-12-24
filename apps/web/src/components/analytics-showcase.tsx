@@ -41,7 +41,7 @@ import {
   loadUsageAnalytics,
   type UsageAnalyticsSnapshot,
 } from "@/lib/analytics-tracker";
-import { formatBytes } from "@/lib/image-optimizer";
+import { formatBytes } from "@yotools/shared";
 import { TOOLS_CATALOG } from "@/lib/tools-catalog";
 
 interface GithubRepoStats {

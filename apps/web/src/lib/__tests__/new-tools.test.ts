@@ -2,7 +2,6 @@ import { describe, expect, it } from "bun:test";
 import {
   buildOptimizedFilename,
   calculateScaledDimensions,
-  formatBytes,
 } from "../image-optimizer";
 import {
   buildUrlWithUtm,
@@ -59,13 +58,6 @@ describe("QR & Link Studio helpers", () => {
 });
 
 describe("Image Optimizer helpers", () => {
-  it("formats byte sizes cleanly", () => {
-    expect(formatBytes(0)).toBe("0 B");
-    expect(formatBytes(512)).toBe("512 B");
-    expect(formatBytes(1536)).toBe("1.5 KB");
-    expect(formatBytes(2 * 1024 * 1024)).toBe("2.0 MB");
-  });
-
   it("scales dimensions proportionally within maxDimension", () => {
     expect(calculateScaledDimensions(4000, 2000, 1280)).toEqual({
       width: 1280,

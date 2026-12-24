@@ -3,8 +3,7 @@ import type {
   UsageAnalyticsSnapshot,
   ValidatedUsageEvent,
 } from "@yotools/contracts";
-import { formatDateKey } from "@/lib/analytics-tracker";
-import type { ToolItem } from "@/lib/tools-catalog";
+import { formatDateKey, type ToolCatalogItem } from "@yotools/shared";
 
 const TOOLS_HASH_KEY = "yotools:analytics:tools";
 const DAILY_HASH_KEY = "yotools:analytics:daily";
@@ -67,7 +66,7 @@ export function isUpstashConfigured(): boolean {
 
 export function validateUsagePayload(
   payload: unknown,
-  catalog: ToolItem[]
+  catalog: ToolCatalogItem[]
 ): { ok: true; data: ValidatedUsageEvent } | { ok: false; error: string } {
   if (!payload || typeof payload !== "object") {
     return { ok: false, error: "Payload harus berupa objek JSON." };

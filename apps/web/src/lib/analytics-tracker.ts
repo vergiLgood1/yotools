@@ -1,7 +1,8 @@
-import type { ToolItem } from "@/lib/tools-catalog";
 import type { UsageAnalyticsSnapshot } from "@yotools/contracts";
+import { formatDateKey, type ToolCatalogItem } from "@yotools/shared";
 
 export type { ToolUsageEntry, UsageAnalyticsSnapshot } from "@yotools/contracts";
+export { formatDateKey };
 
 export const ANALYTICS_STORAGE_KEY = "yotools_usage_analytics_v1";
 export const ANALYTICS_UPDATED_EVENT = "yotools:analytics-updated";
@@ -102,13 +103,6 @@ function emptySnapshot(): UsageAnalyticsSnapshot {
     features: {},
     hours: {},
   };
-}
-
-export function formatDateKey(date: Date): string {
-  const y = date.getFullYear();
-  const m = String(date.getMonth() + 1).padStart(2, "0");
-  const d = String(date.getDate()).padStart(2, "0");
-  return `${y}-${m}-${d}`;
 }
 
 export function loadUsageAnalytics(): UsageAnalyticsSnapshot {
@@ -220,7 +214,7 @@ export function recordToolUsage(params: {
 }
 
 export function computeAnalyticsSummary(
-  catalog: ToolItem[],
+  catalog: ToolCatalogItem[],
   snapshot: UsageAnalyticsSnapshot,
   referenceDate: Date | null = null
 ): AnalyticsSummary {

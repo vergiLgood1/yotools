@@ -29,7 +29,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Toggle } from "@/components/ui/toggle";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { recordToolUsage } from "@/lib/analytics-tracker";
-import { formatBytes } from "@/lib/image-optimizer";
+import { formatBytes } from "@yotools/shared";
 import {
   cleanTextWhitespace,
   decodeBase64Utf8,

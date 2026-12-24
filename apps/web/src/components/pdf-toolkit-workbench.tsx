@@ -38,7 +38,7 @@ import { Spinner } from "@/components/ui/spinner";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { recordToolUsage } from "@/lib/analytics-tracker";
-import { formatBytes } from "@/lib/image-optimizer";
+import { formatBytes } from "@yotools/shared";
 import { PdfCompressTab } from "@/components/pdf/compress-tab";
 import { PdfFormTab } from "@/components/pdf/form-tab";
 import { PdfMarkdownTab } from "@/components/pdf/markdown-tab";

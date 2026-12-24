@@ -21,7 +21,7 @@ import {
   downloadBytes,
 } from "@/lib/client-download";
 import { compressPdfByRasterizing } from "@/lib/pdf-compress";
-import { formatBytes } from "@/lib/image-optimizer";
+import { formatBytes } from "@yotools/shared";
 
 const DPI_OPTIONS = [
   { value: "96", label: "96 DPI" },

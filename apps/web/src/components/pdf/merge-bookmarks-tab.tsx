@@ -21,7 +21,7 @@ import {
   buildBaseFilename,
   downloadBytes,
 } from "@/lib/client-download";
-import { formatBytes } from "@/lib/image-optimizer";
+import { formatBytes } from "@yotools/shared";
 import { mergePdfsWithBookmarks } from "@/lib/pdf-merge";
 import { renderPdfThumbnails } from "@/lib/pdf-render";
 

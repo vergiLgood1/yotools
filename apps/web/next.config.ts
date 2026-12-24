@@ -10,7 +10,7 @@ const nextConfig: NextConfig = {
   },
   cacheComponents: true,
   partialPrefetching: true,
-  transpilePackages: ["@yotools/contracts"],
+  transpilePackages: ["@yotools/contracts", "@yotools/shared"],
   turbopack: {
     rules: {
       "*.css": {

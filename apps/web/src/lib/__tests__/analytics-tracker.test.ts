@@ -1,10 +1,9 @@
 import { describe, expect, it } from "bun:test";
+import { formatDateKey, TOOLS_CATALOG } from "@yotools/shared";
 import {
   computeAnalyticsSummary,
-  formatDateKey,
   type UsageAnalyticsSnapshot,
 } from "../analytics-tracker";
-import { TOOLS_CATALOG } from "../tools-catalog";
 import {
   parseUpstashHashesToSnapshot,
   validateUsagePayload,
