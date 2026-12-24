@@ -1,0 +1,20 @@
+{
+  "name": "@yotools/api",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "bun --watch src/index.ts",
+    "start": "bun src/index.ts",
+    "build": "bun build src/index.ts --target=bun --outdir=dist",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@upstash/redis": "^1.41.1",
+    "@yotools/contracts": "workspace:*",
+    "@yotools/extractors": "workspace:*",
+    "@yotools/shared": "workspace:*"
+  },
+  "devDependencies": {
+    "@yotools/config": "workspace:*"
+  }
+}

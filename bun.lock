@@ -12,6 +12,19 @@
         "typescript": "^5",
       },
     },
+    "apps/api": {
+      "name": "@yotools/api",
+      "version": "0.1.0",
+      "dependencies": {
+        "@upstash/redis": "^1.41.1",
+        "@yotools/contracts": "workspace:*",
+        "@yotools/extractors": "workspace:*",
+        "@yotools/shared": "workspace:*",
+      },
+      "devDependencies": {
+        "@yotools/config": "workspace:*",
+      },
+    },
     "apps/web": {
       "name": "@yotools/web",
       "version": "0.1.0",
@@ -468,6 +481,8 @@
     "@upstash/redis": ["@upstash/redis@1.41.1", "", { "dependencies": { "uncrypto": "^0.1.3" } }, "sha512-HT5ixMRbylOM058GETYbh1DKV0Q5qL5bRf7YpOzpp3VR2YZNoYqsWznPvFWNFQEBTPcGANWoCDvA1+M2f6ub4w=="],
 
     "@vercel/analytics": ["@vercel/analytics@2.0.1", "", { "peerDependencies": { "@remix-run/react": "^2", "@sveltejs/kit": "^1 || ^2", "next": ">= 13", "nuxt": ">= 3", "react": "^18 || ^19 || ^19.0.0-rc", "svelte": ">= 4", "vue": "^3", "vue-router": "^4" }, "optionalPeers": ["@remix-run/react", "@sveltejs/kit", "next", "nuxt", "react", "svelte", "vue", "vue-router"] }, "sha512-MTQG6V9qQrt1tsDeF+2Uoo5aPjqbVPys1xvnIftXSJYG2SrwXRHnqEvVoYID7BTruDz4lCd2Z7rM1BdkUehk2g=="],
+
+    "@yotools/api": ["@yotools/api@workspace:apps/api"],
 
     "@yotools/config": ["@yotools/config@workspace:packages/config"],
 
