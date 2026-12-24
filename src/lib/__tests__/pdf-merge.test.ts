@@ -30,6 +30,11 @@ describe("mergePdfsWithBookmarks", () => {
 
     const doc = await PDFDocument.load(merged.bytes);
     expect(doc.getPageCount()).toBe(3);
+    for (const page of doc.getPages()) {
+      const { width, height } = page.getSize();
+      expect(width).toBeCloseTo(595.28, 2);
+      expect(height).toBeCloseTo(841.89, 2);
+    }
 
     const outlines = doc.catalog.lookup(PDFName.of("Outlines"), PDFDict);
     expect(outlines.lookup(PDFName.of("Count"), PDFNumber).asNumber()).toBe(2);

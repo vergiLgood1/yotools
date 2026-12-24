@@ -492,7 +492,8 @@ export function PdfToolkitWorkbench() {
                     Pilih beberapa berkas PDF untuk digabungkan
                   </p>
                   <p className="text-xs text-muted-foreground">
-                    Atur urutan berkas sebelum menggabungkan.
+                    Atur urutan berkas sebelum menggabungkan. Semua halaman
+                    ditempatkan dalam wadah A4.
                   </p>
                 </div>
               </div>

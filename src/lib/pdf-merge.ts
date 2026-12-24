@@ -4,6 +4,7 @@ import {
   PDFName,
   type PDFPage,
 } from "pdf-lib";
+import { addPdfPageOnA4 } from "./pdf-a4";
 
 export interface MergeBookmarkInput {
   bytes: ArrayBuffer;
@@ -75,21 +76,20 @@ export async function mergePdfsWithBookmarks(
     const sourcePages = source.getPages();
     if (sourcePages.length === 0) continue;
 
-    const copiedPages = await merged.copyPages(
-      source,
-      source.getPageIndices()
-    );
-    const startIndex = merged.getPageCount();
-    for (const page of copiedPages) {
-      merged.addPage(page);
+    let startPage: PDFPage | null = null;
+    for (const page of sourcePages) {
+      const outputPage = await addPdfPageOnA4(merged, page);
+      if (!startPage) startPage = outputPage;
     }
 
     const title =
       input.title?.trim() || `Dokumen ${index + 1}`;
-    bookmarks.push({
-      title,
-      page: merged.getPage(startIndex),
-    });
+    if (startPage) {
+      bookmarks.push({
+        title,
+        page: startPage,
+      });
+    }
   }
 
   if (merged.getPageCount() === 0) {

@@ -1,4 +1,5 @@
 import { PDFDocument } from "pdf-lib";
+import { addPdfPageOnA4 } from "./pdf-a4";
 
 export function parsePageRanges(rawInput: string, totalPages: number): number[] {
   const trimmed = rawInput.trim();
@@ -58,9 +59,8 @@ export async function mergePdfBuffers(buffers: ArrayBuffer[]): Promise<Uint8Arra
 
   for (const buffer of buffers) {
     const doc = await PDFDocument.load(buffer);
-    const copiedPages = await merged.copyPages(doc, doc.getPageIndices());
-    for (const page of copiedPages) {
-      merged.addPage(page);
+    for (const page of doc.getPages()) {
+      await addPdfPageOnA4(merged, page);
     }
   }
 

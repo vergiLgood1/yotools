@@ -97,6 +97,11 @@ describe("PDF Toolkit helpers", () => {
     const mergedBytes = await mergePdfBuffers([pdfA, pdfB]);
     const mergedDoc = await PDFDocument.load(mergedBytes);
     expect(mergedDoc.getPageCount()).toBe(5);
+    for (const page of mergedDoc.getPages()) {
+      const { width, height } = page.getSize();
+      expect(width).toBeCloseTo(595.28, 2);
+      expect(height).toBeCloseTo(841.89, 2);
+    }
 
     const extracted = await extractPdfPages(mergedBytes.slice().buffer, "2-4");
     expect(extracted.pageCount).toBe(3);

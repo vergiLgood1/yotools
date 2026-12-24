@@ -184,6 +184,7 @@ export function PdfMergeBookmarksTab() {
             </p>
             <p className="text-xs text-muted-foreground">
               Setiap berkas menjadi satu bookmark di panel navigasi PDF hasil.
+              Semua halaman ditempatkan dalam wadah A4.
             </p>
           </div>
         </div>
