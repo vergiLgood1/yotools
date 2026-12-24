@@ -2,7 +2,7 @@ import type {
   ExtractedMedia,
   MediaFormat,
   MediaPlatform,
-} from "@/lib/extractors/types";
+} from "@yotools/contracts";
 
 const HISTORY_STORAGE_KEY = "yotools:recent-extractions:v1";
 

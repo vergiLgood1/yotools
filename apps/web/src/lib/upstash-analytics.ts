@@ -1,8 +1,9 @@
 import { Redis } from "@upstash/redis";
-import {
-  formatDateKey,
-  type UsageAnalyticsSnapshot,
-} from "@/lib/analytics-tracker";
+import type {
+  UsageAnalyticsSnapshot,
+  ValidatedUsageEvent,
+} from "@yotools/contracts";
+import { formatDateKey } from "@/lib/analytics-tracker";
 import type { ToolItem } from "@/lib/tools-catalog";
 
 const TOOLS_HASH_KEY = "yotools:analytics:tools";
@@ -13,14 +14,6 @@ const HOURS_HASH_KEY = "yotools:analytics:hours";
 const MAX_ITEMS_PER_EVENT = 500;
 const MAX_BYTES_SAVED_PER_EVENT = 500 * 1024 * 1024; // 500 MB
 const FEATURE_KEY_PATTERN = /^[a-z0-9:_-]{2,48}$/;
-
-export interface ValidatedUsageEvent {
-  toolId: string;
-  itemsProcessed: number;
-  bytesSaved: number;
-  feature?: string;
-  hour?: number;
-}
 
 function resolveUpstashCredentials(): { url: string; token: string } | null {
   const url = (

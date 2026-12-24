@@ -1,22 +1,10 @@
 import type { ToolItem } from "@/lib/tools-catalog";
+import type { UsageAnalyticsSnapshot } from "@yotools/contracts";
+
+export type { ToolUsageEntry, UsageAnalyticsSnapshot } from "@yotools/contracts";
 
 export const ANALYTICS_STORAGE_KEY = "yotools_usage_analytics_v1";
 export const ANALYTICS_UPDATED_EVENT = "yotools:analytics-updated";
-
-export interface ToolUsageEntry {
-  count: number;
-  itemsProcessed: number;
-  bytesSaved: number;
-  lastUsedAt: number;
-}
-
-export interface UsageAnalyticsSnapshot {
-  version: 1;
-  tools: Record<string, ToolUsageEntry>;
-  daily: Record<string, number>;
-  features: Record<string, number>;
-  hours: Record<string, number>;
-}
 
 export interface TopToolStat {
   id: string;

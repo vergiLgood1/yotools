@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { Spinner } from "@/components/ui/spinner";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import type { MediaFormat, MediaType } from "@/lib/extractors/types";
+import type { MediaFormat, MediaType } from "@yotools/contracts";
 import { cn } from "@/lib/utils";
 
 function FormatTypeIcon({ type }: { type: MediaType }) {

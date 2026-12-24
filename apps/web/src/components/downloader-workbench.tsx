@@ -68,7 +68,7 @@ import {
   saveExtractionHistory,
 } from "@/lib/downloader-client";
 import { recordToolUsage } from "@/lib/analytics-tracker";
-import type { ExtractedMedia, MediaFormat } from "@/lib/extractors/types";
+import type { ExtractedMedia, MediaFormat } from "@yotools/contracts";
 
 const SUPPORTED_BADGES = [
   "Facebook",

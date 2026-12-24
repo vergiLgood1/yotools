@@ -17,6 +17,7 @@ import {
   TrendingUpIcon,
   TrophyIcon,
 } from "lucide-react";
+import type { AnalyticsMode } from "@yotools/contracts";
 import { Badge } from "@/components/ui/badge";
 import {
   Card,
@@ -58,7 +59,7 @@ const EMPTY_SNAPSHOT: UsageAnalyticsSnapshot = {
   hours: {},
 };
 
-export type AnalyticsMode = "global" | "local";
+export type { AnalyticsMode } from "@yotools/contracts";
 
 export function useYoToolsAnalytics() {
   const [snapshot, setSnapshot] =
