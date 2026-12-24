@@ -3,7 +3,7 @@
 import { Marquee as ArkMarquee } from "@ark-ui/react/marquee";
 import type React from "react";
 import { useEffect, useRef } from "react";
-import { cn } from "@/lib/utils";
+import { cn } from "@/shared/lib/utils";
 
 interface MarqueeProps
   extends Omit<React.ComponentProps<typeof ArkMarquee.Root>, "side"> {

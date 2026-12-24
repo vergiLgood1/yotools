@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { JsonLd } from "@/components/json-ld";
+import { JsonLd } from "@/shared/components/layout/json-ld";
 import { AboutSection } from "@/components/landing/about-section";
 import { AnalyticsShowcaseSection } from "@/components/landing/analytics-showcase-section";
 import { CategoryShowcase } from "@/components/landing/category-showcase";
@@ -8,9 +8,9 @@ import { HeroSection } from "@/components/landing/hero-section";
 import { HowItWorksSection } from "@/components/landing/how-it-works-section";
 import { TestimonialsMarqueeSection } from "@/components/landing/testimonials-section";
 import { ToolsCatalogSection } from "@/components/landing/tools-catalog-section";
-import { SiteFooter } from "@/components/site-footer";
-import { SiteNavbar } from "@/components/site-navbar";
-import { getSiteUrl } from "@/lib/site-url";
+import { SiteFooter } from "@/shared/components/layout/site-footer";
+import { SiteNavbar } from "@/shared/components/layout/site-navbar";
+import { getSiteUrl } from "@/shared/lib/site-url";
 
 export const metadata: Metadata = {
   alternates: {

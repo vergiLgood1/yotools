@@ -3,7 +3,7 @@ import { formatDateKey, TOOLS_CATALOG } from "@yotools/shared";
 import {
   computeAnalyticsSummary,
   type UsageAnalyticsSnapshot,
-} from "../analytics-tracker";
+} from "../lib/analytics-tracker";
 
 describe("Analytics tracker & summary", () => {
   it("computes empty usage summary accurately from catalog", () => {

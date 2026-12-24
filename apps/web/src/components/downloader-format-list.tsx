@@ -4,13 +4,13 @@ import {
   ImageIcon,
   MusicIcon,
 } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Progress } from "@/components/ui/progress";
-import { Spinner } from "@/components/ui/spinner";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Badge } from "@/shared/components/ui/badge";
+import { Button } from "@/shared/components/ui/button";
+import { Progress } from "@/shared/components/ui/progress";
+import { Spinner } from "@/shared/components/ui/spinner";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/shared/components/ui/tabs";
 import type { MediaFormat, MediaType } from "@yotools/contracts";
-import { cn } from "@/lib/utils";
+import { cn } from "@/shared/lib/utils";
 
 function FormatTypeIcon({ type }: { type: MediaType }) {
   if (type === "video") return <FilmIcon />;

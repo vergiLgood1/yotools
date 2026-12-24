@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { JsonLd } from "@/components/json-ld";
-import { SiteFooter } from "@/components/site-footer";
-import { SiteNavbar } from "@/components/site-navbar";
+import { JsonLd } from "@/shared/components/layout/json-ld";
+import { SiteFooter } from "@/shared/components/layout/site-footer";
+import { SiteNavbar } from "@/shared/components/layout/site-navbar";
 import { ToolsDirectory } from "@/components/tools-directory";
-import { Badge } from "@/components/ui/badge";
-import { getSiteUrl } from "@/lib/site-url";
+import { Badge } from "@/shared/components/ui/badge";
+import { getSiteUrl } from "@/shared/lib/site-url";
 
 export const metadata: Metadata = {
   title: "Katalog Tools",

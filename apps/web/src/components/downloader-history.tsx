@@ -1,13 +1,13 @@
 import { HistoryIcon, Trash2Icon } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { Badge } from "@/shared/components/ui/badge";
+import { Button } from "@/shared/components/ui/button";
 import {
   Card,
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card";
-import { Separator } from "@/components/ui/separator";
+} from "@/shared/components/ui/card";
+import { Separator } from "@/shared/components/ui/separator";
 import {
   type HistoryItem,
   MEDIA_KIND_LABELS,

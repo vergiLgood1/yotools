@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { TextJsonWorkbench } from "@/components/text-json-workbench";
-import { ToolPageShell } from "@/components/tool-page-shell";
+import { ToolPageShell } from "@/shared/components/layout/tool-page-shell";
 
 export const metadata: Metadata = {
   title: "Text & JSON Formatter",

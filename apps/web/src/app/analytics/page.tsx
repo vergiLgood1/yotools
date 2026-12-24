@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { AnalyticsShowcase } from "@/components/analytics-showcase";
-import { ToolPageShell } from "@/components/tool-page-shell";
+import { ToolPageShell } from "@/shared/components/layout/tool-page-shell";
 
 export const metadata: Metadata = {
   title: "Analytics Showcase",

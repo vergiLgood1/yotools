@@ -1,8 +1,8 @@
 "use client";
 
-import { Marquee, MarqueeContent, MarqueeItem } from "@/components/ui/marquee";
-import { TECH_STACK_ITEMS } from "@/lib/landing-data";
-import { cn } from "@/lib/utils";
+import { Marquee, MarqueeContent, MarqueeItem } from "@/shared/components/ui/marquee";
+import { TECH_STACK_ITEMS } from "@/shared/data/landing-data";
+import { cn } from "@/shared/lib/utils";
 
 export function TechStackMarquee() {
   return (

@@ -1,7 +1,7 @@
 "use client";
 
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { Badge } from "@/shared/components/ui/badge";
+import { Button } from "@/shared/components/ui/button";
 import {
   Card,
   CardContent,
@@ -9,7 +9,7 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card";
+} from "@/shared/components/ui/card";
 import {
   Empty,
   EmptyContent,
@@ -17,22 +17,22 @@ import {
   EmptyHeader,
   EmptyMedia,
   EmptyTitle,
-} from "@/components/ui/empty";
+} from "@/shared/components/ui/empty";
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupButton,
   InputGroupInput,
-} from "@/components/ui/input-group";
-import { Separator } from "@/components/ui/separator";
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+} from "@/shared/components/ui/input-group";
+import { Separator } from "@/shared/components/ui/separator";
+import { Tabs, TabsList, TabsTrigger } from "@/shared/components/ui/tabs";
+import { ToggleGroup, ToggleGroupItem } from "@/shared/components/ui/toggle-group";
 import {
   TOOL_CATEGORIES,
   TOOLS_CATALOG,
   type ToolCategoryId,
   type ToolStatus,
-} from "@/lib/tools-catalog";
+} from "@/shared/data/tools-catalog";
 import {
   ArrowRightIcon,
   SearchIcon,

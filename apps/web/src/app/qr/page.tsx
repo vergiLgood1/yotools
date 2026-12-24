@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { QrStudioWorkbench } from "@/components/qr-studio-workbench";
-import { ToolPageShell } from "@/components/tool-page-shell";
+import { ToolPageShell } from "@/shared/components/layout/tool-page-shell";
 
 export const metadata: Metadata = {
   title: "QR & Link Studio",

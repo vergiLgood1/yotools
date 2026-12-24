@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { ArrowRightIcon } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { TOOLS_CATALOG } from "@/lib/tools-catalog";
+import { Badge } from "@/shared/components/ui/badge";
+import { Button } from "@/shared/components/ui/button";
+import { TOOLS_CATALOG } from "@/shared/data/tools-catalog";
 
 export function ToolsCatalogSection() {
   return (

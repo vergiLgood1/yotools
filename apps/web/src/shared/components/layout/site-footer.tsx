@@ -1,6 +1,6 @@
-import { BrandLogo } from "@/components/brand-logo";
-import { Button } from "@/components/ui/button";
-import { SITE_NAV_LINKS } from "@/lib/site-navigation";
+import { BrandLogo } from "@/shared/components/layout/brand-logo";
+import { Button } from "@/shared/components/ui/button";
+import { SITE_NAV_LINKS } from "@/shared/data/site-navigation";
 import Image from "next/image";
 import Link from "next/link";
 

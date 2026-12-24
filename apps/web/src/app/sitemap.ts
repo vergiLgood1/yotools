@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { getSiteUrl } from "@/lib/site-url";
+import { getSiteUrl } from "@/shared/lib/site-url";
 
 const LAST_MODIFIED = new Date("2026-12-04T00:00:00.000Z");
 

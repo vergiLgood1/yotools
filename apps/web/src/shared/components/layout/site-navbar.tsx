@@ -1,10 +1,10 @@
 "use client";
 
-import { BrandLogo } from "@/components/brand-logo";
-import { ThemeToggle } from "@/components/theme-toggle";
-import { Button } from "@/components/ui/button";
-import { SITE_NAV_LINKS } from "@/lib/site-navigation";
-import { cn } from "@/lib/utils";
+import { BrandLogo } from "@/shared/components/layout/brand-logo";
+import { ThemeToggle } from "@/shared/components/layout/theme-toggle";
+import { Button } from "@/shared/components/ui/button";
+import { SITE_NAV_LINKS } from "@/shared/data/site-navigation";
+import { cn } from "@/shared/lib/utils";
 import { StarIcon } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";

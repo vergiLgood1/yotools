@@ -2,11 +2,11 @@
 
 import { useState } from "react";
 import { SparklesIcon } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader } from "@/components/ui/card";
-import { PROCESS_STEPS } from "@/lib/landing-data";
-import { cn } from "@/lib/utils";
+import { Badge } from "@/shared/components/ui/badge";
+import { Button } from "@/shared/components/ui/button";
+import { Card, CardContent, CardHeader } from "@/shared/components/ui/card";
+import { PROCESS_STEPS } from "@/shared/data/landing-data";
+import { cn } from "@/shared/lib/utils";
 
 export function HowItWorksSection() {
   const [activeStep, setActiveStep] = useState(0);

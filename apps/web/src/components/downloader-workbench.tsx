@@ -18,9 +18,9 @@ import {
 import { toast } from "sonner";
 import { DownloaderFormatList } from "@/components/downloader-format-list";
 import { DownloaderHistory } from "@/components/downloader-history";
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { Alert, AlertDescription, AlertTitle } from "@/shared/components/ui/alert";
+import { Badge } from "@/shared/components/ui/badge";
+import { Button } from "@/shared/components/ui/button";
 import {
   Card,
   CardContent,
@@ -28,7 +28,7 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card";
+} from "@/shared/components/ui/card";
 import {
   Empty,
   EmptyContent,
@@ -36,27 +36,27 @@ import {
   EmptyHeader,
   EmptyMedia,
   EmptyTitle,
-} from "@/components/ui/empty";
+} from "@/shared/components/ui/empty";
 import {
   Field,
   FieldDescription,
   FieldError,
   FieldGroup,
   FieldLabel,
-} from "@/components/ui/field";
+} from "@/shared/components/ui/field";
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupButton,
   InputGroupInput,
-} from "@/components/ui/input-group";
-import { Skeleton } from "@/components/ui/skeleton";
-import { Spinner } from "@/components/ui/spinner";
+} from "@/shared/components/ui/input-group";
+import { Skeleton } from "@/shared/components/ui/skeleton";
+import { Spinner } from "@/shared/components/ui/spinner";
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@/components/ui/tooltip";
+} from "@/shared/components/ui/tooltip";
 import {
   clearExtractionHistory,
   downloadMediaToDevice,
@@ -67,7 +67,7 @@ import {
   PLATFORM_LABELS,
   saveExtractionHistory,
 } from "@/lib/downloader-client";
-import { recordToolUsage } from "@/lib/analytics-tracker";
+import { recordToolUsage } from "@/shared/lib/analytics-tracker";
 import type { ExtractedMedia, MediaFormat } from "@yotools/contracts";
 
 const SUPPORTED_BADGES = [

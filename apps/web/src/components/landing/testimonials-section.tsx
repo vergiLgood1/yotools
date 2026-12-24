@@ -1,10 +1,10 @@
 "use client";
 
 import { StarIcon } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
-import { Card, CardContent, CardFooter } from "@/components/ui/card";
-import { Marquee, MarqueeContent, MarqueeItem } from "@/components/ui/marquee";
-import { TESTIMONIALS } from "@/lib/landing-data";
+import { Badge } from "@/shared/components/ui/badge";
+import { Card, CardContent, CardFooter } from "@/shared/components/ui/card";
+import { Marquee, MarqueeContent, MarqueeItem } from "@/shared/components/ui/marquee";
+import { TESTIMONIALS } from "@/shared/data/landing-data";
 
 export function TestimonialsMarqueeSection() {
   return (

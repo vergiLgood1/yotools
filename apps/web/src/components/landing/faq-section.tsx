@@ -7,11 +7,11 @@ import {
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
-} from "@/components/ui/accordion";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { FAQ_ITEMS } from "@/lib/landing-data";
+} from "@/shared/components/ui/accordion";
+import { Badge } from "@/shared/components/ui/badge";
+import { Button } from "@/shared/components/ui/button";
+import { Card, CardContent } from "@/shared/components/ui/card";
+import { FAQ_ITEMS } from "@/shared/data/landing-data";
 
 export function FaqSection() {
   return (

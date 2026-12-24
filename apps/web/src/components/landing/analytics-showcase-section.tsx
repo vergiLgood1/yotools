@@ -8,11 +8,11 @@ import {
   ShieldCheckIcon,
   TrophyIcon,
 } from "lucide-react";
-import { useYoToolsAnalytics } from "@/components/analytics-showcase";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { Progress } from "@/components/ui/progress";
+import { useYoToolsAnalytics } from "@/shared/hooks/use-yotools-analytics";
+import { Badge } from "@/shared/components/ui/badge";
+import { Button } from "@/shared/components/ui/button";
+import { Card, CardContent } from "@/shared/components/ui/card";
+import { Progress } from "@/shared/components/ui/progress";
 import { formatBytes } from "@yotools/shared";
 
 export function AnalyticsShowcaseSection() {

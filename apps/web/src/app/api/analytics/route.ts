@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { TOOLS_CATALOG } from "@/lib/tools-catalog";
+import { TOOLS_CATALOG } from "@/shared/data/tools-catalog";
 import {
   fetchGlobalUsageFromUpstash,
   isUpstashConfigured,

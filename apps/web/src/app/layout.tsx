@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Lora } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
-import { SmoothScrollProvider } from "@/components/smooth-scroll-provider";
-import { ThemeProvider } from "@/components/theme-provider";
-import { Toaster } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import { getMetadataBase } from "@/lib/site-url";
+import { SmoothScrollProvider } from "@/shared/components/layout/smooth-scroll-provider";
+import { ThemeProvider } from "@/shared/components/layout/theme-provider";
+import { Toaster } from "@/shared/components/ui/sonner";
+import { TooltipProvider } from "@/shared/components/ui/tooltip";
+import { getMetadataBase } from "@/shared/lib/site-url";
 import "./globals.css";
 
 const geistSans = Geist({

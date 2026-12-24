@@ -17,32 +17,25 @@ import {
   TrendingUpIcon,
   TrophyIcon,
 } from "lucide-react";
-import type { AnalyticsMode } from "@yotools/contracts";
-import { Badge } from "@/components/ui/badge";
+import { Badge } from "@/shared/components/ui/badge";
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card";
+} from "@/shared/components/ui/card";
 import {
   Empty,
   EmptyDescription,
   EmptyHeader,
   EmptyMedia,
   EmptyTitle,
-} from "@/components/ui/empty";
-import { Progress } from "@/components/ui/progress";
-import { Separator } from "@/components/ui/separator";
-import {
-  ANALYTICS_UPDATED_EVENT,
-  computeAnalyticsSummary,
-  loadUsageAnalytics,
-  type UsageAnalyticsSnapshot,
-} from "@/lib/analytics-tracker";
+} from "@/shared/components/ui/empty";
+import { Progress } from "@/shared/components/ui/progress";
+import { Separator } from "@/shared/components/ui/separator";
 import { formatBytes } from "@yotools/shared";
-import { TOOLS_CATALOG } from "@/lib/tools-catalog";
+import { useYoToolsAnalytics } from "@/shared/hooks/use-yotools-analytics";
 
 interface GithubRepoStats {
   stars: number;
@@ -51,70 +44,7 @@ interface GithubRepoStats {
   pushedAt: string | null;
 }
 
-const EMPTY_SNAPSHOT: UsageAnalyticsSnapshot = {
-  version: 1,
-  tools: {},
-  daily: {},
-  features: {},
-  hours: {},
-};
-
 export type { AnalyticsMode } from "@yotools/contracts";
-
-export function useYoToolsAnalytics() {
-  const [snapshot, setSnapshot] =
-    React.useState<UsageAnalyticsSnapshot>(EMPTY_SNAPSHOT);
-  const [mode, setMode] = React.useState<AnalyticsMode>("local");
-  const [referenceDate, setReferenceDate] = React.useState<Date | null>(null);
-  const [hydrated, setHydrated] = React.useState(false);
-
-  React.useEffect(() => {
-    let active = true;
-
-    const loadAll = async () => {
-      const localSnapshot = loadUsageAnalytics();
-      if (active) {
-        setSnapshot(localSnapshot);
-        setReferenceDate(new Date());
-        setHydrated(true);
-      }
-
-      try {
-        const res = await fetch("/api/analytics", { cache: "no-store" });
-        if (!res.ok) return;
-        const data = (await res.json()) as {
-          mode?: AnalyticsMode;
-          snapshot?: UsageAnalyticsSnapshot | null;
-        };
-        if (active && data.mode === "global" && data.snapshot) {
-          setSnapshot(data.snapshot);
-          setMode("global");
-        }
-      } catch {
-        // Keep localStorage fallback silently
-      }
-    };
-
-    void loadAll();
-    const onLocalSync = () => {
-      void loadAll();
-    };
-    window.addEventListener(ANALYTICS_UPDATED_EVENT, onLocalSync);
-    window.addEventListener("storage", onLocalSync);
-    return () => {
-      active = false;
-      window.removeEventListener(ANALYTICS_UPDATED_EVENT, onLocalSync);
-      window.removeEventListener("storage", onLocalSync);
-    };
-  }, []);
-
-  const summary = React.useMemo(
-    () => computeAnalyticsSummary(TOOLS_CATALOG, snapshot, referenceDate),
-    [referenceDate, snapshot]
-  );
-
-  return { summary, hydrated, mode };
-}
 
 export function AnalyticsShowcase() {
   const { summary, hydrated, mode } = useYoToolsAnalytics();
