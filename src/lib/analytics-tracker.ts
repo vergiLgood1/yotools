@@ -82,6 +82,8 @@ const FEATURE_LABELS: Record<string, string> = {
   "pdf:merge": "Gabung PDF",
   "pdf:split": "Pisah PDF",
   "pdf:images": "Gambar → PDF",
+  "pdf:png": "PDF → PNG",
+  "pdf:jpeg": "PDF → JPG",
   "pdf:optimize": "Optimasi PDF",
   "json:json": "JSON Formatter",
   "json:codec": "Base64 & URL",

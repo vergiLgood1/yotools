@@ -6,6 +6,7 @@ import {
   ArrowDownIcon,
   ArrowUpIcon,
   DownloadIcon,
+  FileImageIcon,
   FileTextIcon,
   ImagePlusIcon,
   LayersIcon,
@@ -26,16 +27,31 @@ import {
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Progress } from "@/components/ui/progress";
 import { Spinner } from "@/components/ui/spinner";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { recordToolUsage } from "@/lib/analytics-tracker";
 import { formatBytes } from "@/lib/image-optimizer";
+import {
+  buildPdfImagesZip,
+  renderPdfPages,
+  type PdfImageFormat,
+  type PdfRenderResult,
+} from "@/lib/pdf-to-image";
 import {
   extractPdfPages,
   imagesToPdf,
   mergePdfBuffers,
   optimizePdfBuffer,
+  parsePageRanges,
 } from "@/lib/pdf-tools";
+
+const PDF_IMAGE_DPI_OPTIONS = [
+  { value: "72", label: "72 DPI" },
+  { value: "150", label: "150 DPI" },
+  { value: "300", label: "300 DPI" },
+] as const;
 
 function triggerPdfDownload(bytes: Uint8Array, filename: string) {
   const copy = new Uint8Array(bytes);
@@ -65,6 +81,23 @@ export function PdfToolkitWorkbench() {
   // Images to PDF state
   const [imageFiles, setImageFiles] = React.useState<File[]>([]);
 
+  // PDF to Images state
+  const [pdfImageFile, setPdfImageFile] = React.useState<File | null>(null);
+  const [pdfImageTotalPages, setPdfImageTotalPages] = React.useState<
+    number | null
+  >(null);
+  const [pdfImageRanges, setPdfImageRanges] = React.useState("");
+  const [pdfImageFormat, setPdfImageFormat] =
+    React.useState<PdfImageFormat>("png");
+  const [pdfImageDpi, setPdfImageDpi] = React.useState<string>("150");
+  const [pdfImageResults, setPdfImageResults] = React.useState<
+    PdfRenderResult[]
+  >([]);
+  const [pdfImageProgress, setPdfImageProgress] = React.useState<{
+    completed: number;
+    total: number;
+  } | null>(null);
+
   // Optimize PDF state
   const [optimizeFile, setOptimizeFile] = React.useState<File | null>(null);
   const [optimizeResult, setOptimizeResult] = React.useState<{
@@ -72,6 +105,14 @@ export function PdfToolkitWorkbench() {
     optimizedSize: number;
     pageCount: number;
   } | null>(null);
+
+  React.useEffect(() => {
+    return () => {
+      for (const item of pdfImageResults) {
+        URL.revokeObjectURL(item.previewUrl);
+      }
+    };
+  }, [pdfImageResults]);
 
   const handleAddMergeFiles = (incoming: FileList | null) => {
     if (!incoming) return;
@@ -200,6 +241,99 @@ export function PdfToolkitWorkbench() {
     }
   };
 
+  const handleSelectPdfImageFile = async (incoming: FileList | null) => {
+    const file = incoming?.[0];
+    if (!file) return;
+
+    try {
+      const buf = await file.arrayBuffer();
+      const doc = await PDFDocument.load(buf);
+      const count = doc.getPageCount();
+      setPdfImageFile(file);
+      setPdfImageTotalPages(count);
+      setPdfImageRanges(`1-${count}`);
+      setPdfImageResults([]);
+    } catch {
+      toast.error("Berkas PDF tidak dapat dibaca atau terenkripsi.");
+    }
+  };
+
+  const handlePdfToImagesSubmit = async () => {
+    if (!pdfImageFile || !pdfImageTotalPages) return;
+
+    setIsBusy(true);
+    setPdfImageProgress(null);
+    try {
+      const buf = await pdfImageFile.arrayBuffer();
+      const indices = parsePageRanges(
+        pdfImageRanges.trim() || `1-${pdfImageTotalPages}`,
+        pdfImageTotalPages
+      );
+      setPdfImageProgress({ completed: 0, total: indices.length });
+
+      const results = await renderPdfPages({
+        pdfBytes: new Uint8Array(buf),
+        pageIndices: indices,
+        baseName: pdfImageFile.name,
+        totalPages: pdfImageTotalPages,
+        format: pdfImageFormat,
+        dpi: Number(pdfImageDpi),
+        onProgress: (completed, total) =>
+          setPdfImageProgress({ completed, total }),
+      });
+
+      setPdfImageResults(results);
+      recordToolUsage({
+        toolId: "pdf-toolkit",
+        itemsProcessed: results.length,
+        feature: `pdf:${pdfImageFormat}`,
+      });
+      toast.success(
+        `${results.length} halaman berhasil dikonversi ke ${pdfImageFormat === "png" ? "PNG" : "JPG"}.`
+      );
+    } catch (error) {
+      toast.error(
+        error instanceof Error
+          ? error.message
+          : "Gagal mengonversi PDF menjadi gambar."
+      );
+    } finally {
+      setIsBusy(false);
+      setPdfImageProgress(null);
+    }
+  };
+
+  const handleDownloadPdfImage = (item: PdfRenderResult) => {
+    const link = document.createElement("a");
+    link.href = item.previewUrl;
+    link.download = item.filename;
+    link.click();
+  };
+
+  const handleDownloadPdfImagesZip = async () => {
+    if (pdfImageResults.length === 0) return;
+
+    setIsBusy(true);
+    try {
+      const zipBlob = await buildPdfImagesZip(pdfImageResults);
+      const url = URL.createObjectURL(zipBlob);
+      const link = document.createElement("a");
+      const baseName =
+        pdfImageFile?.name.replace(/\.pdf$/i, "") || "yotools-pdf";
+      link.href = url;
+      link.download = `${baseName}-gambar.zip`;
+      link.click();
+      URL.revokeObjectURL(url);
+      toast.success("Arsip ZIP berhasil diunduh.");
+    } catch (error) {
+      toast.error(
+        error instanceof Error ? error.message : "Gagal membuat arsip ZIP."
+      );
+    } finally {
+      setIsBusy(false);
+    }
+  };
+
   const handleOptimizeSubmit = async (incoming: FileList | null) => {
     const file = incoming?.[0];
     if (!file) return;
@@ -249,7 +383,7 @@ export function PdfToolkitWorkbench() {
           onValueChange={setActiveTab}
           className="flex flex-col gap-6"
         >
-          <TabsList className="grid w-full grid-cols-2 gap-1 bg-muted/70 p-1 sm:grid-cols-4">
+          <TabsList className="grid w-full grid-cols-2 gap-1 bg-muted/70 p-1 sm:grid-cols-5">
             <TabsTrigger value="merge" className="gap-1.5 rounded-lg">
               <LayersIcon aria-hidden="true" className="size-3.5" />
               Gabung PDF
@@ -261,6 +395,10 @@ export function PdfToolkitWorkbench() {
             <TabsTrigger value="images" className="gap-1.5 rounded-lg">
               <ImagePlusIcon aria-hidden="true" className="size-3.5" />
               Gambar → PDF
+            </TabsTrigger>
+            <TabsTrigger value="pdf-to-image" className="gap-1.5 rounded-lg">
+              <FileImageIcon aria-hidden="true" className="size-3.5" />
+              PDF → Gambar
             </TabsTrigger>
             <TabsTrigger value="optimize" className="gap-1.5 rounded-lg">
               <Minimize2Icon aria-hidden="true" className="size-3.5" />
@@ -521,7 +659,247 @@ export function PdfToolkitWorkbench() {
             )}
           </TabsContent>
 
-          {/* Tab 4: Optimize */}
+          {/* Tab 4: PDF to Images */}
+          <TabsContent value="pdf-to-image" className="mt-0 flex flex-col gap-4">
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-dashed border-border bg-muted/30 p-5">
+              <div>
+                <p className="text-sm font-medium">
+                  {pdfImageFile
+                    ? pdfImageFile.name
+                    : "Ubah halaman PDF menjadi gambar PNG / JPG"}
+                </p>
+                <p className="text-xs text-muted-foreground">
+                  {pdfImageTotalPages !== null
+                    ? `Terdeteksi ${pdfImageTotalPages} halaman · pilih rentang & resolusi`
+                    : "Setiap halaman dirender langsung di browser."}
+                </p>
+              </div>
+              <Label
+                htmlFor="pdf-to-image-input"
+                className="cursor-pointer rounded-xl bg-primary px-4 py-2 text-xs font-medium text-primary-foreground hover:opacity-90"
+              >
+                Pilih PDF
+                <input
+                  id="pdf-to-image-input"
+                  type="file"
+                  accept="application/pdf,.pdf"
+                  className="sr-only"
+                  onChange={(e) => handleSelectPdfImageFile(e.target.files)}
+                />
+              </Label>
+            </div>
+
+            {pdfImageFile && pdfImageTotalPages !== null && (
+              <div className="flex flex-col gap-4">
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+                  <div className="flex flex-col gap-2">
+                    <Label htmlFor="pdf-to-image-ranges">
+                      Rentang Halaman
+                    </Label>
+                    <Input
+                      id="pdf-to-image-ranges"
+                      value={pdfImageRanges}
+                      onChange={(e) => setPdfImageRanges(e.target.value)}
+                      placeholder={`1-${pdfImageTotalPages}`}
+                      className="rounded-xl font-mono"
+                    />
+                  </div>
+
+                  <div className="flex flex-col gap-2">
+                    <Label>Format Gambar</Label>
+                    <ToggleGroup
+                      value={[pdfImageFormat]}
+                      onValueChange={(vals) => {
+                        const next = vals[0] as PdfImageFormat | undefined;
+                        if (next) setPdfImageFormat(next);
+                      }}
+                      variant="outline"
+                      size="sm"
+                      className="justify-start"
+                    >
+                      <ToggleGroupItem value="png">PNG</ToggleGroupItem>
+                      <ToggleGroupItem value="jpeg">JPG</ToggleGroupItem>
+                    </ToggleGroup>
+                  </div>
+
+                  <div className="flex flex-col gap-2">
+                    <Label>Resolusi</Label>
+                    <ToggleGroup
+                      value={[pdfImageDpi]}
+                      onValueChange={(vals) => {
+                        const next = vals[0];
+                        if (next) setPdfImageDpi(next);
+                      }}
+                      variant="outline"
+                      size="sm"
+                      className="flex-wrap justify-start"
+                    >
+                      {PDF_IMAGE_DPI_OPTIONS.map((option) => (
+                        <ToggleGroupItem
+                          key={option.value}
+                          value={option.value}
+                        >
+                          {option.label}
+                        </ToggleGroupItem>
+                      ))}
+                    </ToggleGroup>
+                  </div>
+                </div>
+
+                {pdfImageProgress && (
+                  <div
+                    role="status"
+                    aria-live="polite"
+                    className="flex flex-col gap-2 rounded-2xl border border-border/80 bg-muted/30 p-4"
+                  >
+                    <div className="flex items-center justify-between gap-2 text-xs">
+                      <span className="font-medium">
+                        Merender halaman {pdfImageProgress.completed} dari{" "}
+                        {pdfImageProgress.total}
+                      </span>
+                      <span className="font-mono text-muted-foreground">
+                        {pdfImageProgress.total > 0
+                          ? Math.round(
+                              (pdfImageProgress.completed /
+                                pdfImageProgress.total) *
+                                100
+                            )
+                          : 0}
+                        %
+                      </span>
+                    </div>
+                    <Progress
+                      value={
+                        pdfImageProgress.total > 0
+                          ? (pdfImageProgress.completed /
+                              pdfImageProgress.total) *
+                            100
+                          : 0
+                      }
+                      className="[&_[data-slot=progress-track]]:h-1.5"
+                    />
+                  </div>
+                )}
+
+                <div className="flex flex-wrap items-center justify-end gap-2">
+                  {pdfImageResults.length > 0 && (
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => setPdfImageResults([])}
+                    >
+                      Bersihkan Hasil
+                    </Button>
+                  )}
+                  <Button
+                    type="button"
+                    disabled={isBusy}
+                    className="rounded-xl"
+                    onClick={handlePdfToImagesSubmit}
+                  >
+                    {isBusy ? (
+                      <Spinner data-icon="inline-start" />
+                    ) : (
+                      <FileImageIcon data-icon="inline-start" />
+                    )}
+                    Konversi PDF →{" "}
+                    {pdfImageFormat === "png" ? "PNG" : "JPG"}
+                  </Button>
+                </div>
+
+                {pdfImageResults.length > 0 && (
+                  <div className="flex flex-col gap-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-border/80 bg-muted/30 p-4">
+                      <div>
+                        <p className="text-sm font-medium">
+                          {pdfImageResults.length} gambar siap diunduh
+                        </p>
+                        <p className="font-mono text-xs text-muted-foreground">
+                          {pdfImageFormat.toUpperCase()} · {pdfImageDpi} DPI ·{" "}
+                          {formatBytes(
+                            pdfImageResults.reduce(
+                              (sum, item) => sum + item.size,
+                              0
+                            )
+                          )}
+                        </p>
+                      </div>
+                      {pdfImageResults.length === 1 ? (
+                        <Button
+                          type="button"
+                          size="sm"
+                          className="rounded-xl"
+                          onClick={() =>
+                            handleDownloadPdfImage(pdfImageResults[0])
+                          }
+                        >
+                          <DownloadIcon data-icon="inline-start" />
+                          Unduh Gambar
+                        </Button>
+                      ) : (
+                        <Button
+                          type="button"
+                          size="sm"
+                          disabled={isBusy}
+                          className="rounded-xl"
+                          onClick={handleDownloadPdfImagesZip}
+                        >
+                          {isBusy ? (
+                            <Spinner data-icon="inline-start" />
+                          ) : (
+                            <DownloadIcon data-icon="inline-start" />
+                          )}
+                          Unduh Semua (.zip)
+                        </Button>
+                      )}
+                    </div>
+
+                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                      {pdfImageResults.map((item) => (
+                        <div
+                          key={item.pageNumber}
+                          className="flex items-center gap-3 rounded-2xl border border-border/80 bg-card p-3"
+                        >
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src={item.previewUrl}
+                            alt={`Pratinjau halaman ${item.pageNumber}`}
+                            className="h-24 w-20 shrink-0 rounded-lg border border-border/60 bg-white object-contain"
+                          />
+                          <div className="flex min-w-0 flex-1 flex-col gap-1">
+                            <p className="text-sm font-medium">
+                              Halaman {item.pageNumber}
+                            </p>
+                            <p className="truncate font-mono text-xs text-muted-foreground">
+                              {item.width}×{item.height} ·{" "}
+                              {formatBytes(item.size)}
+                            </p>
+                            <p className="truncate font-mono text-[11px] text-muted-foreground">
+                              {item.filename}
+                            </p>
+                            <Button
+                              type="button"
+                              size="sm"
+                              variant="outline"
+                              className="mt-1 w-fit rounded-xl"
+                              aria-label={`Unduh ${item.filename}`}
+                              onClick={() => handleDownloadPdfImage(item)}
+                            >
+                              <DownloadIcon data-icon="inline-start" />
+                              Unduh
+                            </Button>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
+          </TabsContent>
+
+          {/* Tab 5: Optimize */}
           <TabsContent value="optimize" className="mt-0 flex flex-col gap-4">
             <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-dashed border-border bg-muted/30 p-5">
               <div>
