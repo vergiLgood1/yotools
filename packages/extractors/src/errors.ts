@@ -1,11 +1,3 @@
-export type {
-  ExtractedMedia,
-  MediaFormat,
-  MediaKind,
-  MediaPlatform,
-  MediaType,
-} from "@yotools/contracts";
-
 export class ExtractorError extends Error {
   statusCode: number;
 

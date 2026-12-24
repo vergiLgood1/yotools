@@ -1,5 +1,5 @@
 import { lookup } from "node:dns/promises";
-import { ExtractorError } from "@/lib/extractors/types";
+import { ExtractorError } from "./errors";
 
 const BLOCKED_HOSTNAMES = new Set([
   "localhost",

@@ -1,0 +1,17 @@
+{
+  "name": "@yotools/extractors",
+  "version": "0.0.0",
+  "private": true,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@yotools/contracts": "workspace:*"
+  },
+  "devDependencies": {
+    "@yotools/config": "workspace:*"
+  }
+}

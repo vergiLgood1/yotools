@@ -1,6 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { extractMediaFromUrl } from "@/lib/extractors";
-import { ExtractorError } from "@/lib/extractors/types";
+import { ExtractorError, extractMediaFromUrl } from "@yotools/extractors";
 
 export async function POST(request: NextRequest) {
   try {

@@ -1,8 +1,6 @@
-import {
-  ExtractedMedia,
-  ExtractorError,
-  MediaFormat,
-} from "@/lib/extractors/types";
+import type { ExtractedMedia, MediaFormat } from "@yotools/contracts";
+import { ExtractorError } from "../errors";
+import { readTextWithLimit, safeFetch } from "../security";
 import {
   appendMp3ConversionFormat,
   BROWSER_HEADERS,
@@ -10,8 +8,7 @@ import {
   extractMetaTags,
   extractTitleTag,
   unescapeJsonString,
-} from "@/lib/extractors/utils";
-import { readTextWithLimit, safeFetch } from "@/lib/security";
+} from "./utils";
 
 const IG_APP_ID = "936619743392459";
 const IG_GRAPHQL_DOC_IDS = ["8845758582119845", "10015901848480474"];

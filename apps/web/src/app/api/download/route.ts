@@ -4,15 +4,16 @@ import os from "node:os";
 import path from "node:path";
 import { promisify } from "node:util";
 import { NextRequest, NextResponse } from "next/server";
-import { ExtractorError } from "@/lib/extractors/types";
-import { getCdnRequestHeaders, isFfmpegAvailable } from "@/lib/extractors/utils";
 import {
   assertSafeExternalUrl,
   buildContentDisposition,
+  ExtractorError,
+  getCdnRequestHeaders,
+  isFfmpegAvailable,
   readBufferWithLimit,
   safeFetch,
   sanitizeFilename,
-} from "@/lib/security";
+} from "@yotools/extractors";
 
 const execFileAsync = promisify(execFile);
 const MAX_TRANSCODE_BYTES = 150 * 1024 * 1024; // 150 MB guard for server MP3 transcoding

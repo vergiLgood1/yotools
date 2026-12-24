@@ -1,7 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
-import { ExtractorError } from "@/lib/extractors/types";
-import { getCdnRequestHeaders } from "@/lib/extractors/utils";
-import { assertSafeExternalUrl, safeFetch } from "@/lib/security";
+import {
+  assertSafeExternalUrl,
+  ExtractorError,
+  getCdnRequestHeaders,
+  safeFetch,
+} from "@yotools/extractors";
 
 const SAFE_IMAGE_MIME_TYPES = new Set([
   "image/jpeg",

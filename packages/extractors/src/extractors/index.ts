@@ -1,14 +1,14 @@
-import { extractFacebookMedia } from "@/lib/extractors/facebook";
-import { extractInstagramMedia } from "@/lib/extractors/instagram";
+import type { ExtractedMedia, MediaPlatform } from "@yotools/contracts";
+import { assertSafeExternalUrl } from "../security";
+import { extractFacebookMedia } from "./facebook";
+import { extractInstagramMedia } from "./instagram";
 import {
   extractDirectMedia,
   extractGenericOpenGraph,
   extractWithYtDlp,
   extractXMedia,
-} from "@/lib/extractors/social";
-import { extractTikTokMedia } from "@/lib/extractors/tiktok";
-import { ExtractedMedia, MediaPlatform } from "@/lib/extractors/types";
-import { assertSafeExternalUrl } from "@/lib/security";
+} from "./social";
+import { extractTikTokMedia } from "./tiktok";
 
 export function detectPlatform(url: URL): MediaPlatform {
   const host = url.hostname.toLowerCase();

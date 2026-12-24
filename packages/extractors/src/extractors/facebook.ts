@@ -1,8 +1,6 @@
-import {
-  ExtractedMedia,
-  ExtractorError,
-  MediaFormat,
-} from "@/lib/extractors/types";
+import type { ExtractedMedia, MediaFormat } from "@yotools/contracts";
+import { ExtractorError } from "../errors";
+import { readTextWithLimit, safeFetch } from "../security";
 import {
   appendMp3ConversionFormat,
   BROWSER_HEADERS,
@@ -11,8 +9,7 @@ import {
   extractMetaTags,
   extractTitleTag,
   unescapeJsonString,
-} from "@/lib/extractors/utils";
-import { readTextWithLimit, safeFetch } from "@/lib/security";
+} from "./utils";
 
 function extractFirstMatch(html: string, patterns: RegExp[]): string | undefined {
   for (const pattern of patterns) {

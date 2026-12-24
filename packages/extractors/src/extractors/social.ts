@@ -1,11 +1,12 @@
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
-import {
+import type {
   ExtractedMedia,
-  ExtractorError,
   MediaFormat,
   MediaPlatform,
-} from "@/lib/extractors/types";
+} from "@yotools/contracts";
+import { ExtractorError } from "../errors";
+import { readTextWithLimit, safeFetch } from "../security";
 import {
   appendMp3ConversionFormat,
   BROWSER_HEADERS,
@@ -13,8 +14,7 @@ import {
   extractMetaTags,
   extractTitleTag,
   isYtDlpAvailable,
-} from "@/lib/extractors/utils";
-import { readTextWithLimit, safeFetch } from "@/lib/security";
+} from "./utils";
 
 const execFileAsync = promisify(execFile);
 

@@ -12,6 +12,7 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   transpilePackages: [
     "@yotools/contracts",
+    "@yotools/extractors",
     "@yotools/media",
     "@yotools/pdf",
     "@yotools/shared",

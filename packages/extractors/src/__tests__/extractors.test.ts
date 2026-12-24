@@ -1,18 +1,18 @@
 import { describe, expect, it } from "bun:test";
-import { detectPlatform } from "@/lib/extractors";
+import { ExtractorError } from "../errors";
+import { detectPlatform } from "../extractors";
 import {
   extractEmbedContextNode,
   extractInstagramShortcode,
-} from "@/lib/extractors/instagram";
-import { extractDirectMedia } from "@/lib/extractors/social";
-import { ExtractorError } from "@/lib/extractors/types";
+} from "../extractors/instagram";
+import { extractDirectMedia } from "../extractors/social";
 import {
   decodeHtmlEntities,
   estimateSizeLabel,
   extractMetaTags,
   getCdnRequestHeaders,
   unescapeJsonString,
-} from "@/lib/extractors/utils";
+} from "../extractors/utils";
 import {
   assertSafeExternalUrl,
   assertSafeResolvedHost,
@@ -20,7 +20,7 @@ import {
   readBufferWithLimit,
   readTextWithLimit,
   sanitizeFilename,
-} from "@/lib/security";
+} from "../security";
 
 describe("security helpers", () => {
   it("allows valid public http/https URLs", () => {

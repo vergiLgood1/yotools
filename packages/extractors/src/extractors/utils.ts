@@ -1,6 +1,6 @@
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
-import type { MediaFormat } from "@/lib/extractors/types";
+import type { MediaFormat } from "@yotools/contracts";
 
 const execFileAsync = promisify(execFile);
 

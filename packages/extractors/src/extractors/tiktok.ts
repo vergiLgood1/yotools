@@ -1,16 +1,13 @@
-import {
-  ExtractedMedia,
-  ExtractorError,
-  MediaFormat,
-} from "@/lib/extractors/types";
+import type { ExtractedMedia, MediaFormat } from "@yotools/contracts";
+import { ExtractorError } from "../errors";
+import { readTextWithLimit, safeFetch } from "../security";
 import {
   BROWSER_HEADERS,
   decodeHtmlEntities,
   extractMetaTags,
   extractTitleTag,
   unescapeJsonString,
-} from "@/lib/extractors/utils";
-import { readTextWithLimit, safeFetch } from "@/lib/security";
+} from "./utils";
 
 interface TikTokItemStruct {
   id?: string;
