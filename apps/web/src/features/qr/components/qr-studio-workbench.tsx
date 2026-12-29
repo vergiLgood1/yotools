@@ -32,9 +32,10 @@ import {
 import { Input } from "@/shared/components/ui/input";
 import { Label } from "@/shared/components/ui/label";
 import { Separator } from "@/shared/components/ui/separator";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/shared/components/ui/tabs";
+import { TabsContent } from "@/shared/components/ui/tabs";
 import { Textarea } from "@/shared/components/ui/textarea";
 import { ToggleGroup, ToggleGroupItem } from "@/shared/components/ui/toggle-group";
+import { ToolTabs, type ToolTabItem } from "@/shared/components/ui/tool-tabs";
 import { recordToolUsage } from "@/shared/lib/analytics-tracker";
 import {
   buildUrlWithUtm,
@@ -45,6 +46,12 @@ import {
 
 type QrMode = "url" | "wifi" | "whatsapp";
 type QrEcLevel = "L" | "M" | "Q" | "H";
+
+const QR_MODE_TABS: ToolTabItem[] = [
+  { value: "url", label: "URL & UTM", icon: Link2Icon },
+  { value: "wifi", label: "Wi-Fi", icon: WifiIcon },
+  { value: "whatsapp", label: "WhatsApp", icon: MessageCircleIcon },
+];
 
 const COLOR_PRESETS = [
   { id: "espresso", label: "Espresso", fg: "#431505", bg: "#fffcf5" },
@@ -201,25 +208,11 @@ export function QrStudioWorkbench() {
           </CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col gap-6">
-          <Tabs
+          <ToolTabs
+            items={QR_MODE_TABS}
             value={mode}
-            onValueChange={(val) => setMode(val as QrMode)}
-            className="flex flex-col gap-5"
+            onValueChange={(next) => setMode(next as QrMode)}
           >
-            <TabsList className="grid w-full grid-cols-3 bg-muted/70 p-1">
-              <TabsTrigger value="url" className="gap-1.5 rounded-lg">
-                <Link2Icon aria-hidden="true" className="size-3.5" />
-                URL &amp; UTM
-              </TabsTrigger>
-              <TabsTrigger value="wifi" className="gap-1.5 rounded-lg">
-                <WifiIcon aria-hidden="true" className="size-3.5" />
-                Wi-Fi
-              </TabsTrigger>
-              <TabsTrigger value="whatsapp" className="gap-1.5 rounded-lg">
-                <MessageCircleIcon aria-hidden="true" className="size-3.5" />
-                WhatsApp
-              </TabsTrigger>
-            </TabsList>
 
             <TabsContent value="url" className="mt-0 flex flex-col gap-4">
               <div className="flex flex-col gap-2">
@@ -345,7 +338,7 @@ export function QrStudioWorkbench() {
                 />
               </div>
             </TabsContent>
-          </Tabs>
+          </ToolTabs>
 
           <Separator />
 

@@ -8,6 +8,7 @@ import {
   Code2Icon,
   CopyIcon,
   DownloadIcon,
+  FileTextIcon,
   Minimize2Icon,
   SparklesIcon,
   Trash2Icon,
@@ -24,8 +25,9 @@ import {
   CardTitle,
 } from "@/shared/components/ui/card";
 import { Label } from "@/shared/components/ui/label";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/shared/components/ui/tabs";
+import { TabsContent } from "@/shared/components/ui/tabs";
 import { Textarea } from "@/shared/components/ui/textarea";
+import { ToolTabs, type ToolTabItem } from "@/shared/components/ui/tool-tabs";
 import { Toggle } from "@/shared/components/ui/toggle";
 import { ToggleGroup, ToggleGroupItem } from "@/shared/components/ui/toggle-group";
 import { recordToolUsage } from "@/shared/lib/analytics-tracker";
@@ -47,6 +49,12 @@ const SAMPLE_JSON = `{
   "privacy": "100% client-side",
   "features": ["QR Studio", "Image Optimizer", "JSON Formatter"]
 }`;
+
+const TEXT_JSON_TABS: ToolTabItem[] = [
+  { value: "json", label: "JSON Formatter", icon: Code2Icon },
+  { value: "codec", label: "Base64 & URL", icon: ArrowLeftRightIcon },
+  { value: "text", label: "Utilitas Teks", icon: FileTextIcon },
+];
 
 export function TextJsonWorkbench() {
   const [activeTab, setActiveTab] = React.useState("json");
@@ -148,22 +156,12 @@ export function TextJsonWorkbench() {
         </Badge>
       </CardHeader>
       <CardContent>
-        <Tabs
+        <ToolTabs
+          items={TEXT_JSON_TABS}
           value={activeTab}
           onValueChange={setActiveTab}
-          className="flex flex-col gap-6"
+          className="gap-6"
         >
-          <TabsList className="grid w-full max-w-md grid-cols-3 bg-muted/70 p-1">
-            <TabsTrigger value="json" className="rounded-lg">
-              JSON Formatter
-            </TabsTrigger>
-            <TabsTrigger value="codec" className="rounded-lg">
-              Base64 &amp; URL
-            </TabsTrigger>
-            <TabsTrigger value="text" className="rounded-lg">
-              Utilitas Teks
-            </TabsTrigger>
-          </TabsList>
 
           {/* Tab 1: JSON Formatter */}
           <TabsContent value="json" className="mt-0 flex flex-col gap-4">
@@ -547,7 +545,7 @@ export function TextJsonWorkbench() {
               </Badge>
             </div>
           </TabsContent>
-        </Tabs>
+        </ToolTabs>
       </CardContent>
     </Card>
   );

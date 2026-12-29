@@ -21,8 +21,9 @@ import {
 import { Input } from "@/shared/components/ui/input";
 import { Label } from "@/shared/components/ui/label";
 import { Separator } from "@/shared/components/ui/separator";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/shared/components/ui/tabs";
+import { TabsContent } from "@/shared/components/ui/tabs";
 import { ToggleGroup, ToggleGroupItem } from "@/shared/components/ui/toggle-group";
+import { ToolTabs, type ToolTabItem } from "@/shared/components/ui/tool-tabs";
 import { recordToolUsage } from "@/shared/lib/analytics-tracker";
 import {
   convertFromPx,
@@ -52,6 +53,11 @@ const UNIT_OPTIONS: Array<{ id: CssUnit; label: string; suffix: string }> = [
   { id: "vw", label: "VW", suffix: "vw" },
   { id: "vh", label: "VH", suffix: "vh" },
   { id: "percent", label: "%", suffix: "%" },
+];
+
+const COLOR_UNIT_TABS: ToolTabItem[] = [
+  { value: "color", label: "Warna & WCAG", icon: PaletteIcon },
+  { value: "units", label: "Satuan CSS", icon: RulerIcon },
 ];
 
 const TAILWIND_SCALE = [
@@ -154,21 +160,12 @@ export function ColorUnitWorkbench() {
         </Badge>
       </CardHeader>
       <CardContent>
-        <Tabs
+        <ToolTabs
+          items={COLOR_UNIT_TABS}
           value={activeTab}
           onValueChange={setActiveTab}
-          className="flex flex-col gap-6"
+          className="gap-6"
         >
-          <TabsList className="grid w-full max-w-sm grid-cols-2 bg-muted/70 p-1">
-            <TabsTrigger value="color" className="gap-1.5 rounded-lg">
-              <PaletteIcon aria-hidden="true" className="size-3.5" />
-              Warna &amp; WCAG
-            </TabsTrigger>
-            <TabsTrigger value="units" className="gap-1.5 rounded-lg">
-              <RulerIcon aria-hidden="true" className="size-3.5" />
-              Satuan CSS
-            </TabsTrigger>
-          </TabsList>
 
           {/* Tab 1: Color & Contrast */}
           <TabsContent value="color" className="mt-0 flex flex-col gap-6">
@@ -464,7 +461,7 @@ export function ColorUnitWorkbench() {
               </div>
             </div>
           </TabsContent>
-        </Tabs>
+        </ToolTabs>
       </CardContent>
     </Card>
   );

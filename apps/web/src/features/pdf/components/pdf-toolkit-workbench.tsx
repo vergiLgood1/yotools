@@ -35,7 +35,8 @@ import { Input } from "@/shared/components/ui/input";
 import { Label } from "@/shared/components/ui/label";
 import { Progress } from "@/shared/components/ui/progress";
 import { Spinner } from "@/shared/components/ui/spinner";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/shared/components/ui/tabs";
+import { TabsContent } from "@/shared/components/ui/tabs";
+import { ToolTabs, type ToolTabItem } from "@/shared/components/ui/tool-tabs";
 import { ToggleGroup, ToggleGroupItem } from "@/shared/components/ui/toggle-group";
 import { recordToolUsage } from "@/shared/lib/analytics-tracker";
 import { formatBytes } from "@yotools/shared";
@@ -64,6 +65,22 @@ const PDF_IMAGE_DPI_OPTIONS = [
   { value: "150", label: "150 DPI" },
   { value: "300", label: "300 DPI" },
 ] as const;
+
+const PDF_TOOL_TABS: ToolTabItem[] = [
+  { value: "merge", label: "Gabung PDF", icon: LayersIcon },
+  { value: "merge-bookmarks", label: "Gabung + Bookmark", icon: BookmarkIcon },
+  { value: "split", label: "Pisah Halaman", icon: ScissorsIcon },
+  { value: "organize", label: "Atur Halaman", icon: LayoutGridIcon },
+  { value: "images", label: "Gambar → PDF", icon: ImagePlusIcon },
+  { value: "pdf-to-image", label: "PDF → Gambar", icon: FileImageIcon },
+  { value: "pdf-to-text", label: "PDF → Teks", icon: FileTextIcon },
+  { value: "pdf-to-markdown", label: "PDF → MD/HTML", icon: FileCode2Icon },
+  { value: "watermark", label: "Watermark", icon: StampIcon },
+  { value: "signature", label: "Tanda Tangan", icon: SignatureIcon },
+  { value: "form", label: "Isi Form", icon: FormInputIcon },
+  { value: "compress", label: "Kompres PDF", icon: Minimize2Icon },
+  { value: "optimize", label: "Optimasi PDF", icon: Minimize2Icon },
+];
 
 function triggerPdfDownload(bytes: Uint8Array, filename: string) {
   const copy = new Uint8Array(bytes);
@@ -390,95 +407,13 @@ export function PdfToolkitWorkbench() {
         </Badge>
       </CardHeader>
       <CardContent>
-        <Tabs
+        <ToolTabs
+          items={PDF_TOOL_TABS}
           value={activeTab}
           onValueChange={setActiveTab}
-          className="flex flex-col gap-6"
+          layout="sidebar"
+          className="gap-6"
         >
-          <TabsList className="flex h-auto w-full flex-wrap justify-start gap-1 bg-muted/70 p-1">
-            <TabsTrigger value="merge" className="flex-none gap-1.5 rounded-lg">
-              <LayersIcon aria-hidden="true" className="size-3.5" />
-              Gabung PDF
-            </TabsTrigger>
-            <TabsTrigger
-              value="merge-bookmarks"
-              className="flex-none gap-1.5 rounded-lg"
-            >
-              <BookmarkIcon aria-hidden="true" className="size-3.5" />
-              Gabung + Bookmark
-            </TabsTrigger>
-            <TabsTrigger value="split" className="flex-none gap-1.5 rounded-lg">
-              <ScissorsIcon aria-hidden="true" className="size-3.5" />
-              Pisah Halaman
-            </TabsTrigger>
-            <TabsTrigger
-              value="organize"
-              className="flex-none gap-1.5 rounded-lg"
-            >
-              <LayoutGridIcon aria-hidden="true" className="size-3.5" />
-              Atur Halaman
-            </TabsTrigger>
-            <TabsTrigger
-              value="images"
-              className="flex-none gap-1.5 rounded-lg"
-            >
-              <ImagePlusIcon aria-hidden="true" className="size-3.5" />
-              Gambar → PDF
-            </TabsTrigger>
-            <TabsTrigger
-              value="pdf-to-image"
-              className="flex-none gap-1.5 rounded-lg"
-            >
-              <FileImageIcon aria-hidden="true" className="size-3.5" />
-              PDF → Gambar
-            </TabsTrigger>
-            <TabsTrigger
-              value="pdf-to-text"
-              className="flex-none gap-1.5 rounded-lg"
-            >
-              <FileTextIcon aria-hidden="true" className="size-3.5" />
-              PDF → Teks
-            </TabsTrigger>
-            <TabsTrigger
-              value="pdf-to-markdown"
-              className="flex-none gap-1.5 rounded-lg"
-            >
-              <FileCode2Icon aria-hidden="true" className="size-3.5" />
-              PDF → MD/HTML
-            </TabsTrigger>
-            <TabsTrigger
-              value="watermark"
-              className="flex-none gap-1.5 rounded-lg"
-            >
-              <StampIcon aria-hidden="true" className="size-3.5" />
-              Watermark
-            </TabsTrigger>
-            <TabsTrigger
-              value="signature"
-              className="flex-none gap-1.5 rounded-lg"
-            >
-              <SignatureIcon aria-hidden="true" className="size-3.5" />
-              Tanda Tangan
-            </TabsTrigger>
-            <TabsTrigger value="form" className="flex-none gap-1.5 rounded-lg">
-              <FormInputIcon aria-hidden="true" className="size-3.5" />
-              Isi Form
-            </TabsTrigger>
-            <TabsTrigger
-              value="compress"
-              className="flex-none gap-1.5 rounded-lg"
-            >
-              <Minimize2Icon aria-hidden="true" className="size-3.5" />
-              Kompres PDF
-            </TabsTrigger>
-            <TabsTrigger
-              value="optimize"
-              className="flex-none gap-1.5 rounded-lg"
-            >
-              <Minimize2Icon aria-hidden="true" className="size-3.5" />
-              Optimasi PDF
-            </TabsTrigger>
-          </TabsList>
 
           {/* Tab 1: Merge */}
           <TabsContent value="merge" className="mt-0 flex flex-col gap-4">
@@ -1065,7 +1000,7 @@ export function PdfToolkitWorkbench() {
               </div>
             )}
           </TabsContent>
-        </Tabs>
+        </ToolTabs>
       </CardContent>
     </Card>
   );
