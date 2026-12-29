@@ -1,7 +1,7 @@
 import { describe, expect, it } from "bun:test";
 import { createApiHandler } from "../app";
 
-const handler = createApiHandler({ webOrigin: "https://app.test" });
+const handler = createApiHandler();
 
 const UPSTASH_ENV_KEYS = [
   "UPSTASH_REDIS_REST_URL",
@@ -61,27 +61,15 @@ describe("API handler", () => {
     expect(typeof body.error).toBe("string");
   });
 
-  it("reflects only the exact configured web origin on preflight", async () => {
-    const allowed = await handler(
-      new Request("https://api.test/api/analytics", {
-        method: "OPTIONS",
-        headers: { Origin: "https://app.test" },
-      })
-    );
-    expect(allowed.status).toBe(204);
-    expect(allowed.headers.get("access-control-allow-origin")).toBe(
-      "https://app.test"
-    );
-
-    const rejected = await handler(
+  it("does not emit CORS headers for same-origin route handlers", async () => {
+    const res = await handler(
       new Request("https://api.test/api/analytics", {
         method: "OPTIONS",
         headers: { Origin: "https://evil.test" },
       })
     );
-    expect(rejected.status).toBe(204);
-    expect(rejected.headers.get("access-control-allow-origin")).toBeNull();
-    expect(rejected.headers.get("access-control-allow-origin")).not.toBe("*");
+    expect(res.status).toBe(204);
+    expect(res.headers.get("access-control-allow-origin")).toBeNull();
   });
 
   it("validates extract payloads", async () => {

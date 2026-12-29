@@ -82,8 +82,4 @@ jobs:
       - name: Build Next.js app
         env:
           NEXT_TELEMETRY_DISABLED: "1"
-          API_URL: http://localhost:3001
         run: bun run build:web
-
-      - name: Build API service
-        run: bun run build:api

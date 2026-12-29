@@ -1,5 +1,3 @@
-import { getWebOrigin } from "./env";
-import { applyCors } from "./http/cors";
 import { jsonResponse } from "./http/json";
 import { handleAnalyticsGet, handleAnalyticsPost } from "./routes/analytics";
 import { handleDownload } from "./routes/download";
@@ -39,33 +37,27 @@ const ROUTES: Record<string, RouteEntry> = {
   },
 };
 
-export function createApiHandler(
-  options: { webOrigin?: string } = {}
-): (request: Request) => Promise<Response> {
-  const webOrigin = (options.webOrigin ?? getWebOrigin()).replace(/\/+$/, "");
-
+export function createApiHandler(): (request: Request) => Promise<Response> {
   return async function apiHandler(request: Request): Promise<Response> {
     const { pathname } = new URL(request.url);
     const route = ROUTES[pathname];
 
-    let response: Response;
-
     if (!route) {
-      response = jsonResponse({ error: "Endpoint tidak ditemukan." }, { status: 404 });
-    } else if (request.method === "OPTIONS") {
-      response = new Response(null, { status: 204 });
-    } else {
-      const routeHandler = route.methods[request.method];
-      if (!routeHandler) {
-        response = jsonResponse(
-          { error: "Metode tidak diizinkan." },
-          { status: 405, headers: { Allow: route.allow } }
-        );
-      } else {
-        response = await routeHandler(request);
-      }
+      return jsonResponse({ error: "Endpoint tidak ditemukan." }, { status: 404 });
     }
 
-    return applyCors(response, request, webOrigin);
+    if (request.method === "OPTIONS") {
+      return new Response(null, { status: 204 });
+    }
+
+    const routeHandler = route.methods[request.method];
+    if (!routeHandler) {
+      return jsonResponse(
+        { error: "Metode tidak diizinkan." },
+        { status: 405, headers: { Allow: route.allow } }
+      );
+    }
+
+    return routeHandler(request);
   };
 }

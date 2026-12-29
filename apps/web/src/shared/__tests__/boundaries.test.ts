@@ -23,10 +23,11 @@ async function readFiles(files: string[]): Promise<Array<{ path: string; content
 }
 
 describe("workspace package boundaries", () => {
-  it("keeps server-only dependencies out of the web app", async () => {
+  it("keeps server-only dependencies out of client code", async () => {
     const files = await readFiles(
       scanFiles("apps/web/src/**/*.{ts,tsx}", (filePath) =>
-        filePath.endsWith("/shared/__tests__/boundaries.test.ts")
+        filePath.endsWith("/shared/__tests__/boundaries.test.ts") ||
+        filePath.startsWith("apps/web/src/server/")
       )
     );
     const forbiddenImports = /@yotools\/extractors|@upstash\/redis/;
@@ -41,12 +42,6 @@ describe("workspace package boundaries", () => {
         fromRegex.test(content) || dynamicImportRegex.test(content)
     );
     expect(offenders).toEqual([]);
-
-    const webPackage = (await Bun.file(
-      path.join(repoRoot, "apps/web/package.json")
-    ).json()) as { dependencies?: Record<string, string> };
-    expect(webPackage.dependencies?.["@yotools/extractors"]).toBeUndefined();
-    expect(webPackage.dependencies?.["@upstash/redis"]).toBeUndefined();
   });
 
   it("keeps packages/shared free of UI and runtime-specific dependencies", async () => {
@@ -57,8 +52,11 @@ describe("workspace package boundaries", () => {
     expect(offenders).toEqual([]);
   });
 
-  it("keeps PDF code out of the API service", async () => {
-    const files = await readFiles(scanFiles("apps/api/src/**/*.ts"));
+  it("keeps PDF code out of server API routes", async () => {
+    const files = await readFiles([
+      ...scanFiles("apps/web/src/server/**/*.ts"),
+      ...scanFiles("apps/web/src/app/**/route.ts"),
+    ]);
     const offenders = files.filter(({ content }) =>
       /from\s+["']@yotools\/pdf["']/.test(content) ||
       /import\(\s*["']@yotools\/pdf["']\s*\)/.test(content)

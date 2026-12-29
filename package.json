@@ -5,8 +5,6 @@
   "scripts": {
     "dev:web": "bun run --filter=@yotools/web dev",
     "build:web": "bun run --filter=@yotools/web build",
-    "dev:api": "bun run --filter=@yotools/api dev",
-    "build:api": "bun run --filter=@yotools/api build",
     "lint": "eslint .",
     "typecheck": "bun run --workspaces --if-present typecheck",
     "test": "bun test"

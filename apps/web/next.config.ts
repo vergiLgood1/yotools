@@ -1,10 +1,6 @@
 import path from "node:path";
 import type { NextConfig } from "next";
 
-const apiUrl = (
-  process.env.API_URL?.trim() || "http://localhost:3001"
-).replace(/\/+$/, "");
-
 const nextConfig: NextConfig = {
   output: "standalone",
   outputFileTracingRoot: path.join(__dirname, "../.."),
@@ -22,14 +18,6 @@ const nextConfig: NextConfig = {
     "@yotools/pdf",
     "@yotools/shared",
   ],
-  async rewrites() {
-    return [
-      {
-        source: "/api/:path*",
-        destination: `${apiUrl}/api/:path*`,
-      },
-    ];
-  },
   turbopack: {
     rules: {
       "*.css": {
